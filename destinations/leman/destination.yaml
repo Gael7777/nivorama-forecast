@@ -1,0 +1,48 @@
+# Destination pack — STATIC knowledge. Lake Geneva basin (Léman), from Geneva to Montreux, between the Jura and the Chablais: lake stratus and sea of clouds.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: leman
+name: Léman
+subdomain: leman
+country: CH
+timezone: Europe/Zurich
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 6.55, lat: 46.43 }
+  size_m: 70000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [swissaltiregio, ign-rgealti, copernicus-glo30]
+  ortho_sources: [swissimage, ign-ortho]
+camera: { from: rochers-de-naye, look_at: lausanne, toward: la-dole }
+sides:
+  - { id: lake, name: Lake Geneva }
+  - { id: jura, name: Jura }
+  - { id: chablais, name: Chablais / Vaud Alps }
+places:
+  - { id: la-dole, name: La Dôle, kind: summit, lon: 6.0989, lat: 46.4247, side: jura, snap_m: 300, elev_official: 1677, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: rochers-de-naye, name: Rochers de Naye, kind: summit, lon: 6.9775, lat: 46.4319, side: chablais, snap_m: 300, elev_official: 2042, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: dent-doche, name: "Dent d'Oche", kind: summit, lon: 6.734, lat: 46.356, side: chablais, snap_m: 400, elev_official: 2222, elev_source: IGN map — VERIFY, status: draft }
+  - { id: lausanne, name: Lausanne, kind: town, lon: 6.6323, lat: 46.5197, side: lake, status: draft }
+  - { id: geneve, name: Geneva, kind: town, lon: 6.1432, lat: 46.2044, side: lake, status: draft }
+  - { id: montreux, name: Montreux, kind: town, lon: 6.9107, lat: 46.4312, side: lake, status: draft }
+  - { id: evian, name: Évian-les-Bains, kind: town, lon: 6.59, lat: 46.4008, side: lake, status: draft }
+  - { id: nyon, name: Nyon, kind: town, lon: 6.2398, lat: 46.383, side: lake, status: draft }
+forecast_points:
+  - { id: valley, place: lausanne, band: valley }
+  - { id: mid, place: dent-doche, band: mid }
+  - { id: summit, place: rochers-de-naye, band: summit }
+  - { id: west-valley, place: geneve, band: valley }
+avalanche: { provider: slf, region: CH-1111 }   # Rochers de Naye (summit point); the lake shore has no avalanche terrain
+observation_stations: []                    # filled from the data check (Météo-France / SLF stations nearby)
+profile_lines:
+  - { id: lausanne-naye, from: lausanne, to: rochers-de-naye, sides: [Lausanne, Rochers de Naye] }
+  - { id: evian-lausanne-dole, from: dent-doche, via: [evian, lausanne], to: la-dole, sides: ["Dent d'Oche", La Dôle] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: [Lake Geneva, Lake Geneva fog, Léman, sea of clouds Switzerland]
+    fr: [Léman, lac Léman, mer de brouillard, stratus Léman]
+    de: [Genfersee, Nebelmeer, Hochnebel Genfersee]

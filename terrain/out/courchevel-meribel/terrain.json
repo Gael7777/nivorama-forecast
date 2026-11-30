@@ -1,0 +1,154 @@
+{
+ "destination": "courchevel-meribel",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 40000.0,
+ "res_m": 39.062,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  292065.3,
+  5006856.0,
+  332065.3,
+  5046856.0
+ ],
+ "wgs84_bbox": [
+  6.35323,
+  45.18451,
+  6.84838,
+  45.55498
+ ],
+ "min_m": 414.05,
+ "max_m": 3837.95,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "ign-rgealti": 1.0,
+  "swissaltiregio": 0.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "ign-ortho",
+  "swissimage"
+ ],
+ "places": [
+  {
+   "id": "la-saulire",
+   "name": "La Saulire",
+   "kind": "summit",
+   "side": "meribel",
+   "u": 0.51338,
+   "v": 0.44762,
+   "elev_dem": 2582,
+   "snapped_m": 113,
+   "elev_dem_peak": 2736,
+   "elev": 2738,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "mont-vallon",
+   "name": "Mont Vallon",
+   "kind": "summit",
+   "side": "meribel",
+   "u": 0.51762,
+   "v": 0.63962,
+   "elev_dem": 2973,
+   "snapped_m": 5,
+   "elev_dem_peak": 2974,
+   "elev": 2952,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "courchevel",
+   "name": "Courchevel",
+   "kind": "town",
+   "side": "courchevel",
+   "u": 0.57118,
+   "v": 0.37813,
+   "elev_dem": 1758,
+   "elev": 1758,
+   "status": "draft"
+  },
+  {
+   "id": "meribel",
+   "name": "Méribel",
+   "kind": "town",
+   "side": "meribel",
+   "u": 0.43528,
+   "v": 0.42411,
+   "elev_dem": 1440,
+   "elev": 1440,
+   "status": "draft"
+  },
+  {
+   "id": "moutiers",
+   "name": "Moûtiers",
+   "kind": "town",
+   "side": "courchevel",
+   "u": 0.37529,
+   "v": 0.17737,
+   "elev_dem": 477,
+   "elev": 477,
+   "status": "draft"
+  },
+  {
+   "id": "saint-michel-de-maurienne",
+   "name": "Saint-Michel-de-Maurienne",
+   "kind": "town",
+   "side": "maurienne",
+   "u": 0.23355,
+   "v": 0.9105,
+   "elev_dem": 710,
+   "elev": 710,
+   "status": "draft"
+  }
+ ],
+ "stations": [
+  {
+   "id": "mf-73055001",
+   "name": "Bozel",
+   "elev": 865,
+   "u": 0.60259,
+   "v": 0.30845,
+   "elev_dem": 835
+  },
+  {
+   "id": "mf-73244001",
+   "name": "St-Jean De Belleville",
+   "elev": 1150,
+   "u": 0.27558,
+   "v": 0.33274,
+   "elev_dem": 1151
+  },
+  {
+   "id": "mf-73257001",
+   "name": "St-Martin De Belleville",
+   "elev": 1443,
+   "u": 0.32464,
+   "v": 0.49968,
+   "elev_dem": 1444
+  },
+  {
+   "id": "mf-73257005",
+   "name": "Val Thorens",
+   "elev": 2277,
+   "u": 0.45646,
+   "v": 0.70996,
+   "elev_dem": 2281
+  },
+  {
+   "id": "mf-73257003",
+   "name": "La Masse",
+   "elev": 2800,
+   "u": 0.31424,
+   "v": 0.69645,
+   "elev_dem": 2788
+  }
+ ],
+ "attribution": [
+  "IGN – RGE ALTI®, Licence Ouverte Etalab 2.0 (updates stopped in 2024).",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0.",
+  "© swisstopo, SWISSIMAGE."
+ ]
+}

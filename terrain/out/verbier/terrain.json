@@ -1,0 +1,149 @@
+{
+ "destination": "verbier",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 40000.0,
+ "res_m": 39.062,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  344640.7,
+  5082202.7,
+  384640.7,
+  5122202.7
+ ],
+ "wgs84_bbox": [
+  6.99807,
+  45.87585,
+  7.5036,
+  46.24361
+ ],
+ "min_m": 395.68,
+ "max_m": 4299.01,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "swissaltiregio": 1.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "swissimage"
+ ],
+ "places": [
+  {
+   "id": "mont-fort",
+   "name": "Mont Fort",
+   "kind": "summit",
+   "side": "verbier-shelf",
+   "u": 0.63413,
+   "v": 0.44588,
+   "elev_dem": 3317,
+   "snapped_m": 111,
+   "elev_dem_peak": 3325,
+   "elev": 3329,
+   "elev_source": "swisstopo national map — VERIFY (position located from swissALTIRegio peak search)",
+   "status": "draft"
+  },
+  {
+   "id": "mont-gele",
+   "name": "Mont Gelé",
+   "kind": "summit",
+   "side": "verbier-shelf",
+   "u": 0.55863,
+   "v": 0.39888,
+   "elev_dem": 2853,
+   "snapped_m": 571,
+   "elev_dem_peak": 3021,
+   "elev": 3023,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "grand-combin",
+   "name": "Grand Combin",
+   "kind": "summit",
+   "side": "combin",
+   "u": 0.58788,
+   "v": 0.84212,
+   "elev_dem": 4302,
+   "snapped_m": 17,
+   "elev_dem_peak": 4309,
+   "elev": 4314,
+   "elev_source": "swisstopo national map (Grand Combin de Grafeneire) — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "pierre-avoi",
+   "name": "Pierre Avoi",
+   "kind": "summit",
+   "side": "rhone",
+   "u": 0.40688,
+   "v": 0.33662,
+   "elev_dem": 2466,
+   "snapped_m": 6,
+   "elev_dem_peak": 2471,
+   "elev": 2473,
+   "elev_source": "swisstopo national map — VERIFY (position located from swissALTIRegio peak search)",
+   "status": "draft"
+  },
+  {
+   "id": "verbier",
+   "name": "Verbier",
+   "kind": "town",
+   "side": "verbier-shelf",
+   "u": 0.4603,
+   "v": 0.39769,
+   "elev_dem": 1490,
+   "elev": 1490,
+   "status": "draft"
+  },
+  {
+   "id": "le-chable",
+   "name": "Le Châble",
+   "kind": "town",
+   "side": "bagnes",
+   "u": 0.42599,
+   "v": 0.44444,
+   "elev_dem": 840,
+   "elev": 840,
+   "status": "draft"
+  },
+  {
+   "id": "ruinettes",
+   "name": "Les Ruinettes",
+   "kind": "station",
+   "side": "verbier-shelf",
+   "u": 0.49591,
+   "v": 0.4221,
+   "elev_dem": 2026,
+   "elev": 2026,
+   "status": "draft"
+  },
+  {
+   "id": "martigny",
+   "name": "Martigny",
+   "kind": "town",
+   "side": "rhone",
+   "u": 0.15811,
+   "v": 0.37314,
+   "elev_dem": 471,
+   "elev": 471,
+   "status": "draft"
+  },
+  {
+   "id": "bourg-st-pierre",
+   "name": "Bourg-St-Pierre",
+   "kind": "town",
+   "side": "combin",
+   "u": 0.41191,
+   "v": 0.80373,
+   "elev_dem": 1624,
+   "elev": 1624,
+   "status": "draft"
+  }
+ ],
+ "stations": [],
+ "attribution": [
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "© swisstopo, SWISSIMAGE."
+ ]
+}

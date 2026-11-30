@@ -1,0 +1,45 @@
+# Destination pack — STATIC knowledge. Geneva basin (Genevois), from the Jura (La Dôle) to the Salève and the Voirons: lake stratus, fog and sea of clouds.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: genevois
+name: Genevois
+subdomain: genevois
+country: CH
+timezone: Europe/Zurich
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 6.14, lat: 46.24 }
+  size_m: 50000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [swissaltiregio, ign-rgealti, copernicus-glo30]
+  ortho_sources: [swissimage, ign-ortho]
+camera: { from: saleve, look_at: geneve, toward: la-dole }
+sides:
+  - { id: basin, name: Geneva basin }
+  - { id: jura, name: Jura }
+  - { id: prealps, name: Salève and Voirons }
+places:
+  - { id: la-dole, name: La Dôle, kind: summit, lon: 6.0989, lat: 46.4247, side: jura, snap_m: 300, elev_official: 1677, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: saleve, name: Salève (Grand Piton), kind: summit, lon: 6.1564, lat: 46.1072, side: prealps, snap_m: 400, elev_official: 1379, elev_source: IGN map — VERIFY, status: draft }
+  - { id: voirons, name: Les Voirons, kind: summit, lon: 6.3552, lat: 46.2298, side: prealps, snap_m: 400, elev_official: 1480, elev_source: IGN map — VERIFY, status: draft }
+  - { id: geneve, name: Geneva, kind: town, lon: 6.1432, lat: 46.2044, side: basin, status: draft }
+  - { id: annemasse, name: Annemasse, kind: town, lon: 6.234, lat: 46.194, side: basin, status: draft }
+  - { id: nyon, name: Nyon, kind: town, lon: 6.2398, lat: 46.383, side: basin, status: draft }
+  - { id: gex, name: Gex, kind: town, lon: 6.0577, lat: 46.3333, side: jura, status: draft }
+forecast_points:
+  - { id: valley, place: geneve, band: valley }
+  - { id: mid, place: saleve, band: mid }
+  - { id: summit, place: la-dole, band: summit }
+observation_stations: []                    # filled from the data check (Météo-France / SLF stations nearby)
+profile_lines:
+  - { id: geneve-dole, from: geneve, to: la-dole, sides: [Geneva, La Dôle] }
+  - { id: geneve-saleve, from: geneve, to: saleve, sides: [Geneva, Salève] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: [Geneva, Geneva fog, Geneva weather, Salève, Genevois]
+    fr: [Genève, Genevois, brouillard Genève, mer de brouillard, Salève]
+    de: [Genf, Genfer Nebel, Salève]

@@ -1,0 +1,162 @@
+{
+ "destination": "val-thorens",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 40000.0,
+ "res_m": 39.062,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  288697.4,
+  4999173.7,
+  328697.4,
+  5039173.7
+ ],
+ "wgs84_bbox": [
+  6.31366,
+  45.11443,
+  6.80795,
+  45.48506
+ ],
+ "min_m": 384.58,
+ "max_m": 3678.3,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "ign-rgealti": 1.0,
+  "swissaltiregio": 0.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "ign-ortho",
+  "swissimage"
+ ],
+ "places": [
+  {
+   "id": "cime-caron",
+   "name": "Cime Caron",
+   "kind": "summit",
+   "side": "belleville",
+   "u": 0.49888,
+   "v": 0.60238,
+   "elev_dem": 3182,
+   "snapped_m": 42,
+   "elev_dem_peak": 3191,
+   "elev": 3195,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "aiguille-de-peclet",
+   "name": "Aiguille de Péclet",
+   "kind": "summit",
+   "side": "belleville",
+   "u": 0.62338,
+   "v": 0.55212,
+   "elev_dem": 3555,
+   "snapped_m": 146,
+   "elev_dem_peak": 3560,
+   "elev": 3561,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "val-thorens",
+   "name": "Val Thorens",
+   "kind": "town",
+   "side": "belleville",
+   "u": 0.53903,
+   "v": 0.50674,
+   "elev_dem": 2304,
+   "elev": 2304,
+   "status": "draft"
+  },
+  {
+   "id": "les-menuires",
+   "name": "Les Menuires",
+   "kind": "town",
+   "side": "belleville",
+   "u": 0.45775,
+   "v": 0.43172,
+   "elev_dem": 1809,
+   "elev": 1809,
+   "status": "draft"
+  },
+  {
+   "id": "saint-martin-de-belleville",
+   "name": "Saint-Martin-de-Belleville",
+   "kind": "town",
+   "side": "belleville",
+   "u": 0.40007,
+   "v": 0.27426,
+   "elev_dem": 1398,
+   "elev": 1398,
+   "status": "draft"
+  },
+  {
+   "id": "orelle",
+   "name": "Orelle",
+   "kind": "town",
+   "side": "maurienne",
+   "u": 0.453,
+   "v": 0.75432,
+   "elev_dem": 939,
+   "elev": 939,
+   "status": "draft"
+  }
+ ],
+ "stations": [
+  {
+   "id": "mf-73261003",
+   "name": "St Michel Maur",
+   "elev": 698,
+   "u": 0.30567,
+   "v": 0.7214,
+   "elev_dem": 705
+  },
+  {
+   "id": "mf-73258001",
+   "name": "St-Martin De La Porte",
+   "elev": 763,
+   "u": 0.27156,
+   "v": 0.66306,
+   "elev_dem": 764
+  },
+  {
+   "id": "mf-73261001",
+   "name": "St-Michel De Maurienne Le Thyl",
+   "elev": 1345,
+   "u": 0.35777,
+   "v": 0.70774,
+   "elev_dem": 1337
+  },
+  {
+   "id": "mf-73257001",
+   "name": "St-Martin De Belleville",
+   "elev": 1443,
+   "u": 0.40883,
+   "v": 0.30762,
+   "elev_dem": 1444
+  },
+  {
+   "id": "mf-73257005",
+   "name": "Val Thorens",
+   "elev": 2277,
+   "u": 0.54066,
+   "v": 0.51791,
+   "elev_dem": 2281
+  },
+  {
+   "id": "mf-73257003",
+   "name": "La Masse",
+   "elev": 2800,
+   "u": 0.39843,
+   "v": 0.5044,
+   "elev_dem": 2789
+  }
+ ],
+ "attribution": [
+  "IGN – RGE ALTI®, Licence Ouverte Etalab 2.0 (updates stopped in 2024).",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0.",
+  "© swisstopo, SWISSIMAGE."
+ ]
+}

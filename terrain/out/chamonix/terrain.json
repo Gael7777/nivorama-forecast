@@ -1,0 +1,229 @@
+{
+ "destination": "chamonix",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 40000.0,
+ "res_m": 39.062,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  317934.5,
+  5067282.9,
+  357934.5,
+  5107282.9
+ ],
+ "wgs84_bbox": [
+  6.65984,
+  45.73513,
+  7.16182,
+  46.10434
+ ],
+ "min_m": 463.57,
+ "max_m": 4771.9,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "ign-rgealti": 0.863,
+  "swissaltiregio": 0.137,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "ign-ortho",
+  "swissimage"
+ ],
+ "places": [
+  {
+   "id": "mont-blanc",
+   "name": "Mont Blanc",
+   "kind": "summit",
+   "side": "mont-blanc",
+   "u": 0.40462,
+   "v": 0.74062,
+   "elev_dem": 4757,
+   "snapped_m": 82,
+   "elev_dem_peak": 4778,
+   "elev": 4807.47,
+   "elev_source": "Géomètres-experts de Haute-Savoie, survey Sept 2026 (published 14 Oct 2026); ice cap, varies ±2 m",
+   "status": "reviewed"
+  },
+  {
+   "id": "aiguille-du-midi",
+   "name": "Aiguille du Midi",
+   "kind": "summit",
+   "side": "mont-blanc",
+   "u": 0.45338,
+   "v": 0.61387,
+   "elev_dem": 3781,
+   "snapped_m": 9,
+   "elev_dem_peak": 3785,
+   "elev": 3842,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "aiguille-verte",
+   "name": "Aiguille Verte",
+   "kind": "summit",
+   "side": "mont-blanc",
+   "u": 0.61712,
+   "v": 0.46288,
+   "elev_dem": 4065,
+   "snapped_m": 42,
+   "elev_dem_peak": 4079,
+   "elev": 4122,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "brevent",
+   "name": "Le Brévent",
+   "kind": "summit",
+   "side": "aiguilles-rouges",
+   "u": 0.36062,
+   "v": 0.45812,
+   "elev_dem": 2461,
+   "snapped_m": 45,
+   "elev_dem_peak": 2507,
+   "elev": 2525,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "chamonix",
+   "name": "Chamonix",
+   "kind": "town",
+   "side": "valley",
+   "u": 0.42157,
+   "v": 0.48764,
+   "elev_dem": 1036,
+   "elev": 1036,
+   "status": "draft"
+  },
+  {
+   "id": "les-houches",
+   "name": "Les Houches",
+   "kind": "town",
+   "side": "valley",
+   "u": 0.2826,
+   "v": 0.57476,
+   "elev_dem": 1011,
+   "elev": 1011,
+   "status": "draft"
+  },
+  {
+   "id": "argentiere",
+   "name": "Argentière",
+   "kind": "town",
+   "side": "valley",
+   "u": 0.53632,
+   "v": 0.32695,
+   "elev_dem": 1245,
+   "elev": 1245,
+   "status": "draft"
+  },
+  {
+   "id": "vallorcine",
+   "name": "Vallorcine",
+   "kind": "town",
+   "side": "valley",
+   "u": 0.54879,
+   "v": 0.18997,
+   "elev_dem": 1261,
+   "elev": 1261,
+   "status": "draft"
+  },
+  {
+   "id": "trient",
+   "name": "Trient (CH)",
+   "kind": "town",
+   "side": "switzerland",
+   "u": 0.69169,
+   "v": 0.12691,
+   "elev_dem": 1629,
+   "elev": 1629,
+   "status": "draft"
+  },
+  {
+   "id": "courmayeur",
+   "name": "Courmayeur (IT)",
+   "kind": "town",
+   "side": "italy",
+   "u": 0.61248,
+   "v": 0.86005,
+   "elev_dem": 1225,
+   "elev": 1225,
+   "status": "draft"
+  }
+ ],
+ "stations": [
+  {
+   "id": "mf-74266001",
+   "name": "Servoz",
+   "elev": 815,
+   "u": 0.22424,
+   "v": 0.46139,
+   "elev_dem": 817
+  },
+  {
+   "id": "mf-74143003",
+   "name": "Les Houches",
+   "elev": 1004,
+   "u": 0.28601,
+   "v": 0.57068,
+   "elev_dem": 1006
+  },
+  {
+   "id": "mf-74056001",
+   "name": "Chamonix",
+   "elev": 1042,
+   "u": 0.4377,
+   "v": 0.47195,
+   "elev_dem": 1042
+  },
+  {
+   "id": "mf-74290003",
+   "name": "Vallorcine",
+   "elev": 1326,
+   "u": 0.52511,
+   "v": 0.22187,
+   "elev_dem": 1327
+  },
+  {
+   "id": "mf-74056005",
+   "name": "Le Tour",
+   "elev": 1500,
+   "u": 0.58063,
+   "v": 0.26918,
+   "elev_dem": 1497
+  },
+  {
+   "id": "mf-74056405",
+   "name": "Aiguilles Rouges",
+   "elev": 2365,
+   "u": 0.47927,
+   "v": 0.31517,
+   "elev_dem": 2356
+  },
+  {
+   "id": "mf-74056421",
+   "name": "Couvercle",
+   "elev": 2758,
+   "u": 0.59387,
+   "v": 0.53106,
+   "elev_dem": 2759
+  },
+  {
+   "id": "mf-74056006",
+   "name": "Aiguille du Midi",
+   "elev": 3845,
+   "u": 0.45333,
+   "v": 0.61412,
+   "elev_dem": 3782
+  }
+ ],
+ "attribution": [
+  "IGN – RGE ALTI®, Licence Ouverte Etalab 2.0 (updates stopped in 2024).",
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0.",
+  "© swisstopo, SWISSIMAGE."
+ ]
+}

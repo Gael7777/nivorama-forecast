@@ -1,0 +1,127 @@
+{
+ "destination": "genevois",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 50000.0,
+ "res_m": 48.828,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  254506.9,
+  5099689.9,
+  304506.9,
+  5149689.9
+ ],
+ "wgs84_bbox": [
+  5.82914,
+  46.00678,
+  6.4535,
+  46.47242
+ ],
+ "min_m": 275.16,
+ "max_m": 1862.3,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "swissaltiregio": 1.0,
+  "ign-rgealti": 0.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "swissimage",
+  "ign-ortho"
+ ],
+ "places": [
+  {
+   "id": "la-dole",
+   "name": "La Dôle",
+   "kind": "summit",
+   "side": "jura",
+   "u": 0.4529,
+   "v": 0.0857,
+   "elev_dem": 1665,
+   "snapped_m": 99,
+   "elev_dem_peak": 1676,
+   "elev": 1677,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "saleve",
+   "name": "Salève (Grand Piton)",
+   "kind": "summit",
+   "side": "prealps",
+   "u": 0.5143,
+   "v": 0.7957,
+   "elev_dem": 1344,
+   "snapped_m": 26,
+   "elev_dem_peak": 1349,
+   "elev": 1379,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "voirons",
+   "name": "Les Voirons",
+   "kind": "summit",
+   "side": "prealps",
+   "u": 0.8309,
+   "v": 0.5335,
+   "elev_dem": 1475,
+   "snapped_m": 35,
+   "elev_dem_peak": 1479,
+   "elev": 1480,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "geneve",
+   "name": "Geneva",
+   "kind": "town",
+   "side": "basin",
+   "u": 0.50208,
+   "v": 0.57928,
+   "elev_dem": 374,
+   "elev": 374,
+   "status": "draft"
+  },
+  {
+   "id": "annemasse",
+   "name": "Annemasse",
+   "kind": "town",
+   "side": "basin",
+   "u": 0.64137,
+   "v": 0.60736,
+   "elev_dem": 434,
+   "elev": 434,
+   "status": "draft"
+  },
+  {
+   "id": "nyon",
+   "name": "Nyon",
+   "kind": "town",
+   "side": "basin",
+   "u": 0.66496,
+   "v": 0.18769,
+   "elev_dem": 394,
+   "elev": 394,
+   "status": "draft"
+  },
+  {
+   "id": "gex",
+   "name": "Gex",
+   "kind": "town",
+   "side": "jura",
+   "u": 0.38081,
+   "v": 0.28803,
+   "elev_dem": 612,
+   "elev": 612,
+   "status": "draft"
+  }
+ ],
+ "stations": [],
+ "attribution": [
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "© swisstopo, SWISSIMAGE.",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0."
+ ]
+}

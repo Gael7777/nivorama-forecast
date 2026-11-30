@@ -1,0 +1,18 @@
+# Cross-section layer registry ("Valley × time" view).
+# To show a new variable: (1) the model adapters write it under its canonical name (config/variables.yaml),
+# (2) add one entry here, (3) add the label key xs.layer.<id> in site/i18n/locales/*.json. No site code change for the 6 kinds below.
+#
+# kind   | what the pipeline writes (median of the models per forecast step, + per model when per_model: true)      | how it is drawn
+# level  | one altitude (m)                                                                                          | horizontal line across the section
+# field  | a value at every altitude of `alts` (vertical column from the model pressure levels)                      | coloured air above the terrain + isolines
+# cover  | percentage(s) 0–100 for the listed vars (low / total cloud)                                               | cloud band: low cloud below `low_top_m`, rest above
+# precip | amount over the step (mm) + the snow line                                                                 | rain streaks below the snow line, flakes above
+# wind   | speed (km/h) + direction (deg, from) at `at_m`                                                            | arrows at that altitude
+alts: { from: 500, to: 5000, step: 250 }
+layers:
+  - { id: freezing_level, kind: level,  var: freezing_level, unit: m,    per_model: true, default: true }
+  - { id: snow_line,      kind: level,  var: snow_line,      unit: m,    per_model: true }
+  - { id: temperature,    kind: field,  var: t_profile,      unit: degC, scale: temperature, isolines: [0, -10] }
+  - { id: cloud,          kind: cover,  var: [low_cloud, total_cloud], unit: pct, low_top_m: 2000 }
+  - { id: precip,         kind: precip, var: precip,  snow_var: snow_line, unit: mm }
+  - { id: wind,           kind: wind,   var: [wind_speed_700, wind_dir_700], unit: kmh, at_m: 3000, per_model: true }

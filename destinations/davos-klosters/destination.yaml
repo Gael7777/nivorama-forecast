@@ -1,0 +1,58 @@
+# Destination pack — STATIC knowledge. Davos and Klosters (Prättigau / Landwassertal, Graubünden): Parsenn, Jakobshorn, Gotschna. Home of the SLF Weissfluhjoch site.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: davos-klosters
+name: Davos Klosters
+subdomain: davos-klosters
+country: CH
+timezone: Europe/Zurich
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 9.84, lat: 46.82 }
+  size_m: 40000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [swissaltiregio, copernicus-glo30]
+  ortho_sources: [swissimage]
+camera: { from: jakobshorn, look_at: weissfluhgipfel, toward: weissfluhgipfel }
+sides:
+  - { id: davos, name: Landwassertal (Davos) }
+  - { id: prattigau, name: Prättigau (Klosters) }
+places:
+  - { id: weissfluhgipfel, name: Weissfluhgipfel, kind: summit, lon: 9.7955, lat: 46.8343, side: davos, snap_m: 300, elev_official: 2844, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: jakobshorn, name: Jakobshorn, kind: summit, lon: 9.8492, lat: 46.7739, side: davos, snap_m: 300, elev_official: 2590, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: gotschnagrat, name: Gotschnagrat, kind: summit, lon: 9.8546, lat: 46.8584, side: prattigau, snap_m: 400, elev_official: 2285, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: davos, name: Davos, kind: town, lon: 9.8236, lat: 46.7958, side: davos, status: draft }
+  - { id: klosters, name: Klosters, kind: town, lon: 9.88, lat: 46.8696, side: prattigau, status: draft }
+  - { id: weissfluhjoch, name: Weissfluhjoch, kind: station, lon: 9.8063, lat: 46.8329, side: davos, status: draft, note: "SLF study site, about 2,540 m — VERIFY" }
+  - { id: kublis, name: Küblis, kind: town, lon: 9.779, lat: 46.9148, side: prattigau, status: draft }
+forecast_points:
+  - { id: valley, place: davos, band: valley }
+  - { id: mid, place: gotschnagrat, band: mid }
+  - { id: summit, place: weissfluhgipfel, band: summit }
+  - { id: north-valley, place: kublis, band: valley }
+avalanche: { provider: slf, region: CH-5122 }   # Weissfluh / Parsenn (data check); Davos town CH-5123, Klosters CH-5112
+observation_stations:                       # from the data check (tools/resolve_pack.py): stations within 15 km of the centre
+  - { id: slf-DAV2, provider: slf-imis, code: "DAV2", name: Bärentälli, elev: 2558, lat: 46.6989, lon: 9.8194, type: snow_flat }
+  - { id: slf-KLO1, provider: slf-imis, code: "KLO1", name: Sant Jaggem, elev: 2542, lat: 46.9208, lon: 9.8685, type: wind }
+  - { id: slf-KLO3, provider: slf-imis, code: "KLO3", name: Gatschiefer, elev: 2299, lat: 46.8413, lon: 9.9317, type: snow_flat }
+  - { id: slf-FLU2, provider: slf-imis, code: "FLU2", name: Flüelapass, elev: 2394, lat: 46.7527, lon: 9.9464, type: snow_flat }
+  - { id: slf-DAV3, provider: slf-imis, code: "DAV3", name: Hanengretji, elev: 2455, lat: 46.7888, lon: 9.774, type: snow_flat }
+  - { id: slf-KLO2, provider: slf-imis, code: "KLO2", name: Madrisa, elev: 2147, lat: 46.9091, lon: 9.8739, type: snow_flat }
+  - { id: slf-PAR2, provider: slf-imis, code: "PAR2", name: Kreuzweg, elev: 2290, lat: 46.8517, lon: 9.8048, type: snow_flat }
+  - { id: slf-WFJ2, provider: slf-imis, code: "WFJ2", name: Weissfluhjoch, elev: 2536, lat: 46.8296, lon: 9.8093, type: snow_flat }
+  - { id: slf-DAV4, provider: slf-imis, code: "DAV4", name: Frauentobel, elev: 2330, lat: 46.7842, lon: 9.7847, type: flowcapt }
+  - { id: slf-DAV1, provider: slf-imis, code: "DAV1", name: Chrachenhorn, elev: 2890, lat: 46.6885, lon: 9.8143, type: wind }
+  - { id: slf-SLF2, provider: slf-imis, code: "SLF2", name: Davos Stilli (SLF), elev: 1563, lat: 46.8128, lon: 9.8483, type: snow_flat }
+  - { id: slf-DAV6, provider: slf-imis, code: "DAV6", name: Luksch Alp, elev: 2290, lat: 46.7826, lon: 9.8913, type: snow_flat }
+profile_lines:
+  - { id: davos-weissfluh, from: davos, to: weissfluhgipfel, sides: [Davos, Weissfluhgipfel] }
+  - { id: klosters-gotschna, from: klosters, to: gotschnagrat, sides: [Klosters, Gotschnagrat] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: [Davos, Klosters, Parsenn, Jakobshorn]
+    fr: [Davos, Klosters]
+    de: [Davos, Klosters, Parsenn, Jakobshorn, Prättigau]

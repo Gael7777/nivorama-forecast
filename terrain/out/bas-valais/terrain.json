@@ -1,0 +1,168 @@
+{
+ "destination": "bas-valais",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 50000.0,
+ "res_m": 48.828,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  324498.5,
+  5090895.3,
+  374498.5,
+  5140895.3
+ ],
+ "wgs84_bbox": [
+  6.73554,
+  45.94919,
+  7.3671,
+  46.40997
+ ],
+ "min_m": 371.66,
+ "max_m": 3873.63,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "swissaltiregio": 1.0,
+  "ign-rgealti": 0.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "swissimage",
+  "ign-ortho"
+ ],
+ "places": [
+  {
+   "id": "dents-du-midi",
+   "name": "Dents du Midi (Haute Cime)",
+   "kind": "summit",
+   "side": "chablais",
+   "u": 0.3033,
+   "v": 0.5373,
+   "elev_dem": 3240,
+   "snapped_m": 13,
+   "elev_dem_peak": 3250,
+   "elev": 3257,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "grand-muveran",
+   "name": "Grand Muveran",
+   "kind": "summit",
+   "side": "alps",
+   "u": 0.6205,
+   "v": 0.3759,
+   "elev_dem": 2844,
+   "snapped_m": 176,
+   "elev_dem_peak": 3048,
+   "elev": 3051,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "martigny",
+   "name": "Martigny",
+   "kind": "town",
+   "side": "rhone",
+   "u": 0.52933,
+   "v": 0.67237,
+   "elev_dem": 471,
+   "elev": 471,
+   "status": "draft"
+  },
+  {
+   "id": "monthey",
+   "name": "Monthey",
+   "kind": "town",
+   "side": "rhone",
+   "u": 0.3575,
+   "v": 0.32964,
+   "elev_dem": 408,
+   "elev": 408,
+   "status": "draft"
+  },
+  {
+   "id": "saint-maurice",
+   "name": "Saint-Maurice",
+   "kind": "town",
+   "side": "rhone",
+   "u": 0.43019,
+   "v": 0.41399,
+   "elev_dem": 416,
+   "elev": 416,
+   "status": "draft"
+  },
+  {
+   "id": "sion",
+   "name": "Sion",
+   "kind": "town",
+   "side": "rhone",
+   "u": 0.97962,
+   "v": 0.39724,
+   "elev_dem": 506,
+   "elev": 506,
+   "status": "draft"
+  },
+  {
+   "id": "champery",
+   "name": "Champéry",
+   "kind": "town",
+   "side": "chablais",
+   "u": 0.22198,
+   "v": 0.49953,
+   "elev_dem": 1042,
+   "elev": 1042,
+   "status": "draft"
+  },
+  {
+   "id": "col-de-la-forclaz",
+   "name": "Col de la Forclaz",
+   "kind": "pass",
+   "side": "rhone",
+   "u": 0.42253,
+   "v": 0.76779,
+   "elev_dem": 1470,
+   "elev": 1470,
+   "status": "draft"
+  }
+ ],
+ "stations": [
+  {
+   "id": "slf-FUL2",
+   "name": "Grand Cor",
+   "elev": 2602,
+   "u": 0.56207,
+   "v": 0.46882,
+   "elev_dem": 2603
+  },
+  {
+   "id": "slf-FNH2",
+   "name": "L'Ecreuleuse",
+   "elev": 2252,
+   "u": 0.3629,
+   "v": 0.67266,
+   "elev_dem": 2251
+  },
+  {
+   "id": "slf-FUL1",
+   "name": "Grand Chavalard",
+   "elev": 2899,
+   "u": 0.59718,
+   "v": 0.50524,
+   "elev_dem": 2896
+  },
+  {
+   "id": "slf-FNH1",
+   "name": "Le Luisin",
+   "elev": 2785,
+   "u": 0.37315,
+   "v": 0.62868,
+   "elev_dem": 2778
+  }
+ ],
+ "attribution": [
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "© swisstopo, SWISSIMAGE.",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0."
+ ]
+}

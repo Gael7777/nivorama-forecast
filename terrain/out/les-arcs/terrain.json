@@ -1,0 +1,177 @@
+{
+ "destination": "les-arcs",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 40000.0,
+ "res_m": 39.062,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  309160.7,
+  5030272.5,
+  349160.7,
+  5070272.5
+ ],
+ "wgs84_bbox": [
+  6.56162,
+  45.39994,
+  7.06001,
+  45.76954
+ ],
+ "min_m": 497.89,
+ "max_m": 3772.84,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "ign-rgealti": 0.957,
+  "copernicus-glo30": 0.043
+ },
+ "ortho_sources": [
+  "ign-ortho"
+ ],
+ "places": [
+  {
+   "id": "bourg-saint-maurice",
+   "name": "Bourg-Saint-Maurice",
+   "kind": "town",
+   "side": "valley",
+   "u": 0.424,
+   "v": 0.40451,
+   "elev_dem": 819,
+   "elev": 819,
+   "status": "reviewed"
+  },
+  {
+   "id": "arc-1600",
+   "name": "Arc 1600",
+   "kind": "town",
+   "side": "resort",
+   "u": 0.47335,
+   "v": 0.47564,
+   "elev_dem": 1702,
+   "elev": 1702,
+   "status": "reviewed"
+  },
+  {
+   "id": "arc-1800",
+   "name": "Arc 1800",
+   "kind": "town",
+   "side": "resort",
+   "u": 0.467,
+   "v": 0.49354,
+   "elev_dem": 1757,
+   "elev": 1757,
+   "status": "draft"
+  },
+  {
+   "id": "arc-1950",
+   "name": "Arc 1950",
+   "kind": "town",
+   "side": "resort",
+   "u": 0.53377,
+   "v": 0.53566,
+   "elev_dem": 2049,
+   "elev": 2049,
+   "status": "reviewed"
+  },
+  {
+   "id": "arc-2000",
+   "name": "Arc 2000",
+   "kind": "town",
+   "side": "resort",
+   "u": 0.54099,
+   "v": 0.53586,
+   "elev_dem": 2118,
+   "elev": 2118,
+   "status": "draft"
+  },
+  {
+   "id": "villaroger",
+   "name": "Villaroger",
+   "kind": "town",
+   "side": "resort",
+   "u": 0.61813,
+   "v": 0.49762,
+   "elev_dem": 1339,
+   "elev": 1339,
+   "status": "draft"
+  },
+  {
+   "id": "aiguille-rouge",
+   "name": "Aiguille Rouge",
+   "kind": "summit",
+   "side": "resort",
+   "u": 0.57312,
+   "v": 0.59388,
+   "elev_dem": 3224,
+   "snapped_m": 13,
+   "elev_dem_peak": 3226,
+   "elev": 3226,
+   "elev_source": "Les Arcs resort (lesarcs.com) — Wikipedia/IGN give 3227 m",
+   "status": "reviewed"
+  },
+  {
+   "id": "mont-pourri",
+   "name": "Mont Pourri",
+   "kind": "summit",
+   "side": "vanoise",
+   "u": 0.59338,
+   "v": 0.66062,
+   "elev_dem": 3758,
+   "snapped_m": 27,
+   "elev_dem_peak": 3776,
+   "elev": 3779,
+   "elev_source": "Wikipedia / Peakbagger",
+   "status": "reviewed"
+  },
+  {
+   "id": "la-thuile",
+   "name": "La Thuile (IT)",
+   "kind": "town",
+   "side": "italy",
+   "u": 0.78587,
+   "v": 0.15013,
+   "elev_dem": 1469,
+   "elev": 1469,
+   "status": "draft"
+  }
+ ],
+ "stations": [
+  {
+   "id": "mf-73054001",
+   "name": "Bourg-Saint-Maurice",
+   "elev": 865,
+   "u": 0.41107,
+   "v": 0.42055,
+   "elev_dem": 866
+  },
+  {
+   "id": "mf-73197002",
+   "name": "Peisey-Nancroix Rosuel",
+   "elev": 1557,
+   "u": 0.48777,
+   "v": 0.68311,
+   "elev_dem": 1557
+  },
+  {
+   "id": "mf-73093001",
+   "name": "Grande Parei",
+   "elev": 2260,
+   "u": 0.18551,
+   "v": 0.40853,
+   "elev_dem": 2261
+  },
+  {
+   "id": "mf-73071403",
+   "name": "Bellecôte",
+   "elev": 2992,
+   "u": 0.41693,
+   "v": 0.76455,
+   "elev_dem": 2992
+  }
+ ],
+ "attribution": [
+  "IGN – RGE ALTI®, Licence Ouverte Etalab 2.0 (updates stopped in 2024).",
+  "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0."
+ ]
+}

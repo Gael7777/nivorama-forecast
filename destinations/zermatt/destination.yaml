@@ -1,0 +1,53 @@
+# Destination pack — STATIC knowledge. Zermatt / Matterhorn (Mattertal, Valais), with Breuil-Cervinia on the Italian side.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: zermatt
+name: Zermatt
+subdomain: zermatt
+country: CH
+timezone: Europe/Zurich
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 7.72, lat: 46.0 }
+  size_m: 40000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [swissaltiregio, copernicus-glo30]
+  ortho_sources: [swissimage]
+camera: { from: gornergrat, look_at: matterhorn, toward: matterhorn }
+sides:
+  - { id: mattertal, name: Mattertal (Zermatt) }
+  - { id: monte-rosa, name: Monte Rosa massif }
+  - { id: italy, name: Italian side (Valtournenche) }
+places:
+  - { id: matterhorn, name: Matterhorn, kind: summit, lon: 7.6586, lat: 45.9763, side: mattertal, snap_m: 300, elev_official: 4478, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: klein-matterhorn, name: Klein Matterhorn, kind: summit, lon: 7.7297, lat: 45.9384, side: mattertal, snap_m: 300, elev_official: 3883, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: gornergrat, name: Gornergrat, kind: summit, lon: 7.7849, lat: 45.9837, side: monte-rosa, snap_m: 300, elev_official: 3135, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: dufourspitze, name: Dufourspitze (Monte Rosa), kind: summit, lon: 7.867, lat: 45.9369, side: monte-rosa, snap_m: 400, elev_official: 4634, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: zermatt, name: Zermatt, kind: town, lon: 7.7491, lat: 46.0207, side: mattertal, status: draft }
+  - { id: tasch, name: Täsch, kind: town, lon: 7.7781, lat: 46.0694, side: mattertal, status: draft }
+  - { id: sunnegga, name: Sunnegga, kind: station, lon: 7.7713, lat: 46.0186, side: mattertal, status: draft, note: "Sunnegga funicular top station, about 2,288 m — VERIFY position" }
+  - { id: cervinia, name: Breuil-Cervinia (IT), kind: town, lon: 7.6293, lat: 45.9338, side: italy, status: draft }
+forecast_points:
+  - { id: valley, place: zermatt, band: valley }
+  - { id: mid, place: sunnegga, band: mid, elev: 2288 }
+  - { id: summit, place: klein-matterhorn, band: summit }
+  - { id: italy-valley, place: cervinia, band: valley }
+avalanche: { provider: slf, region: CH-4222 }   # EAWS micro-region of Zermatt and Täsch (data check); the Klein Matterhorn is in CH-4224
+observation_stations:                       # from the data check (tools/resolve_pack.py): stations within 15 km of the centre
+  - { id: slf-GOR2, provider: slf-imis, code: "GOR2", name: Gornergratsee, elev: 2953, lat: 45.9872, lon: 7.7836, type: snow_flat }
+  - { id: slf-ZER1, provider: slf-imis, code: "ZER1", name: Platthorn, elev: 3345, lat: 46.0537, lon: 7.7363, type: wind }
+  - { id: slf-ZER2, provider: slf-imis, code: "ZER2", name: Triftchumme, elev: 2752, lat: 46.0422, lon: 7.7274, type: snow_flat }
+  - { id: slf-ANV3, provider: slf-imis, code: "ANV3", name: Tracuit, elev: 2589, lat: 46.1212, lon: 7.6564, type: snow_flat }
+  - { id: slf-ZER4, provider: slf-imis, code: "ZER4", name: Stafelalp, elev: 2408, lat: 45.998, lon: 7.7024, type: snow_flat }
+profile_lines:
+  - { id: zermatt-kleinmatterhorn, from: zermatt, to: klein-matterhorn, sides: [Zermatt, Klein Matterhorn] }
+  - { id: zermatt-gornergrat, from: zermatt, to: gornergrat, sides: [Zermatt, Gornergrat] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: [Zermatt, Matterhorn, Matterhorn Glacier Paradise, Cervinia]
+    fr: [Zermatt, Cervin, Matterhorn]
+    de: [Zermatt, Matterhorn, Klein Matterhorn]

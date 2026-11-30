@@ -1,0 +1,59 @@
+# Destination pack — STATIC knowledge. St. Moritz / Upper Engadine (Graubünden): Corviglia, Corvatsch, Diavolezza and the Bernina range.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: st-moritz
+name: St. Moritz
+subdomain: st-moritz
+country: CH
+timezone: Europe/Zurich
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 9.86, lat: 46.46 }
+  size_m: 40000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [swissaltiregio, copernicus-glo30]
+  ortho_sources: [swissimage]
+camera: { from: piz-nair, look_at: piz-bernina, toward: piz-bernina }
+sides:
+  - { id: engadin, name: Upper Engadine }
+  - { id: bernina, name: Bernina range }
+  - { id: south, name: South side (Valposchiavo) }
+places:
+  - { id: piz-nair, name: Piz Nair, kind: summit, lon: 9.7861, lat: 46.5235, side: engadin, snap_m: 150, elev_official: 3057, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: piz-corvatsch, name: Piz Corvatsch, kind: summit, lon: 9.8169, lat: 46.4128, side: bernina, snap_m: 300, elev_official: 3451, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: piz-bernina, name: Piz Bernina, kind: summit, lon: 9.9081, lat: 46.3823, side: bernina, snap_m: 300, elev_official: 4049, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: st-moritz, name: St. Moritz, kind: town, lon: 9.8384, lat: 46.4977, side: engadin, status: draft }
+  - { id: samedan, name: Samedan, kind: town, lon: 9.8722, lat: 46.5341, side: engadin, status: draft }
+  - { id: pontresina, name: Pontresina, kind: town, lon: 9.9032, lat: 46.492, side: engadin, status: draft }
+  - { id: corviglia, name: Corviglia slopes, kind: point, lon: 9.81, lat: 46.51, side: engadin, status: draft, note: "point on the Corviglia slopes, height from the DEM (about 2,600 m)" }
+  - { id: poschiavo, name: Poschiavo, kind: town, lon: 10.059, lat: 46.3248, side: south, status: draft }
+forecast_points:
+  - { id: valley, place: samedan, band: valley }
+  - { id: mid, place: corviglia, band: mid }
+  - { id: summit, place: piz-corvatsch, band: summit }
+  - { id: south-valley, place: poschiavo, band: valley }
+avalanche: { provider: slf, region: CH-7114 }   # EAWS micro-region of St. Moritz, Samedan, Corviglia (data check)
+observation_stations:                       # from the data check (tools/resolve_pack.py): stations within 15 km of the centre
+  - { id: slf-BER1, provider: slf-imis, code: "BER1", name: Lagalb, elev: 2956, lat: 46.4315, lon: 10.0236, type: wind }
+  - { id: slf-JUL2, provider: slf-imis, code: "JUL2", name: Vairana, elev: 2426, lat: 46.4785, lon: 9.6923, type: snow_flat }
+  - { id: slf-JUL1, provider: slf-imis, code: "JUL1", name: Piz Bardella, elev: 2838, lat: 46.4823, lon: 9.7029, type: wind }
+  - { id: slf-LAG1, provider: slf-imis, code: "LAG1", name: Lagrev, elev: 3085, lat: 46.4489, lon: 9.7331, type: wind }
+  - { id: slf-BER2, provider: slf-imis, code: "BER2", name: Motta Bianca, elev: 2447, lat: 46.4206, lon: 10.0292, type: snow_flat }
+  - { id: slf-BEV1, provider: slf-imis, code: "BEV1", name: "Cho d'Valetta", elev: 2490, lat: 46.5489, lon: 9.8535, type: wind }
+  - { id: slf-LAG3, provider: slf-imis, code: "LAG3", name: Materdell, elev: 2300, lat: 46.4245, lon: 9.6978, type: snow_flat }
+  - { id: slf-BER3, provider: slf-imis, code: "BER3", name: Puoz Bass, elev: 2625, lat: 46.4409, lon: 9.9159, type: snow_flat }
+  - { id: slf-LAG2, provider: slf-imis, code: "LAG2", name: Tscheppa, elev: 2730, lat: 46.4514, lon: 9.7446, type: snow_flat }
+  - { id: slf-BEV2, provider: slf-imis, code: "BEV2", name: Valetta, elev: 2512, lat: 46.5396, lon: 9.8371, type: snow_flat }
+  - { id: slf-ALB2, provider: slf-imis, code: "ALB2", name: Teststation Albula, elev: 2322, lat: 46.5809, lon: 9.8362, type: snow_flat }
+profile_lines:
+  - { id: stmoritz-pizbernina, from: st-moritz, to: piz-bernina, sides: [St. Moritz, Piz Bernina] }
+  - { id: stmoritz-piznair, from: st-moritz, via: [corviglia], to: piz-nair, sides: [St. Moritz, Piz Nair] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: [St. Moritz, Saint Moritz, Engadin, Corviglia, Corvatsch]
+    fr: [Saint-Moritz, Engadine]
+    de: [St. Moritz, Engadin, Oberengadin]

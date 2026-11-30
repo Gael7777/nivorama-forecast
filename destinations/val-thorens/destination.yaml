@@ -1,0 +1,50 @@
+# Destination pack — STATIC knowledge. Val Thorens / Les Menuires (Belleville valley, 3 Vallées, Savoie), the highest ski resort in Europe, with the Maurienne side to the south.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: val-thorens
+name: Val Thorens
+subdomain: val-thorens
+country: FR
+timezone: Europe/Paris
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 6.56, lat: 45.3 }
+  size_m: 40000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [ign-rgealti, swissaltiregio, copernicus-glo30]
+  ortho_sources: [ign-ortho, swissimage]
+camera: { from: saint-martin-de-belleville, look_at: cime-caron, toward: aiguille-de-peclet }
+sides:
+  - { id: belleville, name: Belleville valley }
+  - { id: maurienne, name: Maurienne side }
+places:
+  - { id: cime-caron, name: Cime Caron, kind: summit, lon: 6.5606, lat: 45.2634, side: belleville, snap_m: 400, elev_official: 3195, elev_source: IGN map — VERIFY, status: draft }
+  - { id: aiguille-de-peclet, name: Aiguille de Péclet, kind: summit, lon: 6.6241, lat: 45.2813, side: belleville, snap_m: 400, elev_official: 3561, elev_source: IGN map — VERIFY, status: draft }
+  - { id: val-thorens, name: Val Thorens, kind: town, lon: 6.58, lat: 45.298, side: belleville, status: draft }
+  - { id: les-menuires, name: Les Menuires, kind: town, lon: 6.5374, lat: 45.3241, side: belleville, status: draft }
+  - { id: saint-martin-de-belleville, name: Saint-Martin-de-Belleville, kind: town, lon: 6.5055, lat: 45.3801, side: belleville, status: draft }
+  - { id: orelle, name: Orelle, kind: town, lon: 6.54, lat: 45.208, side: maurienne, status: draft }
+forecast_points:
+  - { id: valley, place: saint-martin-de-belleville, band: valley, verify_station: mf-73257001 }
+  - { id: mid, place: val-thorens, band: mid, verify_station: mf-73257005 }
+  - { id: summit, place: cime-caron, band: summit }
+  - { id: maurienne-valley, place: orelle, band: valley }
+avalanche: { provider: meteofrance-bra, massif: Vanoise }   # Belleville valley / 3 Vallées
+observation_stations:                       # from the data check (tools/resolve_pack.py): stations within 15 km of the centre
+  - { id: mf-73261003, provider: meteofrance-hor, code: "73261003", dept: 73, name: St Michel Maur, elev: 698, lat: 45.2182, lon: 6.4645 }
+  - { id: mf-73258001, provider: meteofrance-hor, code: "73258001", dept: 73, name: St-Martin De La Porte, elev: 763, lat: 45.2388, lon: 6.4462 }
+  - { id: mf-73261001, provider: meteofrance-hor, code: "73261001", dept: 73, name: St-Michel De Maurienne Le Thyl, elev: 1345, lat: 45.2237, lon: 6.4908 }
+  - { id: mf-73257001, provider: meteofrance-hor, code: "73257001", dept: 73, name: St-Martin De Belleville, elev: 1443, lat: 45.3682, lon: 6.5105 }
+  - { id: mf-73257005, provider: meteofrance-hor, code: "73257005", dept: 73, name: Val Thorens, elev: 2277, lat: 45.294, lon: 6.581 }
+  - { id: mf-73257003, provider: meteofrance-hor, code: "73257003", dept: 73, name: La Masse, elev: 2800, lat: 45.2973, lon: 6.5083 }
+profile_lines:
+  - { id: stmartin-caron, from: saint-martin-de-belleville, via: [les-menuires, val-thorens], to: cime-caron, sides: [Saint-Martin-de-Belleville, Cime Caron] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: [Val Thorens, Les Menuires, 3 Vallées, Three Valleys]
+    fr: [Val Thorens, Les Menuires, Les 3 Vallées, vallée des Belleville]
+    de: [Val Thorens, Drei Täler]

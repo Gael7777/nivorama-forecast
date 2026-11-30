@@ -1,0 +1,52 @@
+# Destination pack — Les Arcs (Bourg-Saint-Maurice / Arc 1600 · 1800 · 1950 · 2000), Haute-Tarentaise, Savoie.
+# Reviewed 2026-11-25. Summit heights = published values (sources below); village coordinates approximate (labels only).
+id: les-arcs
+name: Les Arcs
+subdomain: les-arcs
+country: FR
+timezone: Europe/Paris
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 6.8100, lat: 45.5850 }      # between Bourg-Saint-Maurice and the Aiguille Rouge; frame reaches La Thuile (IT) and Mont Pourri
+  size_m: 40000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [ign-rgealti, copernicus-glo30]   # France at 1 m→10 m; the Italian side (Valle d'Aosta) from GLO-30
+  ortho_sources: [ign-ortho]
+camera: { from: arc-1800, look_at: aiguille-rouge, toward: mont-pourri }
+places:
+  - { id: bourg-saint-maurice, name: Bourg-Saint-Maurice, kind: town, lon: 6.7697, lat: 45.6186, side: valley, status: reviewed }
+  - { id: arc-1600, name: Arc 1600, kind: town, lon: 6.7960, lat: 45.5935, side: resort, status: reviewed, note: "cirkwi.com / bamwor.com" }
+  - { id: arc-1800, name: Arc 1800, kind: town, lon: 6.7930, lat: 45.5870, side: resort, status: draft, note: "coordinates approximate — VERIFY" }
+  - { id: arc-1950, name: Arc 1950, kind: town, lon: 6.8278, lat: 45.5725, side: resort, status: reviewed, note: "aroundus.com" }
+  - { id: arc-2000, name: Arc 2000, kind: town, lon: 6.8315, lat: 45.5725, side: resort, status: draft, note: "coordinates approximate — VERIFY" }
+  - { id: villaroger, name: Villaroger, kind: town, lon: 6.8705, lat: 45.5870, side: resort, status: draft, note: "coordinates approximate — VERIFY" }
+  - { id: aiguille-rouge, name: Aiguille Rouge, kind: summit, lon: 6.8486, lat: 45.5519, side: resort, snap_m: 150,
+      elev_official: 3226, elev_source: "Les Arcs resort (lesarcs.com) — Wikipedia/IGN give 3227 m", status: reviewed }
+  - { id: mont-pourri, name: Mont Pourri, kind: summit, lon: 6.8602, lat: 45.5279, side: vanoise, snap_m: 150,
+      elev_official: 3779, elev_source: "Wikipedia / Peakbagger", status: reviewed }
+  - { id: la-thuile, name: La Thuile (IT), kind: town, lon: 6.9519, lat: 45.7136, side: italy, status: draft }
+forecast_points:
+  - { id: valley, place: bourg-saint-maurice, band: valley, verify_station: mf-73054001 }
+  - { id: mid, place: arc-1800, band: mid, elev: 1800, verify_station: mf-73197002, note: "Rosuel (1,557 m) is the nearest mid-slope Météo-France station, next valley" }
+  - { id: summit, place: aiguille-rouge, band: summit, verify_station: mf-73071403, note: "Bellecôte (2,992 m, La Plagne) is the nearest high station" }
+  - { id: italy-valley, place: la-thuile, band: valley }
+observation_stations:
+  - { id: mf-73054001, provider: meteofrance-hor, code: "73054001", dept: "73", name: Bourg-Saint-Maurice, elev: 865, lat: 45.6127, lon: 6.7633 }
+  - { id: mf-73197002, provider: meteofrance-hor, code: "73197002", dept: "73", name: Peisey-Nancroix Rosuel, elev: 1557, lat: 45.519, lon: 6.8063 }
+  - { id: mf-73093001, provider: meteofrance-hor, code: "73093001", dept: "73", name: Grande Parei, elev: 2260, lat: 45.6147, lon: 6.6475 }
+  - { id: mf-73071403, provider: meteofrance-hor, code: "73071403", dept: "73", name: Bellecôte, elev: 2992, lat: 45.489, lon: 6.7712 }
+profile_lines:
+  - { id: bourg-aiguillerouge, from: bourg-saint-maurice, via: [arc-1800], to: aiguille-rouge, sides: [Bourg-Saint-Maurice, Aiguille Rouge] }
+  - { id: bourg-montpourri, from: bourg-saint-maurice, to: mont-pourri, sides: [Bourg-Saint-Maurice, Mont Pourri] }
+avalanche:
+  provider: meteofrance-bra
+  massif: Haute-Tarentaise          # the ski area (Arc 1600–2000, Villaroger, Aiguille Rouge) lies in this BRA massif; the town itself is on the Beaufortain edge
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: [Les Arcs, Arc 1800, Arc 2000, Bourg-Saint-Maurice, Paradiski]
+    fr: [Les Arcs, Arc 1600, Arc 1800, Arc 1950, Arc 2000, Bourg-Saint-Maurice, Paradiski]
+    de: [Les Arcs, Arc 1800, Paradiski]

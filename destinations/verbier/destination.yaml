@@ -1,0 +1,47 @@
+# Destination pack — STATIC knowledge. Verbier / 4 Vallées (Val de Bagnes, Valais). All coordinates & heights draft until Gael reviews.
+id: verbier
+name: Verbier
+subdomain: verbier
+country: CH
+timezone: Europe/Zurich
+locales: [en, fr, de]
+avalanche: { provider: slf, region: CH-4115, region_name: "Martigny - Verbier" }
+terrain:
+  crs: EPSG:32632
+  center: { lon: 7.25, lat: 46.06 }          # Rhône bend (Martigny) to the Grand Combin
+  size_m: 40000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [swissaltiregio, copernicus-glo30]
+  ortho_sources: [swissimage]
+camera: { from: pierre-avoi, look_at: mont-fort, toward: grand-combin }     # hero view: from Pierre Avoi across Verbier to Mont Fort and the Grand Combin
+sides:
+  - { id: bagnes, name: Val de Bagnes }
+  - { id: verbier-shelf, name: Verbier sunny shelf }
+  - { id: combin, name: Grand Combin massif }
+  - { id: rhone, name: Rhône valley (Martigny) }
+places:
+  - { id: mont-fort, name: Mont Fort, kind: summit, lon: 7.3185, lat: 46.0815, side: verbier-shelf, elev_official: 3329, elev_source: "swisstopo national map — VERIFY (position located from swissALTIRegio peak search)", snap_m: 500, status: draft }
+  - { id: mont-gele, name: Mont Gelé, kind: summit, lon: 7.2850, lat: 46.1000, side: verbier-shelf, elev_official: 3023, elev_source: "swisstopo national map — VERIFY", snap_m: 500, status: draft }
+  - { id: grand-combin, name: Grand Combin, kind: summit, lon: 7.2990, lat: 45.9375, side: combin, elev_official: 4314, elev_source: "swisstopo national map (Grand Combin de Grafeneire) — VERIFY", snap_m: 600, status: draft }
+  - { id: pierre-avoi, name: Pierre Avoi, kind: summit, lon: 7.1999, lat: 46.1180, side: rhone, elev_official: 2473, elev_source: "swisstopo national map — VERIFY (position located from swissALTIRegio peak search)", snap_m: 500, status: draft }
+  - { id: verbier, name: Verbier, kind: town, lon: 7.2283, lat: 46.0965, side: verbier-shelf, status: draft }
+  - { id: le-chable, name: Le Châble, kind: town, lon: 7.2111, lat: 46.0794, side: bagnes, status: draft }
+  - { id: ruinettes, name: Les Ruinettes, kind: station, lon: 7.2470, lat: 46.0880, side: verbier-shelf, status: draft }
+  - { id: martigny, name: Martigny, kind: town, lon: 7.0717, lat: 46.1028, side: rhone, status: draft }
+  - { id: bourg-st-pierre, name: Bourg-St-Pierre, kind: town, lon: 7.2080, lat: 45.9500, side: combin, status: draft }
+forecast_points:
+  - { id: valley, place: le-chable, band: valley }
+  - { id: mid, place: ruinettes, band: mid, elev: 2195, note: "Les Ruinettes station — VERIFY height" }
+  - { id: summit, place: mont-fort, band: summit }
+  - { id: south-valley, lon: 7.2290, lat: 45.8220, elev: 1270, band: valley, note: "Étroubles (Valle d'Aosta), south side of the Great St Bernard — VERIFY" }
+observation_stations: []                    # SLF IMIS stations near Verbier: TODO (query measurement-api by bbox)
+profile_lines:
+  - { id: chable-montfort, from: le-chable, to: mont-fort, sides: [Val de Bagnes, Mont Fort] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: [Verbier, Val de Bagnes, 4 Vallées, Four Valleys]
+    fr: [Verbier, Val de Bagnes, 4 Vallées]
+    de: [Verbier, Val de Bagnes, 4 Täler]

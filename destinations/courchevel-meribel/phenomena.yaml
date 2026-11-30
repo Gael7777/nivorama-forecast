@@ -1,0 +1,118 @@
+# Local phenomena — STATIC knowledge + detection rules + indicator (severity levels). Every human text is an {en, fr, de} map.
+# Drafts: thresholds and wording await review by a local forecaster.
+- id: valley-inversion
+  name:
+    en: Valley temperature inversion
+    fr: Inversion de température
+    de: Temperaturinversion
+  summary:
+    en: 'The Moûtiers basin is a classic cold pool: on clear days it stays grey and cold while Courchevel and Méribel are
+      milder and sunny.'
+    fr: 'Le bassin de Moûtiers est un réservoir d''air froid classique : par temps clair il reste gris et froid pendant que
+      Courchevel et Méribel sont plus doux et ensoleillés.'
+    de: 'Das Becken von Moûtiers ist ein klassischer Kaltluftsee: bei klarem Wetter bleibt es grau und kalt, Courchevel und
+      Méribel sind milder und sonnig.'
+  detect:
+    all:
+    - var: t2m
+      at: valley
+      op: <
+      ref:
+        var: t_at_elev
+        at: mid
+      delta: -1.0
+  evidence:
+  - t2m@valley
+  - t_at_elev@mid
+  visual: cold-pool
+  indicator:
+    type: inversion_dT
+    label:
+      en: mid-slope minus valley
+      fr: mi-pente moins vallée
+      de: Mittelhang minus Tal
+    unit: °C
+    levels:
+    - 1
+    - 3
+    - 6
+  status: draft
+- id: sea-of-clouds
+  name:
+    en: Sea of clouds
+    fr: Mer de nuages
+    de: Nebelmeer
+  summary:
+    en: Low stratus fills the Moûtiers basin and the Tarentaise while the 3 Vallées are in the sun.
+    fr: Des stratus bas remplissent le bassin de Moûtiers et la Tarentaise pendant que les 3 Vallées sont au soleil.
+    de: Hochnebel füllt das Becken von Moûtiers und die Tarentaise, während die Drei Täler in der Sonne liegen.
+  detect:
+    all:
+    - ref_phenomenon: valley-inversion
+    - var: low_cloud
+      at: valley
+      op: '>='
+      value: 70
+    - var: total_cloud
+      at: summit
+      op: <=
+      value: 30
+  evidence:
+  - low_cloud@valley
+  - total_cloud@summit
+  indicator:
+    type: agreement
+    label:
+      en: models showing it
+      fr: modèles qui le prévoient
+      de: Modelle, die es zeigen
+    unit: '%'
+    levels:
+    - 34
+    - 50
+    - 75
+  visual: cloud-sea
+  status: draft
+- id: north-stau
+  name:
+    en: Northerly stau
+    fr: Flux de nord
+    de: Nordstau
+  summary:
+    en: North-westerly flow brings clouds and snow to the Tarentaise; the Maurienne is often drier.
+    fr: Le flux de nord-ouest apporte nuages et neige en Tarentaise ; la Maurienne est souvent plus sèche.
+    de: Nordwestströmung bringt Wolken und Schnee in die Tarentaise; die Maurienne bleibt oft trockener.
+  detect:
+    all:
+    - var: wind_dir_700
+      at: summit
+      op: between
+      value: &id001
+      - 280
+      - 360
+    - var: precip
+      at: valley
+      op: '>'
+      ref:
+        var: precip
+        at: maurienne-valley
+      delta: 2
+  evidence:
+  - wind_dir_700@summit
+  - precip@valley
+  - precip@maurienne-valley
+  visual: stau-clouds
+  indicator:
+    type: precip_sector
+    sector: *id001
+    at: valley
+    label:
+      en: precipitation in north-west flow
+      fr: précipitations en flux de nord-ouest
+      de: Niederschlag bei Nordwestströmung
+    unit: mm
+    levels:
+    - 2
+    - 10
+    - 25
+  status: draft

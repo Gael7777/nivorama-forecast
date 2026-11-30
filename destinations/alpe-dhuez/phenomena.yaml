@@ -1,0 +1,111 @@
+# Local phenomena — STATIC knowledge + detection rules + indicator (severity levels). Every human text is an {en, fr, de} map.
+# Drafts: thresholds and wording await review by a local forecaster.
+- id: valley-inversion
+  name:
+    en: Valley temperature inversion
+    fr: Inversion de température
+    de: Temperaturinversion
+  summary:
+    en: Cold air pools in the Bourg-d'Oisans plain; the Alpe d'Huez sun terrace is often milder.
+    fr: L'air froid stagne dans la plaine du Bourg-d'Oisans ; le balcon ensoleillé de l'Alpe d'Huez est souvent plus doux.
+    de: Kaltluft sammelt sich in der Ebene von Bourg-d'Oisans; die Sonnenterrasse von Alpe d'Huez ist oft milder.
+  detect:
+    all:
+    - var: t2m
+      at: valley
+      op: <
+      ref:
+        var: t_at_elev
+        at: mid
+      delta: -1.0
+  evidence:
+  - t2m@valley
+  - t_at_elev@mid
+  visual: cold-pool
+  indicator:
+    type: inversion_dT
+    label:
+      en: mid-slope minus valley
+      fr: mi-pente moins vallée
+      de: Mittelhang minus Tal
+    unit: °C
+    levels:
+    - 1
+    - 3
+    - 6
+  status: draft
+- id: sea-of-clouds
+  name:
+    en: Sea of clouds
+    fr: Mer de nuages
+    de: Nebelmeer
+  summary:
+    en: Low stratus fills the Romanche valley and Bourg-d'Oisans while Alpe d'Huez is in the sun.
+    fr: Des stratus bas remplissent la vallée de la Romanche et le Bourg-d'Oisans pendant que l'Alpe d'Huez est au soleil.
+    de: Hochnebel füllt das Romanchetal und Bourg-d'Oisans, während Alpe d'Huez in der Sonne liegt.
+  detect:
+    all:
+    - ref_phenomenon: valley-inversion
+    - var: low_cloud
+      at: valley
+      op: '>='
+      value: 70
+    - var: total_cloud
+      at: summit
+      op: <=
+      value: 30
+  evidence:
+  - low_cloud@valley
+  - total_cloud@summit
+  indicator:
+    type: agreement
+    label:
+      en: models showing it
+      fr: modèles qui le prévoient
+      de: Modelle, die es zeigen
+    unit: '%'
+    levels:
+    - 34
+    - 50
+    - 75
+  visual: cloud-sea
+  status: draft
+- id: north-stau
+  name:
+    en: Westerly stau
+    fr: Flux d'ouest
+    de: Weststau
+  summary:
+    en: Westerly to north-westerly flow piles clouds and snow against Belledonne and the Grandes Rousses.
+    fr: Le flux d'ouest à nord-ouest bloque nuages et neige sur Belledonne et les Grandes Rousses.
+    de: West- bis Nordwestströmung staut Wolken und Schnee an Belledonne und den Grandes Rousses.
+  detect:
+    all:
+    - var: wind_dir_700
+      at: summit
+      op: between
+      value: &id001
+      - 270
+      - 360
+    - var: precip
+      at: summit
+      op: '>='
+      value: 5
+  evidence:
+  - wind_dir_700@summit
+  - precip@summit
+  visual: stau-clouds
+  indicator:
+    type: precip_sector
+    sector: *id001
+    at: summit
+    label:
+      en: precipitation in west to north-west flow
+      fr: précipitations en flux d'ouest à nord-ouest
+      de: Niederschlag bei West- bis Nordwestströmung
+    unit: mm
+    levels:
+    - 2
+    - 10
+    - 25
+  status: draft

@@ -1,0 +1,5 @@
+# Python 3.11+. eccodes wheels bundle the ecCodes library (VERIFY on Windows: pip install eccodes then python -c "import eccodes").
+eccodes>=2.48
+ecmwf-opendata>=0.3
+pyyaml>=6
+numpy>=2

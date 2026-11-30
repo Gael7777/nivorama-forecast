@@ -1,0 +1,179 @@
+{
+ "destination": "zermatt",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 40000.0,
+ "res_m": 39.062,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  380886.9,
+  5074843.9,
+  420886.9,
+  5114843.9
+ ],
+ "wgs84_bbox": [
+  7.46676,
+  45.81687,
+  7.97491,
+  46.18258
+ ],
+ "min_m": 1022.94,
+ "max_m": 4610.95,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "swissaltiregio": 1.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "swissimage"
+ ],
+ "places": [
+  {
+   "id": "matterhorn",
+   "name": "Matterhorn",
+   "kind": "summit",
+   "side": "mattertal",
+   "u": 0.38012,
+   "v": 0.56337,
+   "elev_dem": 4449,
+   "snapped_m": 20,
+   "elev_dem_peak": 4472,
+   "elev": 4478,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "klein-matterhorn",
+   "name": "Klein Matterhorn",
+   "kind": "summit",
+   "side": "mattertal",
+   "u": 0.51662,
+   "v": 0.67138,
+   "elev_dem": 3868,
+   "snapped_m": 23,
+   "elev_dem_peak": 3880,
+   "elev": 3883,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "gornergrat",
+   "name": "Gornergrat",
+   "kind": "summit",
+   "side": "monte-rosa",
+   "u": 0.62487,
+   "v": 0.54837,
+   "elev_dem": 3105,
+   "snapped_m": 45,
+   "elev_dem_peak": 3131,
+   "elev": 3135,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "dufourspitze",
+   "name": "Dufourspitze (Monte Rosa)",
+   "kind": "summit",
+   "side": "monte-rosa",
+   "u": 0.78162,
+   "v": 0.67962,
+   "elev_dem": 4622,
+   "snapped_m": 18,
+   "elev_dem_peak": 4633,
+   "elev": 4634,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "zermatt",
+   "name": "Zermatt",
+   "kind": "town",
+   "side": "mattertal",
+   "u": 0.55723,
+   "v": 0.4434,
+   "elev_dem": 1602,
+   "elev": 1602,
+   "status": "draft"
+  },
+  {
+   "id": "tasch",
+   "name": "Täsch",
+   "kind": "town",
+   "side": "mattertal",
+   "u": 0.61543,
+   "v": 0.309,
+   "elev_dem": 1435,
+   "elev": 1435,
+   "status": "draft"
+  },
+  {
+   "id": "sunnegga",
+   "name": "Sunnegga",
+   "kind": "station",
+   "side": "mattertal",
+   "u": 0.6001,
+   "v": 0.4499,
+   "elev_dem": 2294,
+   "elev": 2294,
+   "status": "draft"
+  },
+  {
+   "id": "cervinia",
+   "name": "Breuil-Cervinia (IT)",
+   "kind": "town",
+   "side": "italy",
+   "u": 0.32126,
+   "v": 0.68096,
+   "elev_dem": 1991,
+   "elev": 1991,
+   "status": "draft"
+  }
+ ],
+ "stations": [
+  {
+   "id": "slf-GOR2",
+   "name": "Gornergratsee",
+   "elev": 2953,
+   "u": 0.62257,
+   "v": 0.53748,
+   "elev_dem": 2953
+  },
+  {
+   "id": "slf-ZER1",
+   "name": "Platthorn",
+   "elev": 3345,
+   "u": 0.53392,
+   "v": 0.35134,
+   "elev_dem": 3338
+  },
+  {
+   "id": "slf-ZER2",
+   "name": "Triftchumme",
+   "elev": 2752,
+   "u": 0.5162,
+   "v": 0.38301,
+   "elev_dem": 2753
+  },
+  {
+   "id": "slf-ANV3",
+   "name": "Tracuit",
+   "elev": 2589,
+   "u": 0.38257,
+   "v": 0.16132,
+   "elev_dem": 2588
+  },
+  {
+   "id": "slf-ZER4",
+   "name": "Stafelalp",
+   "elev": 2408,
+   "u": 0.46584,
+   "v": 0.505,
+   "elev_dem": 2409
+  }
+ ],
+ "attribution": [
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "© swisstopo, SWISSIMAGE."
+ ]
+}

@@ -1,0 +1,202 @@
+# Local phenomena — STATIC knowledge + detection rules + indicator (severity levels). Every human text is an {en, fr, de} map.
+# Drafts: thresholds and wording await review by a local forecaster.
+- id: valley-inversion
+  name:
+    en: Valley temperature inversion
+    fr: Inversion de température
+    de: Temperaturinversion
+  summary:
+    en: Cold air pools in the Val de Bagnes and the Rhône valley; the Verbier shelf and the slopes above are often milder and sunny.
+    fr: L'air froid stagne dans le Val de Bagnes et la vallée du Rhône ; le balcon de Verbier et les pentes au-dessus sont souvent plus doux et ensoleillés.
+    de: Kaltluft sammelt sich im Val de Bagnes und im Rhonetal; die Sonnenterrasse von Verbier und die Hänge darüber sind oft milder und sonnig.
+  detect:
+    all:
+    - var: t2m
+      at: valley
+      op: <
+      ref:
+        var: t_at_elev
+        at: mid
+      delta: -1.0
+  evidence:
+  - t2m@valley
+  - t_at_elev@mid
+  visual: cold-pool
+  indicator:
+    type: inversion_dT
+    label:
+      en: mid-slope minus valley
+      fr: mi-pente moins vallée
+      de: Mittelhang minus Tal
+    unit: °C
+    levels:
+    - 1
+    - 3
+    - 6
+  status: draft
+- id: sea-of-clouds
+  name:
+    en: Sea of clouds
+    fr: Mer de brouillard
+    de: Nebelmeer
+  summary:
+    en: Low stratus fills the Rhône valley below Verbier while the 4 Vallées sit in the sun.
+    fr: Des stratus bas remplissent la vallée du Rhône sous Verbier pendant que les 4 Vallées sont au soleil.
+    de: Hochnebel füllt das Rhonetal unterhalb von Verbier, während die 4 Vallées in der Sonne liegen.
+  detect:
+    all:
+    - ref_phenomenon: valley-inversion
+    - var: low_cloud
+      at: valley
+      op: '>='
+      value: 70
+    - var: total_cloud
+      at: summit
+      op: <=
+      value: 30
+  evidence:
+  - low_cloud@valley
+  - total_cloud@summit
+  indicator:
+    type: agreement
+    label:
+      en: models showing it
+      fr: modèles qui le prévoient
+      de: Modelle, die es zeigen
+    unit: '%'
+    levels:
+    - 34
+    - 50
+    - 75
+  visual: cloud-sea
+  status: draft
+- id: south-foehn
+  name:
+    en: South foehn
+    fr: Foehn du sud
+    de: Südföhn
+  summary:
+    en: 'Southerly flow over the Great St Bernard: snow or rain on the Aosta side, wind and drying on the Verbier side.'
+    fr: 'Flux de sud sur le Grand-Saint-Bernard : neige ou pluie côté Aoste, vent et assèchement côté Verbier.'
+    de: 'Südströmung über den Grossen St. Bernhard: Schnee oder Regen auf der Aosta-Seite, Wind und Abtrocknung auf der Verbier-Seite.'
+  detect:
+    all:
+    - var: wind_dir_700
+      at: summit
+      op: between
+      value:
+      - 150
+      - 240
+    - var: wind_speed_700
+      at: summit
+      op: '>='
+      value: 40
+    - var: precip
+      at: south-valley
+      op: '>'
+      ref:
+        var: precip
+        at: valley
+      delta: 2
+  evidence:
+  - wind_dir_700@summit
+  - wind_speed_700@summit
+  - precip@south-valley
+  visual: foehn-wall
+  indicator:
+    type: wind_sector
+    sector:
+    - 150
+    - 240
+    label:
+      en: southerly wind at 3,000 m
+      fr: vent de sud à 3 000 m
+      de: Südwind auf 3000 m
+    unit: km/h
+    levels:
+    - 30
+    - 50
+    - 80
+  status: draft
+- id: west-stau
+  name:
+    en: Westerly snow
+    fr: Retour d'ouest
+    de: Weststau
+  summary:
+    en: West to north-west flow funnels up the Rhône and loads the Verbier side with snow.
+    fr: Le flux d'ouest à nord-ouest s'engouffre dans la vallée du Rhône et charge le secteur de Verbier en neige.
+    de: West- bis Nordwestströmung zieht ins Rhonetal und bringt der Region Verbier Schnee.
+  detect:
+    all:
+    - var: wind_dir_700
+      at: summit
+      op: between
+      value:
+      - 240
+      - 330
+    - var: precip
+      at: valley
+      op: '>='
+      value: 3
+  evidence:
+  - wind_dir_700@summit
+  - precip@valley
+  indicator:
+    type: precip_sector
+    sector:
+    - 240
+    - 330
+    at: valley
+    label:
+      en: precipitation in west flow
+      fr: précipitations en flux d'ouest
+      de: Niederschlag bei Westströmung
+    unit: mm
+    levels:
+    - 2
+    - 10
+    - 25
+  visual: stau-clouds
+  status: draft
+- id: retour-d-est
+  name:
+    en: Return from the east
+    fr: Retour d'est
+    de: Ostlage
+  summary:
+    en: Easterly/south-easterly flow from the Po plain can dump heavy snow on the Great St Bernard and the southern ridges.
+    fr: Un flux d'est à sud-est depuis la plaine du Pô peut déverser beaucoup de neige sur le Grand-Saint-Bernard et les crêtes sud.
+    de: Ost- bis Südostströmung aus der Poebene kann am Grossen St. Bernhard und an den Südkämmen viel Schnee bringen.
+  detect:
+    all:
+    - var: wind_dir_700
+      at: summit
+      op: between
+      value:
+      - 60
+      - 150
+    - var: precip
+      at: south-valley
+      op: '>='
+      value: 5
+  evidence:
+  - wind_dir_700@summit
+  - precip@south-valley
+  visual: stau-clouds
+  indicator:
+    type: precip_sector
+    sector:
+    - 60
+    - 150
+    at: summit
+    label:
+      en: precipitation in east flow
+      fr: précipitations en flux d'est
+      de: Niederschlag bei Ostströmung
+    unit: mm
+    levels:
+    - 5
+    - 15
+    - 40
+  status: draft

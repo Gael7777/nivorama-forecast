@@ -1,0 +1,51 @@
+# Destination pack — STATIC knowledge. Saas-Fee / Saastal (Valais), glacier ski area up to the Allalin, with Macugnaga across the Monte Moro.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: saas-fee
+name: Saas-Fee
+subdomain: saas-fee
+country: CH
+timezone: Europe/Zurich
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 7.93, lat: 46.09 }
+  size_m: 40000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [swissaltiregio, copernicus-glo30]
+  ortho_sources: [swissimage]
+camera: { from: weissmies, look_at: allalinhorn, toward: dom }
+sides:
+  - { id: saastal, name: Saastal }
+  - { id: mischabel, name: Mischabel range }
+  - { id: italy, name: Italian side (Valle Anzasca) }
+places:
+  - { id: allalinhorn, name: Allalinhorn, kind: summit, lon: 7.8946, lat: 46.0465, side: saastal, snap_m: 300, elev_official: 4027, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: dom, name: Dom, kind: summit, lon: 7.8584, lat: 46.0942, side: mischabel, snap_m: 300, elev_official: 4545, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: weissmies, name: Weissmies, kind: summit, lon: 8.0129, lat: 46.1278, side: saastal, snap_m: 300, elev_official: 4017, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: saas-fee, name: Saas-Fee, kind: town, lon: 7.9275, lat: 46.1086, side: saastal, status: draft }
+  - { id: saas-grund, name: Saas-Grund, kind: town, lon: 7.9369, lat: 46.1222, side: saastal, status: draft }
+  - { id: saas-fee-slope, name: Slopes above Saas-Fee, kind: point, lon: 7.9118, lat: 46.0848, side: saastal, status: draft, note: "mid-slope point below the Felskinn, height from the DEM (about 2,430 m)" }
+  - { id: macugnaga, name: Macugnaga (IT), kind: town, lon: 7.9673, lat: 45.9688, side: italy, status: draft }
+forecast_points:
+  - { id: valley, place: saas-grund, band: valley }
+  - { id: mid, place: saas-fee-slope, band: mid }
+  - { id: summit, place: allalinhorn, band: summit }
+  - { id: italy-valley, place: macugnaga, band: valley }
+avalanche: { provider: slf, region: CH-4223 }   # EAWS micro-region of Saas-Fee, Saas-Grund and the Allalin (data check)
+observation_stations:                       # from the data check (tools/resolve_pack.py): stations within 15 km of the centre
+  - { id: slf-SAA1, provider: slf-imis, code: "SAA1", name: Platthorn, elev: 3245, lat: 46.1663, lon: 7.8613, type: wind }
+  - { id: slf-SPN3, provider: slf-imis, code: "SPN3", name: Wenghorn, elev: 2424, lat: 46.178, lon: 8.0452, type: snow_flat }
+  - { id: slf-SAA2, provider: slf-imis, code: "SAA2", name: Seetal, elev: 2480, lat: 46.1718, lon: 7.8794, type: snow_flat }
+  - { id: slf-SAA4, provider: slf-imis, code: "SAA4", name: Gibidum, elev: 2680, lat: 46.1245, lon: 7.9055, type: snow_flat }
+  - { id: slf-SAA5, provider: slf-imis, code: "SAA5", name: Mälliga, elev: 2952, lat: 46.1275, lon: 7.9814, type: snow_flat }
+profile_lines:
+  - { id: saasgrund-allalin, from: saas-grund, via: [saas-fee], to: allalinhorn, sides: [Saas-Grund, Allalinhorn] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: [Saas-Fee, Saastal, Allalin]
+    fr: [Saas-Fee, vallée de Saas]
+    de: [Saas-Fee, Saastal, Allalin]

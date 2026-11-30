@@ -1,0 +1,121 @@
+{
+ "destination": "alpe-dhuez",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 40000.0,
+ "res_m": 39.062,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  249473.5,
+  4978236.3,
+  289473.5,
+  5018236.3
+ ],
+ "wgs84_bbox": [
+  5.82613,
+  44.91344,
+  6.31546,
+  45.28607
+ ],
+ "min_m": 214.86,
+ "max_m": 3919.58,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "ign-rgealti": 1.0,
+  "swissaltiregio": 0.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "ign-ortho",
+  "swissimage"
+ ],
+ "places": [
+  {
+   "id": "pic-blanc",
+   "name": "Pic Blanc",
+   "kind": "summit",
+   "side": "grandes-rousses",
+   "u": 0.61612,
+   "v": 0.43412,
+   "elev_dem": 3312,
+   "snapped_m": 24,
+   "elev_dem_peak": 3314,
+   "elev": 3330,
+   "elev_source": "Alpe d'Huez resort (IGN gives 3,327 m) — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "alpe-dhuez",
+   "name": "Alpe d'Huez",
+   "kind": "town",
+   "side": "oisans",
+   "u": 0.49586,
+   "v": 0.52182,
+   "elev_dem": 1820,
+   "elev": 1820,
+   "status": "draft"
+  },
+  {
+   "id": "le-bourg-doisans",
+   "name": "Le Bourg-d'Oisans",
+   "kind": "town",
+   "side": "oisans",
+   "u": 0.4167,
+   "v": 0.62294,
+   "elev_dem": 719,
+   "elev": 719,
+   "status": "draft"
+  },
+  {
+   "id": "allemont",
+   "name": "Allemont",
+   "kind": "town",
+   "side": "grandes-rousses",
+   "u": 0.44404,
+   "v": 0.41453,
+   "elev_dem": 772,
+   "elev": 772,
+   "status": "draft"
+  }
+ ],
+ "stations": [
+  {
+   "id": "mf-38527001",
+   "name": "Vaujany",
+   "elev": 772,
+   "u": 0.46015,
+   "v": 0.36173,
+   "elev_dem": 774
+  },
+  {
+   "id": "mf-38285001",
+   "name": "Ornon",
+   "elev": 950,
+   "u": 0.33233,
+   "v": 0.62816,
+   "elev_dem": 968
+  },
+  {
+   "id": "mf-38191002",
+   "name": "Alpe-D'Huez",
+   "elev": 1860,
+   "u": 0.52966,
+   "v": 0.535,
+   "elev_dem": 1860
+  },
+  {
+   "id": "mf-38005402",
+   "name": "Aigleton-Nivose",
+   "elev": 2240,
+   "u": 0.4508,
+   "v": 0.1339,
+   "elev_dem": 2234
+  }
+ ],
+ "attribution": [
+  "IGN – RGE ALTI®, Licence Ouverte Etalab 2.0 (updates stopped in 2024).",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0.",
+  "© swisstopo, SWISSIMAGE."
+ ]
+}

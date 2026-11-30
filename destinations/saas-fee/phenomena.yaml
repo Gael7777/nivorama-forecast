@@ -1,0 +1,123 @@
+# Local phenomena — STATIC knowledge + detection rules + indicator (severity levels). Every human text is an {en, fr, de} map.
+# Drafts: thresholds and wording await review by a local forecaster.
+- id: valley-inversion
+  name:
+    en: Valley temperature inversion
+    fr: Inversion de température
+    de: Temperaturinversion
+  summary:
+    en: Cold air pools in the Saastal and the Rhône valley; the Saas-Fee terrace and the glacier are often milder.
+    fr: L'air froid stagne dans la vallée de Saas et la vallée du Rhône ; la terrasse de Saas-Fee et le glacier sont souvent
+      plus doux.
+    de: Kaltluft sammelt sich im Saastal und im Rhonetal; die Terrasse von Saas-Fee und der Gletscher sind oft milder.
+  detect:
+    all:
+    - var: t2m
+      at: valley
+      op: <
+      ref:
+        var: t_at_elev
+        at: mid
+      delta: -1.0
+  evidence:
+  - t2m@valley
+  - t_at_elev@mid
+  visual: cold-pool
+  indicator:
+    type: inversion_dT
+    label:
+      en: mid-slope minus valley
+      fr: mi-pente moins vallée
+      de: Mittelhang minus Tal
+    unit: °C
+    levels:
+    - 1
+    - 3
+    - 6
+  status: draft
+- id: sea-of-clouds
+  name:
+    en: Sea of clouds
+    fr: Mer de nuages
+    de: Nebelmeer
+  summary:
+    en: Low stratus fills the Rhône valley and the lower Saastal while the glacier is in the sun.
+    fr: Des stratus bas remplissent la vallée du Rhône et le bas de la vallée de Saas pendant que le glacier est au soleil.
+    de: Hochnebel füllt das Rhonetal und das untere Saastal, während der Gletscher in der Sonne liegt.
+  detect:
+    all:
+    - ref_phenomenon: valley-inversion
+    - var: low_cloud
+      at: valley
+      op: '>='
+      value: 70
+    - var: total_cloud
+      at: summit
+      op: <=
+      value: 30
+  evidence:
+  - low_cloud@valley
+  - total_cloud@summit
+  indicator:
+    type: agreement
+    label:
+      en: models showing it
+      fr: modèles qui le prévoient
+      de: Modelle, die es zeigen
+    unit: '%'
+    levels:
+    - 34
+    - 50
+    - 75
+  visual: cloud-sea
+  status: draft
+- id: south-foehn
+  name:
+    en: South foehn
+    fr: Foehn du sud
+    de: Südföhn
+  summary:
+    en: 'Southerly flow over the Monte Moro: heavy snow on the Macugnaga side and on the glacier, wind and dry air down in
+      the Saastal.'
+    fr: 'Flux de sud sur le Monte Moro : fortes chutes côté Macugnaga et sur le glacier, vent et air sec dans la vallée de
+      Saas.'
+    de: 'Südströmung über den Monte Moro: starker Schneefall auf der Seite von Macugnaga und am Gletscher, Wind und trockene
+      Luft im Saastal.'
+  detect:
+    all:
+    - var: wind_dir_700
+      at: summit
+      op: between
+      value: &id001
+      - 150
+      - 240
+    - var: wind_speed_700
+      at: summit
+      op: '>='
+      value: 40
+    - var: precip
+      at: italy-valley
+      op: '>'
+      ref:
+        var: precip
+        at: valley
+      delta: 2
+  evidence:
+  - wind_dir_700@summit
+  - wind_speed_700@summit
+  - precip@italy-valley
+  - rh@valley
+  visual: foehn-wall
+  indicator:
+    type: wind_sector
+    sector: *id001
+    label:
+      en: southerly wind at 3,000 m
+      fr: vent de sud à 3 000 m
+      de: Südwind auf 3000 m
+    unit: km/h
+    levels:
+    - 30
+    - 50
+    - 80
+  status: draft

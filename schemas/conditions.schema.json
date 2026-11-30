@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nivorama/conditions.schema.json",
+  "title": "Conditions (DYNAMIC, one file per destination per run)",
+  "description": "Output of the rules engine: which catalogued phenomena are active, with the numbers that prove it. Every value carries provenance.",
+  "type": "object",
+  "required": ["destination", "generated_at", "valid_from", "valid_to", "phenomena"],
+  "definitions": {
+    "evidence": {
+      "type": "object", "required": ["var", "at", "value", "source", "run"],
+      "properties": { "var": { "type": "string" }, "at": { "type": "string" }, "value": { "type": ["number", "null"] },
+        "unit": { "type": "string" }, "source": { "type": "string", "description": "model id or station provider:code" },
+        "run": { "type": "string", "format": "date-time" } }
+    }
+  },
+  "properties": {
+    "destination": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "valid_from": { "type": "string", "format": "date-time" },
+    "valid_to": { "type": "string", "format": "date-time" },
+    "phenomena": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "active", "agreement", "evidence"],
+        "properties": {
+          "id": { "type": "string", "description": "id from destinations/<id>/phenomena.yaml" },
+          "active": { "type": "boolean" },
+          "agreement": { "type": "number", "minimum": 0, "maximum": 1, "description": "share of models in which the rule fires" },
+          "top_m": { "type": ["number", "null"], "description": "e.g. inversion / cloud-sea top" },
+          "evidence": { "type": "array", "items": { "$ref": "#/definitions/evidence" } }
+        }
+      }
+    },
+    "snow": {
+      "type": "array",
+      "items": { "type": "object", "required": ["station", "snow_depth_cm", "observed_at", "source"],
+        "properties": { "station": { "type": "string" }, "snow_depth_cm": { "type": ["number", "null"] }, "new_snow_24h_cm": { "type": ["number", "null"] },
+          "observed_at": { "type": "string", "format": "date-time" }, "source": { "type": "string" } } }
+    }
+  }
+}

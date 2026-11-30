@@ -1,0 +1,173 @@
+{
+ "destination": "grenoble",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 50000.0,
+ "res_m": 48.828,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  219699.0,
+  4984197.0,
+  269699.0,
+  5034197.0
+ ],
+ "wgs84_bbox": [
+  5.4463,
+  44.9559,
+  6.05619,
+  45.42335
+ ],
+ "min_m": 174.92,
+ "max_m": 3001.9,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "ign-rgealti": 1.0,
+  "swissaltiregio": 0.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "ign-ortho",
+  "swissimage"
+ ],
+ "places": [
+  {
+   "id": "croix-de-chamrousse",
+   "name": "Croix de Chamrousse",
+   "kind": "summit",
+   "side": "belledonne",
+   "u": 0.7363,
+   "v": 0.6515,
+   "elev_dem": 2247,
+   "snapped_m": 12,
+   "elev_dem_peak": 2248,
+   "elev": 2253,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "chamechaude",
+   "name": "Chamechaude",
+   "kind": "summit",
+   "side": "chartreuse",
+   "u": 0.5687,
+   "v": 0.2851,
+   "elev_dem": 2045,
+   "snapped_m": 35,
+   "elev_dem_peak": 2078,
+   "elev": 2082,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "moucherotte",
+   "name": "Le Moucherotte",
+   "kind": "summit",
+   "side": "vercors",
+   "u": 0.3219,
+   "v": 0.5875,
+   "elev_dem": 1879,
+   "snapped_m": 36,
+   "elev_dem_peak": 1881,
+   "elev": 1901,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "grenoble",
+   "name": "Grenoble",
+   "kind": "town",
+   "side": "basin",
+   "u": 0.4598,
+   "v": 0.50171,
+   "elev_dem": 212,
+   "elev": 212,
+   "status": "draft"
+  },
+  {
+   "id": "chamrousse",
+   "name": "Chamrousse",
+   "kind": "town",
+   "side": "belledonne",
+   "u": 0.6956,
+   "v": 0.65014,
+   "elev_dem": 1671,
+   "elev": 1671,
+   "status": "draft"
+  },
+  {
+   "id": "voiron",
+   "name": "Voiron",
+   "kind": "town",
+   "side": "basin",
+   "u": 0.26813,
+   "v": 0.10316,
+   "elev_dem": 283,
+   "elev": 283,
+   "status": "draft"
+  }
+ ],
+ "stations": [
+  {
+   "id": "mf-38185012",
+   "name": "Grenoble-Cea-Radome",
+   "elev": 213,
+   "u": 0.39639,
+   "v": 0.44793,
+   "elev_dem": 213
+  },
+  {
+   "id": "mf-38538002",
+   "name": "Grenoble - Lvd",
+   "elev": 220,
+   "u": 0.65711,
+   "v": 0.44571,
+   "elev_dem": 219
+  },
+  {
+   "id": "mf-38524001",
+   "name": "Varces",
+   "elev": 253,
+   "u": 0.40976,
+   "v": 0.69396,
+   "elev_dem": 253
+  },
+  {
+   "id": "mf-38153001",
+   "name": "Engins",
+   "elev": 877,
+   "u": 0.29008,
+   "v": 0.52208,
+   "elev_dem": 865
+  },
+  {
+   "id": "mf-38442008",
+   "name": "St-Pierre-Les Egaux",
+   "elev": 950,
+   "u": 0.59574,
+   "v": 0.22054,
+   "elev_dem": 945
+  },
+  {
+   "id": "mf-38472403",
+   "name": "Col De Porte-Nivose",
+   "elev": 1325,
+   "u": 0.5334,
+   "v": 0.26768,
+   "elev_dem": 1325
+  },
+  {
+   "id": "mf-38567002",
+   "name": "Chamrousse",
+   "elev": 1730,
+   "u": 0.69624,
+   "v": 0.64571,
+   "elev_dem": 1732
+  }
+ ],
+ "attribution": [
+  "IGN – RGE ALTI®, Licence Ouverte Etalab 2.0 (updates stopped in 2024).",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0.",
+  "© swisstopo, SWISSIMAGE."
+ ]
+}

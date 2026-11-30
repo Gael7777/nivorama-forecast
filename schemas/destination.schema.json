@@ -1,0 +1,202 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nivorama/destination.schema.json",
+  "title": "Destination pack (static knowledge)",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "subdomain",
+    "country",
+    "timezone",
+    "terrain",
+    "places",
+    "forecast_points"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "subdomain": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "country": {
+      "enum": [
+        "FR",
+        "CH",
+        "IT",
+        "AT",
+        "DE"
+      ]
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "en",
+          "fr",
+          "de",
+          "it"
+        ]
+      }
+    },
+    "terrain": {
+      "type": "object",
+      "required": [
+        "crs",
+        "center",
+        "size_m",
+        "master_res_m",
+        "web_grid",
+        "texture_px",
+        "dem_sources"
+      ],
+      "properties": {
+        "center": {
+          "type": "object",
+          "required": [
+            "lon",
+            "lat"
+          ]
+        },
+        "size_m": {
+          "type": "number",
+          "minimum": 5000,
+          "maximum": 80000
+        },
+        "master_res_m": {
+          "type": "number",
+          "minimum": 1
+        },
+        "web_grid": {
+          "enum": [
+            513,
+            1025,
+            2049
+          ]
+        },
+        "dem_sources": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ign-rgealti",
+              "swissaltiregio",
+              "copernicus-glo30"
+            ]
+          },
+          "minItems": 1
+        },
+        "ortho_sources": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ign-ortho",
+              "swissimage"
+            ]
+          }
+        }
+      }
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "lon",
+          "lat",
+          "status"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "summit",
+              "town",
+              "station",
+              "pass",
+              "lake",
+              "glacier",
+              "point"
+            ]
+          },
+          "elev_official": {
+            "type": "number"
+          },
+          "elev_source": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "reviewed"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "summit"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "elev_official",
+            "elev_source"
+          ]
+        }
+      }
+    },
+    "forecast_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "band"
+        ],
+        "properties": {
+          "band": {
+            "enum": [
+              "valley",
+              "mid",
+              "summit"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "i18nText": {
+      "description": "Translatable text: a plain string (same in every language, e.g. a proper noun) or a map locale -> text; 'en' required",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": [
+            "en"
+          ],
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+          }
+        }
+      ]
+    }
+  }
+}

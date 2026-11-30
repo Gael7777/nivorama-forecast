@@ -1,0 +1,63 @@
+# Destination pack — STATIC knowledge (changes rarely, human-reviewed). Live values never go here.
+# Schema: schemas/destination.schema.json. Status of each block: draft | reviewed (by Gael).
+id: chamonix
+name: Chamonix-Mont-Blanc
+subdomain: chamonix            # → chamonix.nivorama.com (decision pending, task #889)
+country: FR
+timezone: Europe/Paris
+locales: [en, fr, de]
+avalanche: { provider: meteofrance-bra, massif: Mont-Blanc }   # VERIFY massif id
+terrain:
+  crs: EPSG:32632
+  center: { lon: 6.91, lat: 45.92 }
+  size_m: 40000
+  master_res_m: 10               # analysis grid (IGN RGE ALTI where available)
+  web_grid: 1025                 # mesh heightmap samples per side
+  texture_px: 3000               # normal/cavity + ortho textures (desktop, ~6 MB); mobile = half
+  dem_sources: [ign-rgealti, swissaltiregio, copernicus-glo30]   # priority order
+  ortho_sources: [ign-ortho, swissimage]
+camera: { from: brevent, look_at: aiguille-du-midi, toward: mont-blanc }   # hero view: from above Le Brévent towards Mont Blanc
+sides:                           # used for per-side statements ("which side when")
+  - { id: aiguilles-rouges, name: Aiguilles Rouges }
+  - { id: mont-blanc, name: Mont-Blanc massif }
+  - { id: valley, name: Valley floor }
+  - { id: italy, name: Italian side (Val Veny / Val Ferret) }
+  - { id: switzerland, name: Swiss side (Trient) }
+places:
+  # elev_official = surveyed/published height shown to users (with source). elev_dem is computed at build time.
+  - { id: mont-blanc, name: Mont Blanc, kind: summit, lon: 6.8652, lat: 45.8326, side: mont-blanc,
+      elev_official: 4807.47, elev_source: "Géomètres-experts de Haute-Savoie, survey Sept 2026 (published 14 Oct 2026); ice cap, varies ±2 m", status: reviewed }
+  - { id: aiguille-du-midi, name: Aiguille du Midi, kind: summit, lon: 6.8874, lat: 45.8786, side: mont-blanc, elev_official: 3842, elev_source: "IGN map — VERIFY", status: draft }
+  - { id: aiguille-verte, name: Aiguille Verte, kind: summit, lon: 6.9703, lat: 45.9347, side: mont-blanc, elev_official: 4122, elev_source: "IGN map — VERIFY", status: draft }
+  - { id: brevent, name: Le Brévent, kind: summit, lon: 6.8380, lat: 45.9340, side: aiguilles-rouges, elev_official: 2525, elev_source: "IGN map — VERIFY", status: draft }
+  - { id: chamonix, name: Chamonix, kind: town, lon: 6.8694, lat: 45.9237, side: valley, status: draft }
+  - { id: les-houches, name: Les Houches, kind: town, lon: 6.7990, lat: 45.8910, side: valley, status: draft }
+  - { id: argentiere, name: Argentière, kind: town, lon: 6.9264, lat: 45.9826, side: valley, status: draft }
+  - { id: vallorcine, name: Vallorcine, kind: town, lon: 6.9310, lat: 46.0320, side: valley, status: draft }
+  - { id: trient, name: Trient (CH), kind: town, lon: 7.0040, lat: 46.0560, side: switzerland, status: draft }
+  - { id: courmayeur, name: Courmayeur (IT), kind: town, lon: 6.9727, lat: 45.7915, side: italy, status: draft }
+forecast_points:                 # where model values are sampled; band = valley|mid|summit
+  - { id: valley, place: chamonix, band: valley, verify_station: mf-74056001 }
+  - { id: mid, lon: 6.8770, lat: 45.9450, elev: 1900, band: mid, note: "Planpraz area — VERIFY", verify_station: mf-74056005 }
+  - { id: summit, place: aiguille-du-midi, band: summit, verify_station: mf-74056006 }
+  - { id: italy-valley, place: courmayeur, band: valley }
+observation_stations:            # verification transect. Météo-France hourly climatological data (Licence Ouverte v2, data.gouv.fr), coordinates from the files
+  - { id: mf-74266001, provider: meteofrance-hor, code: "74266001", dept: "74", name: Servoz, elev: 815, lat: 45.9312, lon: 6.7673 }
+  - { id: mf-74143003, provider: meteofrance-hor, code: "74143003", dept: "74", name: Les Houches, elev: 1004, lat: 45.8925, lon: 6.8007 }
+  - { id: mf-74056001, provider: meteofrance-hor, code: "74056001", dept: "74", name: Chamonix, elev: 1042, lat: 45.9295, lon: 6.8775 }
+  - { id: mf-74290003, provider: meteofrance-hor, code: "74290003", dept: "74", name: Vallorcine, elev: 1326, lat: 46.0203, lon: 6.9192 }
+  - { id: mf-74056005, provider: meteofrance-hor, code: "74056005", dept: "74", name: Le Tour, elev: 1500, lat: 46.0038, lon: 6.9485 }
+  - { id: mf-74056405, provider: meteofrance-hor, code: "74056405", dept: "74", name: Aiguilles Rouges, elev: 2365, lat: 45.9863, lon: 6.8968 }
+  - { id: mf-74056421, provider: meteofrance-hor, code: "74056421", dept: "74", name: Couvercle, elev: 2758, lat: 45.9097, lon: 6.9588 }
+  - { id: mf-74056006, provider: meteofrance-hor, code: "74056006", dept: "74", name: Aiguille du Midi, elev: 3845, lat: 45.8785, lon: 6.8875 }
+  - { id: slf-FOU2, provider: slf-imis, code: FOU2, name: Glacier de l'Evole, elev: 2800, type: snow }
+  - { id: slf-FNH2, provider: slf-imis, code: FNH2, name: L'Ecreuleuse, elev: 2252, type: snow }
+profile_lines:
+  - { id: brevent-montblanc, from: brevent, to: mont-blanc, sides: [Aiguilles Rouges, Mont-Blanc massif] }   # through the valley up to the summit
+  - { id: brevent-midi, from: brevent, to: aiguille-du-midi, sides: [Aiguilles Rouges, Mont-Blanc massif] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName. Optional title/description overrides per locale.
+seo:
+  aliases:
+    en: [Chamonix, Chamonix Valley, Chamonix Mont Blanc, Mont Blanc]
+    fr: [Chamonix, Cham, vallée de Chamonix, Chamonix-Mont-Blanc, Mont-Blanc]
+    de: [Chamonix, Chamonix-Tal, Mont Blanc]

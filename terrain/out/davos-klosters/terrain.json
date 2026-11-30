@@ -1,0 +1,221 @@
+{
+ "destination": "davos-klosters",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 40000.0,
+ "res_m": 39.062,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  544075.5,
+  5165504.2,
+  584075.5,
+  5205504.2
+ ],
+ "wgs84_bbox": [
+  9.57591,
+  46.64165,
+  10.10584,
+  46.99772
+ ],
+ "min_m": 531.11,
+ "max_m": 3391.46,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "swissaltiregio": 1.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "swissimage"
+ ],
+ "places": [
+  {
+   "id": "weissfluhgipfel",
+   "name": "Weissfluhgipfel",
+   "kind": "summit",
+   "side": "davos",
+   "u": 0.41212,
+   "v": 0.45838,
+   "elev_dem": 2818,
+   "snapped_m": 153,
+   "elev_dem_peak": 2841,
+   "elev": 2844,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "jakobshorn",
+   "name": "Jakobshorn",
+   "kind": "summit",
+   "side": "davos",
+   "u": 0.51912,
+   "v": 0.63213,
+   "elev_dem": 2469,
+   "snapped_m": 170,
+   "elev_dem_peak": 2588,
+   "elev": 2590,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "gotschnagrat",
+   "name": "Gotschnagrat",
+   "kind": "summit",
+   "side": "prattigau",
+   "u": 0.51662,
+   "v": 0.39262,
+   "elev_dem": 1977,
+   "snapped_m": 403,
+   "elev_dem_peak": 2268,
+   "elev": 2285,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "davos",
+   "name": "Davos",
+   "kind": "town",
+   "side": "davos",
+   "u": 0.46943,
+   "v": 0.56756,
+   "elev_dem": 1541,
+   "elev": 1541,
+   "status": "draft"
+  },
+  {
+   "id": "klosters",
+   "name": "Klosters",
+   "kind": "town",
+   "side": "prattigau",
+   "u": 0.57474,
+   "v": 0.36137,
+   "elev_dem": 1190,
+   "elev": 1190,
+   "status": "draft"
+  },
+  {
+   "id": "weissfluhjoch",
+   "name": "Weissfluhjoch",
+   "kind": "station",
+   "side": "davos",
+   "u": 0.43537,
+   "v": 0.46484,
+   "elev_dem": 2663,
+   "elev": 2663,
+   "status": "draft"
+  },
+  {
+   "id": "kublis",
+   "name": "Küblis",
+   "kind": "town",
+   "side": "prattigau",
+   "u": 0.38106,
+   "v": 0.23784,
+   "elev_dem": 820,
+   "elev": 820,
+   "status": "draft"
+  }
+ ],
+ "stations": [
+  {
+   "id": "slf-DAV2",
+   "name": "Bärentälli",
+   "elev": 2558,
+   "u": 0.46422,
+   "v": 0.83683,
+   "elev_dem": 2558
+  },
+  {
+   "id": "slf-KLO1",
+   "name": "Sant Jaggem",
+   "elev": 2542,
+   "u": 0.55125,
+   "v": 0.21938,
+   "elev_dem": 2538
+  },
+  {
+   "id": "slf-KLO3",
+   "name": "Gatschiefer",
+   "elev": 2299,
+   "u": 0.67417,
+   "v": 0.43886,
+   "elev_dem": 2298
+  },
+  {
+   "id": "slf-FLU2",
+   "name": "Flüelapass",
+   "elev": 2394,
+   "u": 0.70516,
+   "v": 0.68465,
+   "elev_dem": 2395
+  },
+  {
+   "id": "slf-DAV3",
+   "name": "Hanengretji",
+   "elev": 2455,
+   "u": 0.37499,
+   "v": 0.58797,
+   "elev_dem": 2456
+  },
+  {
+   "id": "slf-KLO2",
+   "name": "Madrisa",
+   "elev": 2147,
+   "u": 0.56189,
+   "v": 0.25177,
+   "elev_dem": 2147
+  },
+  {
+   "id": "slf-PAR2",
+   "name": "Kreuzweg",
+   "elev": 2290,
+   "u": 0.43197,
+   "v": 0.41264,
+   "elev_dem": 2289
+  },
+  {
+   "id": "slf-WFJ2",
+   "name": "Weissfluhjoch",
+   "elev": 2536,
+   "u": 0.44118,
+   "v": 0.47395,
+   "elev_dem": 2536
+  },
+  {
+   "id": "slf-DAV4",
+   "name": "Frauentobel",
+   "elev": 2330,
+   "u": 0.39554,
+   "v": 0.60054,
+   "elev_dem": 2327
+  },
+  {
+   "id": "slf-DAV1",
+   "name": "Chrachenhorn",
+   "elev": 2890,
+   "u": 0.45477,
+   "v": 0.86583,
+   "elev_dem": 2885
+  },
+  {
+   "id": "slf-SLF2",
+   "name": "Davos Stilli (SLF)",
+   "elev": 1563,
+   "u": 0.51604,
+   "v": 0.51983,
+   "elev_dem": 1563
+  },
+  {
+   "id": "slf-DAV6",
+   "name": "Luksch Alp",
+   "elev": 2290,
+   "u": 0.59901,
+   "v": 0.60282,
+   "elev_dem": 2295
+  }
+ ],
+ "attribution": [
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "© swisstopo, SWISSIMAGE."
+ ]
+}

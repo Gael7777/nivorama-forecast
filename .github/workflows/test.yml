@@ -1,0 +1,14 @@
+name: test
+on: { push: { branches: [main] }, pull_request: }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: packages/pipeline/requirements.txt }
+      - run: pip install -q -r packages/pipeline/requirements.txt pytest jsonschema
+      - run: python -m pytest -q packages/pipeline/tests
+      - run: python tools/validate_packs.py

@@ -1,0 +1,44 @@
+# Destination pack — STATIC knowledge. Lausanne region: Lavaux, the Jorat and the Riviera up to the Rochers de Naye, Évian across the lake.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: lausanne
+name: Lausanne
+subdomain: lausanne
+country: CH
+timezone: Europe/Zurich
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 6.75, lat: 46.5 }
+  size_m: 50000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [swissaltiregio, ign-rgealti, copernicus-glo30]
+  ortho_sources: [swissimage, ign-ortho]
+camera: { from: rochers-de-naye, look_at: lausanne, toward: lausanne }
+sides:
+  - { id: lake, name: Lake Geneva shore }
+  - { id: prealps, name: Vaud and Chablais Prealps }
+places:
+  - { id: rochers-de-naye, name: Rochers de Naye, kind: summit, lon: 6.9775, lat: 46.4319, side: prealps, snap_m: 300, elev_official: 2042, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: dent-doche, name: "Dent d'Oche", kind: summit, lon: 6.734, lat: 46.356, side: prealps, snap_m: 400, elev_official: 2222, elev_source: IGN map — VERIFY, status: draft }
+  - { id: lausanne, name: Lausanne, kind: town, lon: 6.6323, lat: 46.5197, side: lake, status: draft }
+  - { id: vevey, name: Vevey, kind: town, lon: 6.843, lat: 46.4628, side: lake, status: draft }
+  - { id: montreux, name: Montreux, kind: town, lon: 6.9107, lat: 46.4312, side: lake, status: draft }
+  - { id: mont-pelerin, name: Mont Pèlerin, kind: point, lon: 6.8181, lat: 46.4991, side: lake, status: draft, note: "summit area, DEM 1,075 m" }
+  - { id: evian, name: Évian-les-Bains, kind: town, lon: 6.59, lat: 46.4008, side: lake, status: draft }
+forecast_points:
+  - { id: valley, place: lausanne, band: valley }
+  - { id: mid, place: mont-pelerin, band: mid }
+  - { id: summit, place: rochers-de-naye, band: summit }
+avalanche: { provider: slf, region: CH-1111 }   # EAWS micro-region of the Rochers de Naye / Riviera (data check)
+observation_stations: []                    # filled from the data check (Météo-France / SLF stations nearby)
+profile_lines:
+  - { id: lausanne-naye, from: lausanne, via: [vevey], to: rochers-de-naye, sides: [Lausanne, Rochers de Naye] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: [Lausanne, Lausanne weather, Lavaux, Montreux]
+    fr: [Lausanne, météo Lausanne, Lavaux, Riviera vaudoise]
+    de: [Lausanne, Lavaux, Montreux]

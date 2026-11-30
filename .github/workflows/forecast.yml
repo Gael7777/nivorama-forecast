@@ -1,0 +1,82 @@
+# Forecast cycle for nivorama.com: every 6 h, run the pipeline for every destination and publish the JSON it produces.
+# Output goes to the Nivorama web hosting (folder _data, served as https://<any>.nivorama.com/data/<destination>/...).
+# The website is a separate, static build: it reads these files in the browser, so nothing is rebuilt here.
+#
+# Secrets (Settings → Secrets and variables → Actions, environment "production"):
+#   HOSTING_HOST, HOSTING_USER, HOSTING_SSH_KEY (key of a hosting user that may write the data folder),
+#   HOSTING_KNOWN_HOSTS (optional, pins the host key), METEOFRANCE_API_KEY (optional, observations).
+# Variable (optional): DATA_DIR = the data folder as seen by HOSTING_USER (default sites/nivorama.com/_data;
+#   "." when that user is restricted to the folder itself).
+# Logs are public: the job prints only one status line per destination, never file listings or server paths.
+name: forecast
+on:
+  schedule: [{ cron: "17 */6 * * *" }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: forecast, cancel-in-progress: false }
+
+jobs:
+  forecast:
+    if: github.repository == 'Gael7777/nivorama-forecast'   # forks never publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    env:
+      HOST: ${{ secrets.HOSTING_HOST }}
+      SSH_TARGET: ${{ secrets.HOSTING_USER }}@${{ secrets.HOSTING_HOST }}
+      DATA_DIR: ${{ vars.DATA_DIR || 'sites/nivorama.com/_data' }}
+    steps:
+      - name: hosting configured?
+        if: env.HOST == ''
+        run: echo "::error::Add the HOSTING_HOST, HOSTING_USER and HOSTING_SSH_KEY secrets to the production environment." && exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: packages/pipeline/requirements.txt }
+      - run: pip install -q -r packages/pipeline/requirements.txt
+      - name: SSH to the hosting
+        env: { KEY: "${{ secrets.HOSTING_SSH_KEY }}", KNOWN: "${{ secrets.HOSTING_KNOWN_HOSTS }}" }
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keygen -y -f ~/.ssh/id_ed25519 > /dev/null || { echo "::error::HOSTING_SSH_KEY is not a valid private key"; exit 1; }
+          if [ -n "$KNOWN" ]; then printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+          else echo "::warning::HOSTING_KNOWN_HOSTS not set, trusting the host key on first use"; ssh-keyscan "$HOST" > ~/.ssh/known_hosts 2>/dev/null; fi
+          printf 'Host *\n  BatchMode yes\n  StrictHostKeyChecking yes\n  ServerAliveInterval 30\n  LogLevel ERROR\n' > ~/.ssh/config
+          ssh "$SSH_TARGET" "mkdir -p '$DATA_DIR' && echo connected"
+      - name: pull previous runs (archive, verification) and admin overrides
+        run: |
+          mkdir -p data
+          rsync -az --exclude .htaccess --exclude _overrides "$SSH_TARGET:$DATA_DIR/" data/
+          rsync -az "$SSH_TARGET:$DATA_DIR/_overrides/" overrides/ 2>/dev/null || true
+          for f in overrides/*.json; do [ -f "$f" ] || continue; id=$(basename "$f" .json); [ -d "destinations/$id" ] && cp "$f" "destinations/$id/overrides.json"; done
+          echo "state: $(du -sh data | cut -f1)"
+      - name: forecast pipeline
+        env: { NIVO_RAW: "${{ runner.temp }}/grib", METEOFRANCE_API_KEY: "${{ secrets.METEOFRANCE_API_KEY }}" }
+        run: |
+          for d in destinations/*/; do
+            id=$(basename "$d")
+            [ -f "terrain/out/$id/terrain.json" ] || { echo "skip $id: terrain not built"; continue; }
+            # one JSON status line per destination; tracebacks stay out of the public log
+            out=$(timeout 25m python packages/pipeline/run.py run "$id" 2>/dev/null | tail -1) && echo "$id: $(echo "$out" | cut -c1-200)" ||
+              echo "::warning::pipeline $id failed, the site keeps the previous forecast"
+          done
+      - name: publish
+        run: |
+          rsync -rlz --exclude raw/ --exclude .htaccess --exclude _overrides --delay-updates data/ "$SSH_TARGET:$DATA_DIR/"
+          echo "published"
+      - name: check
+        run: |
+          sleep 3
+          curl -fsS https://nivorama.com/data/chamonix/latest/conditions.json -o /dev/null && echo "https://nivorama.com/data/chamonix/latest/conditions.json OK" ||
+            echo "::warning::not served yet at /data/ (the site PR that routes /data/ to _data may not be deployed)"
+
+  # GitHub turns off schedules of a public repo after 60 days without activity: re-enable this workflow monthly.
+  keepalive:
+    if: github.repository == 'Gael7777/nivorama-forecast' && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions: { actions: write }
+    steps:
+      - run: |
+          [ "$(date -u +%d%H)" = "0100" ] || { echo "only on the 1st of the month"; exit 0; }
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/forecast.yml/enable" && echo "re-enabled"
+        env: { GH_TOKEN: "${{ github.token }}" }

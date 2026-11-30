@@ -1,0 +1,165 @@
+{
+ "destination": "saas-fee",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 40000.0,
+ "res_m": 39.062,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  397282.0,
+  5084603.7,
+  437282.0,
+  5124603.7
+ ],
+ "wgs84_bbox": [
+  7.67565,
+  45.90733,
+  8.18603,
+  46.27211
+ ],
+ "min_m": 449.0,
+ "max_m": 4610.67,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "swissaltiregio": 1.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "swissimage"
+ ],
+ "places": [
+  {
+   "id": "allalinhorn",
+   "name": "Allalinhorn",
+   "kind": "summit",
+   "side": "saastal",
+   "u": 0.42988,
+   "v": 0.62113,
+   "elev_dem": 3988,
+   "snapped_m": 49,
+   "elev_dem_peak": 4024,
+   "elev": 4027,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "dom",
+   "name": "Dom",
+   "kind": "summit",
+   "side": "mischabel",
+   "u": 0.36262,
+   "v": 0.48688,
+   "elev_dem": 4520,
+   "snapped_m": 38,
+   "elev_dem_peak": 4542,
+   "elev": 4545,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "weissmies",
+   "name": "Weissmies",
+   "kind": "summit",
+   "side": "saastal",
+   "u": 0.65962,
+   "v": 0.39738,
+   "elev_dem": 3965,
+   "snapped_m": 77,
+   "elev_dem_peak": 4009,
+   "elev": 4017,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "saas-fee",
+   "name": "Saas-Fee",
+   "kind": "town",
+   "side": "saastal",
+   "u": 0.49587,
+   "v": 0.44827,
+   "elev_dem": 1803,
+   "elev": 1803,
+   "status": "draft"
+  },
+  {
+   "id": "saas-grund",
+   "name": "Saas-Grund",
+   "kind": "town",
+   "side": "saastal",
+   "u": 0.51453,
+   "v": 0.41074,
+   "elev_dem": 1562,
+   "elev": 1562,
+   "status": "draft"
+  },
+  {
+   "id": "saas-fee-slope",
+   "name": "Slopes above Saas-Fee",
+   "kind": "point",
+   "side": "saastal",
+   "u": 0.46463,
+   "v": 0.51397,
+   "elev_dem": 2433,
+   "elev": 2433,
+   "status": "draft"
+  },
+  {
+   "id": "macugnaga",
+   "name": "Macugnaga (IT)",
+   "kind": "town",
+   "side": "italy",
+   "u": 0.56772,
+   "v": 0.83761,
+   "elev_dem": 1312,
+   "elev": 1312,
+   "status": "draft"
+  }
+ ],
+ "stations": [
+  {
+   "id": "slf-SAA1",
+   "name": "Platthorn",
+   "elev": 3245,
+   "u": 0.37026,
+   "v": 0.28622,
+   "elev_dem": 3241
+  },
+  {
+   "id": "slf-SPN3",
+   "name": "Wenghorn",
+   "elev": 2424,
+   "u": 0.72558,
+   "v": 0.25839,
+   "elev_dem": 2424
+  },
+  {
+   "id": "slf-SAA2",
+   "name": "Seetal",
+   "elev": 2480,
+   "u": 0.40541,
+   "v": 0.27144,
+   "elev_dem": 2480
+  },
+  {
+   "id": "slf-SAA4",
+   "name": "Gibidum",
+   "elev": 2680,
+   "u": 0.45397,
+   "v": 0.40352,
+   "elev_dem": 2689
+  },
+  {
+   "id": "slf-SAA5",
+   "name": "Mälliga",
+   "elev": 2952,
+   "u": 0.60067,
+   "v": 0.39714,
+   "elev_dem": 2951
+  }
+ ],
+ "attribution": [
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "© swisstopo, SWISSIMAGE."
+ ]
+}

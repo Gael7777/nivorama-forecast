@@ -1,0 +1,19 @@
+# Canonical variable names shared by every destination, every model adapter and the rules engine.
+t2m:            { unit: degC,  desc: air temperature 2 m }
+t_at_elev:      { unit: degC,  desc: free-air temperature at the point altitude, interpolated from pressure levels }
+freezing_level_lowest: { unit: m, desc: lowest 0 °C crossing (GFS only); far below freezing_level = inversion hint }
+freezing_level: { unit: m,     desc: 0 °C isotherm altitude }
+snow_line:      { unit: m,     desc: altitude where precipitation turns to snow (derived, see methodology) }
+precip:         { unit: mm,    desc: precipitation over the step }
+snowfall:       { unit: cm,    desc: new snow over the step }
+snow_depth:     { unit: cm,    desc: total snow depth (model or observed — provenance field says which) }
+low_cloud:      { unit: pct }
+total_cloud:    { unit: pct }
+cloud_base:     { unit: m }
+cloud_top:      { unit: m }
+rh:             { unit: pct,   desc: relative humidity 2 m }
+mslp:           { unit: hPa }
+wind_speed_700: { unit: kmh,   desc: wind at 700 hPa (~3000 m) }
+wind_dir_700:   { unit: deg }
+gust:           { unit: kmh }
+t_best:         { unit: degC,  desc: best temperature estimate at the point (learned estimator + bias removal, corrections.py) }

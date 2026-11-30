@@ -1,0 +1,138 @@
+{
+ "destination": "leman",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 70000.0,
+ "res_m": 68.359,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  276768.5,
+  5109742.0,
+  346768.5,
+  5179742.0
+ ],
+ "wgs84_bbox": [
+  6.11158,
+  46.10475,
+  6.99365,
+  46.75364
+ ],
+ "min_m": 369.47,
+ "max_m": 3213.73,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "swissaltiregio": 1.0,
+  "ign-rgealti": 0.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "swissimage",
+  "ign-ortho"
+ ],
+ "places": [
+  {
+   "id": "la-dole",
+   "name": "La Dôle",
+   "kind": "summit",
+   "side": "jura",
+   "u": 0.0055,
+   "v": 0.4905,
+   "elev_dem": 1665,
+   "snapped_m": 102,
+   "elev_dem_peak": 1676,
+   "elev": 1677,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "rochers-de-naye",
+   "name": "Rochers de Naye",
+   "kind": "summit",
+   "side": "chablais",
+   "u": 0.96779,
+   "v": 0.51021,
+   "elev_dem": 1995,
+   "snapped_m": 104,
+   "elev_dem_peak": 2039,
+   "elev": 2042,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "dent-doche",
+   "name": "Dent d'Oche",
+   "kind": "summit",
+   "side": "chablais",
+   "u": 0.69536,
+   "v": 0.62821,
+   "elev_dem": 1858,
+   "snapped_m": 401,
+   "elev_dem_peak": 2212,
+   "elev": 2222,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "lausanne",
+   "name": "Lausanne",
+   "kind": "town",
+   "side": "lake",
+   "u": 0.5946,
+   "v": 0.36037,
+   "elev_dem": 493,
+   "elev": 493,
+   "status": "draft"
+  },
+  {
+   "id": "geneve",
+   "name": "Geneva",
+   "kind": "town",
+   "side": "lake",
+   "u": 0.04061,
+   "v": 0.84309,
+   "elev_dem": 374,
+   "elev": 374,
+   "status": "draft"
+  },
+  {
+   "id": "montreux",
+   "name": "Montreux",
+   "kind": "town",
+   "side": "lake",
+   "u": 0.89593,
+   "v": 0.50946,
+   "elev_dem": 382,
+   "elev": 382,
+   "status": "draft"
+  },
+  {
+   "id": "evian",
+   "name": "Évian-les-Bains",
+   "kind": "town",
+   "side": "lake",
+   "u": 0.54249,
+   "v": 0.5477,
+   "elev_dem": 380,
+   "elev": 380,
+   "status": "draft"
+  },
+  {
+   "id": "nyon",
+   "name": "Nyon",
+   "kind": "town",
+   "side": "lake",
+   "u": 0.15694,
+   "v": 0.56338,
+   "elev_dem": 394,
+   "elev": 394,
+   "status": "draft"
+  }
+ ],
+ "stations": [],
+ "attribution": [
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "© swisstopo, SWISSIMAGE.",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0."
+ ]
+}

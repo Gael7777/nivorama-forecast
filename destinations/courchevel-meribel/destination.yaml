@@ -1,0 +1,51 @@
+# Destination pack — STATIC knowledge. Courchevel and Méribel (3 Vallées, Savoie), from the Moûtiers basin to La Saulire, with the Maurienne to the south.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: courchevel-meribel
+name: Courchevel – Méribel
+subdomain: courchevel-meribel
+country: FR
+timezone: Europe/Paris
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 6.6, lat: 45.37 }
+  size_m: 40000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [ign-rgealti, swissaltiregio, copernicus-glo30]
+  ortho_sources: [ign-ortho, swissimage]
+camera: { from: moutiers, look_at: la-saulire, toward: mont-vallon }
+sides:
+  - { id: courchevel, name: Courchevel valley }
+  - { id: meribel, name: Méribel valley }
+  - { id: maurienne, name: Maurienne side }
+places:
+  - { id: la-saulire, name: La Saulire, kind: summit, lon: 6.605, lat: 45.3897, side: meribel, snap_m: 400, elev_official: 2738, elev_source: IGN map — VERIFY, status: draft }
+  - { id: mont-vallon, name: Mont Vallon, kind: summit, lon: 6.6111, lat: 45.32, side: meribel, snap_m: 150, elev_official: 2952, elev_source: IGN map — VERIFY, status: draft }
+  - { id: courchevel, name: Courchevel, kind: town, lon: 6.6345, lat: 45.4146, side: courchevel, status: draft }
+  - { id: meribel, name: Méribel, kind: town, lon: 6.5658, lat: 45.3966, side: meribel, status: draft }
+  - { id: moutiers, name: Moûtiers, kind: town, lon: 6.5313, lat: 45.4847, side: courchevel, status: draft }
+  - { id: saint-michel-de-maurienne, name: Saint-Michel-de-Maurienne, kind: town, lon: 6.4706, lat: 45.2194, side: maurienne, status: draft }
+forecast_points:
+  - { id: valley, place: moutiers, band: valley }
+  - { id: mid, place: courchevel, band: mid }
+  - { id: summit, place: la-saulire, band: summit }
+  - { id: maurienne-valley, place: saint-michel-de-maurienne, band: valley }
+avalanche: { provider: meteofrance-bra, massif: Vanoise }   # 3 Vallées
+observation_stations:                       # from the data check (tools/resolve_pack.py): stations within 15 km of the centre
+  - { id: mf-73055001, provider: meteofrance-hor, code: "73055001", dept: 73, name: Bozel, elev: 865, lat: 45.44, lon: 6.6495 }
+  - { id: mf-73244001, provider: meteofrance-hor, code: "73244001", dept: 73, name: St-Jean De Belleville, elev: 1150, lat: 45.4277, lon: 6.4828 }
+  - { id: mf-73257001, provider: meteofrance-hor, code: "73257001", dept: 73, name: St-Martin De Belleville, elev: 1443, lat: 45.3682, lon: 6.5105 }
+  - { id: mf-73257005, provider: meteofrance-hor, code: "73257005", dept: 73, name: Val Thorens, elev: 2277, lat: 45.294, lon: 6.581 }
+  - { id: mf-73257003, provider: meteofrance-hor, code: "73257003", dept: 73, name: La Masse, elev: 2800, lat: 45.2973, lon: 6.5083 }
+profile_lines:
+  - { id: moutiers-saulire, from: moutiers, via: [courchevel], to: la-saulire, sides: [Moûtiers, La Saulire] }
+  - { id: meribel-montvallon, from: meribel, to: mont-vallon, sides: [Méribel, Mont Vallon] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: [Courchevel, Meribel, Méribel, 3 Vallées, Three Valleys]
+    fr: [Courchevel, Méribel, Les 3 Vallées]
+    de: [Courchevel, Méribel, Drei Täler]

@@ -1,0 +1,157 @@
+{
+ "destination": "annecy",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 40000.0,
+ "res_m": 39.062,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  261054.1,
+  5061249.3,
+  301054.1,
+  5101249.3
+ ],
+ "wgs84_bbox": [
+  5.93263,
+  45.6636,
+  6.42902,
+  46.03589
+ ],
+ "min_m": 293.27,
+ "max_m": 2391.18,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "ign-rgealti": 1.0,
+  "swissaltiregio": 0.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "ign-ortho",
+  "swissimage"
+ ],
+ "places": [
+  {
+   "id": "la-tournette",
+   "name": "La Tournette",
+   "kind": "summit",
+   "side": "bornes",
+   "u": 0.70388,
+   "v": 0.57063,
+   "elev_dem": 2324,
+   "snapped_m": 30,
+   "elev_dem_peak": 2350,
+   "elev": 2351,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "semnoz",
+   "name": "Semnoz (Crêt de Châtillon)",
+   "kind": "summit",
+   "side": "bauges",
+   "u": 0.34812,
+   "v": 0.64212,
+   "elev_dem": 1695,
+   "snapped_m": 29,
+   "elev_dem_peak": 1697,
+   "elev": 1699,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "mont-veyrier",
+   "name": "Mont Veyrier",
+   "kind": "summit",
+   "side": "bornes",
+   "u": 0.51738,
+   "v": 0.37038,
+   "elev_dem": 1296,
+   "snapped_m": 12,
+   "elev_dem_peak": 1300,
+   "elev": 1291,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "annecy",
+   "name": "Annecy",
+   "kind": "town",
+   "side": "lake",
+   "u": 0.40671,
+   "v": 0.35984,
+   "elev_dem": 448,
+   "elev": 448,
+   "status": "draft"
+  },
+  {
+   "id": "talloires",
+   "name": "Talloires",
+   "kind": "town",
+   "side": "lake",
+   "u": 0.56512,
+   "v": 0.52732,
+   "elev_dem": 466,
+   "elev": 466,
+   "status": "draft"
+  },
+  {
+   "id": "talloires-slope",
+   "name": "Slopes above Talloires",
+   "kind": "point",
+   "side": "bornes",
+   "u": 0.63446,
+   "v": 0.60202,
+   "elev_dem": 1459,
+   "elev": 1459,
+   "status": "draft"
+  }
+ ],
+ "stations": [
+  {
+   "id": "mf-74093001",
+   "name": "Cran-Gevrier",
+   "elev": 426,
+   "u": 0.36599,
+   "v": 0.32611,
+   "elev_dem": 428
+  },
+  {
+   "id": "mf-74182001",
+   "name": "Meythet",
+   "elev": 455,
+   "u": 0.34099,
+   "v": 0.27681,
+   "elev_dem": 455
+  },
+  {
+   "id": "mf-74135001",
+   "name": "Giez",
+   "elev": 478,
+   "u": 0.63782,
+   "v": 0.74757,
+   "elev_dem": 481
+  },
+  {
+   "id": "mf-74280001",
+   "name": "Thones",
+   "elev": 630,
+   "u": 0.78015,
+   "v": 0.43235,
+   "elev_dem": 631
+  },
+  {
+   "id": "mf-74060001",
+   "name": "Chapelle Saint-Maurice",
+   "elev": 970,
+   "u": 0.43933,
+   "v": 0.68612,
+   "elev_dem": 972
+  }
+ ],
+ "attribution": [
+  "IGN – RGE ALTI®, Licence Ouverte Etalab 2.0 (updates stopped in 2024).",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0.",
+  "© swisstopo, SWISSIMAGE."
+ ]
+}

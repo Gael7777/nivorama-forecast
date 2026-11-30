@@ -1,0 +1,50 @@
+# Destination pack — STATIC knowledge. Lake Annecy (Haute-Savoie), between the Semnoz, the Tournette and the Bornes: lake fog and sea of clouds.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: annecy
+name: "Lac d'Annecy"
+subdomain: annecy
+country: FR
+timezone: Europe/Paris
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 6.18, lat: 45.85 }
+  size_m: 40000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [ign-rgealti, swissaltiregio, copernicus-glo30]
+  ortho_sources: [ign-ortho, swissimage]
+camera: { from: semnoz, look_at: la-tournette, toward: la-tournette }
+sides:
+  - { id: lake, name: Lake Annecy }
+  - { id: bauges, name: Bauges / Semnoz }
+  - { id: bornes, name: Bornes / Tournette }
+places:
+  - { id: la-tournette, name: La Tournette, kind: summit, lon: 6.2863, lat: 45.8269, side: bornes, snap_m: 400, elev_official: 2351, elev_source: IGN map — VERIFY, status: draft }
+  - { id: semnoz, name: Semnoz (Crêt de Châtillon), kind: summit, lon: 6.1048, lat: 45.7971, side: bauges, snap_m: 400, elev_official: 1699, elev_source: IGN map — VERIFY, status: draft }
+  - { id: mont-veyrier, name: Mont Veyrier, kind: summit, lon: 6.1867, lat: 45.8969, side: bornes, snap_m: 400, elev_official: 1291, elev_source: IGN map — VERIFY, status: draft }
+  - { id: annecy, name: Annecy, kind: town, lon: 6.1294, lat: 45.8992, side: lake, status: draft }
+  - { id: talloires, name: Talloires, kind: town, lon: 6.214, lat: 45.841, side: lake, status: draft }
+  - { id: talloires-slope, name: Slopes above Talloires, kind: point, lon: 6.251, lat: 45.815, side: bornes, status: draft, note: "mid-slope point on the Tournette flank, height from the DEM (about 1,460 m)" }
+forecast_points:
+  - { id: valley, place: annecy, band: valley, verify_station: mf-74182001 }
+  - { id: mid, place: talloires-slope, band: mid }
+  - { id: summit, place: la-tournette, band: summit }
+avalanche: { provider: meteofrance-bra, massif: Aravis }   # La Tournette (summit point); the Semnoz side is in Bauges
+observation_stations:                       # from the data check (tools/resolve_pack.py): stations within 15 km of the centre
+  - { id: mf-74093001, provider: meteofrance-hor, code: "74093001", dept: 74, name: Cran-Gevrier, elev: 426, lat: 45.9108, lon: 6.1078 }
+  - { id: mf-74182001, provider: meteofrance-hor, code: "74182001", dept: 74, name: Meythet, elev: 455, lat: 45.9282, lon: 6.094 }
+  - { id: mf-74135001, provider: meteofrance-hor, code: "74135001", dept: 74, name: Giez, elev: 478, lat: 45.7627, lon: 6.2553 }
+  - { id: mf-74280001, provider: meteofrance-hor, code: "74280001", dept: 74, name: Thones, elev: 630, lat: 45.8778, lon: 6.323 }
+  - { id: mf-74060001, provider: meteofrance-hor, code: "74060001", dept: 74, name: Chapelle Saint-Maurice, elev: 970, lat: 45.7823, lon: 6.1522 }
+profile_lines:
+  - { id: annecy-tournette, from: annecy, via: [talloires], to: la-tournette, sides: [Annecy, La Tournette] }
+  - { id: annecy-semnoz, from: annecy, to: semnoz, sides: [Annecy, Semnoz] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: [Lake Annecy, Annecy weather, Annecy]
+    fr: ["lac d'Annecy", Annecy, météo Annecy, mer de nuages Annecy]
+    de: [Annecy, "Lac d'Annecy", See von Annecy]

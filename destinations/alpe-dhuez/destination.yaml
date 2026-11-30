@@ -1,0 +1,45 @@
+# Destination pack — STATIC knowledge. Alpe d'Huez (Oisans, Isère), from Le Bourg-d'Oisans to the Pic Blanc.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: alpe-dhuez
+name: "Alpe d'Huez"
+subdomain: alpe-dhuez
+country: FR
+timezone: Europe/Paris
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 6.07, lat: 45.1 }
+  size_m: 40000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [ign-rgealti, swissaltiregio, copernicus-glo30]
+  ortho_sources: [ign-ortho, swissimage]
+camera: { from: le-bourg-doisans, look_at: pic-blanc, toward: pic-blanc }
+sides:
+  - { id: oisans, name: Oisans }
+  - { id: grandes-rousses, name: Grandes Rousses }
+places:
+  - { id: pic-blanc, name: Pic Blanc, kind: summit, lon: 6.1278, lat: 45.1254, side: grandes-rousses, snap_m: 400, elev_official: 3330, elev_source: "Alpe d'Huez resort (IGN gives 3,327 m) — VERIFY", status: draft }
+  - { id: alpe-dhuez, name: "Alpe d'Huez", kind: town, lon: 6.0683, lat: 45.0921, side: oisans, status: draft }
+  - { id: le-bourg-doisans, name: "Le Bourg-d'Oisans", kind: town, lon: 6.03, lat: 45.0547, side: oisans, status: draft }
+  - { id: allemont, name: Allemont, kind: town, lon: 6.04, lat: 45.13, side: grandes-rousses, status: draft }
+forecast_points:
+  - { id: valley, place: le-bourg-doisans, band: valley }
+  - { id: mid, place: alpe-dhuez, band: mid, verify_station: mf-38191002 }
+  - { id: summit, place: pic-blanc, band: summit }
+avalanche: { provider: meteofrance-bra, massif: Grandes-Rousses }
+observation_stations:                       # from the data check (tools/resolve_pack.py): stations within 15 km of the centre
+  - { id: mf-38527001, provider: meteofrance-hor, code: "38527001", dept: 38, name: Vaujany, elev: 772, lat: 45.1492, lon: 6.0472 }
+  - { id: mf-38285001, provider: meteofrance-hor, code: "38285001", dept: 38, name: Ornon, elev: 950, lat: 45.0517, lon: 5.9873 }
+  - { id: mf-38191002, provider: meteofrance-hor, code: "38191002", dept: 38, name: "Alpe-D'Huez", elev: 1860, lat: 45.0878, lon: 6.0857 }
+  - { id: mf-38005402, provider: meteofrance-hor, code: "38005402", dept: 38, name: Aigleton-Nivose, elev: 2240, lat: 45.231, lon: 6.0382 }
+profile_lines:
+  - { id: bourg-picblanc, from: le-bourg-doisans, via: [alpe-dhuez], to: pic-blanc, sides: ["Le Bourg-d'Oisans", Pic Blanc] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: ["Alpe d'Huez", Alpe d Huez, Oisans]
+    fr: ["Alpe d'Huez", "L'Alpe d'Huez", Oisans, "Bourg-d'Oisans"]
+    de: ["Alpe d'Huez"]

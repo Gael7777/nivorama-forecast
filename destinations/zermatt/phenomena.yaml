@@ -1,0 +1,165 @@
+# Local phenomena — STATIC knowledge + detection rules + indicator (severity levels). Every human text is an {en, fr, de} map.
+# Drafts: thresholds and wording await review by a local forecaster.
+- id: valley-inversion
+  name:
+    en: Valley temperature inversion
+    fr: Inversion de température
+    de: Temperaturinversion
+  summary:
+    en: Cold air pools in the Mattertal around Zermatt and Täsch; Sunnegga and Riffelberg are often milder.
+    fr: L'air froid stagne dans le Mattertal autour de Zermatt et Täsch ; Sunnegga et Riffelberg sont souvent plus doux.
+    de: Kaltluft sammelt sich im Mattertal bei Zermatt und Täsch; Sunnegga und Riffelberg sind oft milder.
+  detect:
+    all:
+    - var: t2m
+      at: valley
+      op: <
+      ref:
+        var: t_at_elev
+        at: mid
+      delta: -1.0
+  evidence:
+  - t2m@valley
+  - t_at_elev@mid
+  visual: cold-pool
+  indicator:
+    type: inversion_dT
+    label:
+      en: mid-slope minus valley
+      fr: mi-pente moins vallée
+      de: Mittelhang minus Tal
+    unit: °C
+    levels:
+    - 1
+    - 3
+    - 6
+  status: draft
+- id: sea-of-clouds
+  name:
+    en: Sea of clouds
+    fr: Mer de nuages
+    de: Nebelmeer
+  summary:
+    en: Low stratus fills the Mattertal and the Rhône valley while the Matterhorn and the glacier sit in the sun.
+    fr: Des stratus bas remplissent le Mattertal et la vallée du Rhône pendant que le Cervin et le glacier sont au soleil.
+    de: Hochnebel füllt das Mattertal und das Rhonetal, während Matterhorn und Gletscher in der Sonne liegen.
+  detect:
+    all:
+    - ref_phenomenon: valley-inversion
+    - var: low_cloud
+      at: valley
+      op: '>='
+      value: 70
+    - var: total_cloud
+      at: summit
+      op: <=
+      value: 30
+  evidence:
+  - low_cloud@valley
+  - total_cloud@summit
+  indicator:
+    type: agreement
+    label:
+      en: models showing it
+      fr: modèles qui le prévoient
+      de: Modelle, die es zeigen
+    unit: '%'
+    levels:
+    - 34
+    - 50
+    - 75
+  visual: cloud-sea
+  status: draft
+- id: south-foehn
+  name:
+    en: South foehn
+    fr: Foehn du sud
+    de: Südföhn
+  summary:
+    en: 'Southerly flow over the main Alpine crest: snow piles up at Cervinia and on the Klein Matterhorn, while Zermatt gets
+      wind and drier air.'
+    fr: 'Flux de sud sur la crête principale : la neige s''accumule à Cervinia et au Petit Cervin, Zermatt reçoit du vent
+      et un air plus sec.'
+    de: 'Südströmung über den Alpenhauptkamm: Schnee staut sich in Cervinia und am Klein Matterhorn, Zermatt bekommt Wind
+      und trockenere Luft.'
+  detect:
+    all:
+    - var: wind_dir_700
+      at: summit
+      op: between
+      value: &id001
+      - 150
+      - 240
+    - var: wind_speed_700
+      at: summit
+      op: '>='
+      value: 40
+    - var: precip
+      at: italy-valley
+      op: '>'
+      ref:
+        var: precip
+        at: valley
+      delta: 2
+  evidence:
+  - wind_dir_700@summit
+  - wind_speed_700@summit
+  - precip@italy-valley
+  - rh@valley
+  visual: foehn-wall
+  indicator:
+    type: wind_sector
+    sector: *id001
+    label:
+      en: southerly wind at 3,000 m
+      fr: vent de sud à 3 000 m
+      de: Südwind auf 3000 m
+    unit: km/h
+    levels:
+    - 30
+    - 50
+    - 80
+  status: draft
+- id: north-stau
+  name:
+    en: Northerly stau
+    fr: Flux de nord
+    de: Nordstau
+  summary:
+    en: North-westerly flow brings clouds and snow to the Valais side; Cervinia often stays drier.
+    fr: Le flux de nord-ouest apporte nuages et neige côté valaisan ; Cervinia reste souvent plus sec.
+    de: Nordwestströmung bringt Wolken und Schnee auf die Walliser Seite; Cervinia bleibt oft trockener.
+  detect:
+    all:
+    - var: wind_dir_700
+      at: summit
+      op: between
+      value: &id002
+      - 280
+      - 360
+    - var: precip
+      at: valley
+      op: '>'
+      ref:
+        var: precip
+        at: italy-valley
+      delta: 2
+  evidence:
+  - wind_dir_700@summit
+  - precip@valley
+  - precip@italy-valley
+  visual: stau-clouds
+  indicator:
+    type: precip_sector
+    sector: *id002
+    at: valley
+    label:
+      en: precipitation in north-west flow
+      fr: précipitations en flux de nord-ouest
+      de: Niederschlag bei Nordwestströmung
+    unit: mm
+    levels:
+    - 2
+    - 10
+    - 25
+  status: draft

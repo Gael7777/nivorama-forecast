@@ -1,0 +1,52 @@
+# Destination pack — STATIC knowledge. Lower Valais (Bas-Valais): Rhône valley from the Chablais to Sion, Dents du Midi, Portes du Soleil, Martigny.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: bas-valais
+name: Bas-Valais
+subdomain: bas-valais
+country: CH
+timezone: Europe/Zurich
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 7.05, lat: 46.18 }
+  size_m: 50000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [swissaltiregio, ign-rgealti, copernicus-glo30]
+  ortho_sources: [swissimage, ign-ortho]
+camera: { from: grand-muveran, look_at: dents-du-midi, toward: dents-du-midi }
+sides:
+  - { id: rhone, name: Rhône valley }
+  - { id: chablais, name: Chablais valaisan }
+  - { id: alps, name: Bernese Alps side }
+places:
+  - { id: dents-du-midi, name: Dents du Midi (Haute Cime), kind: summit, lon: 6.9234, lat: 46.1609, side: chablais, snap_m: 300, elev_official: 3257, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: grand-muveran, name: Grand Muveran, kind: summit, lon: 7.1263, lat: 46.2387, side: alps, snap_m: 300, elev_official: 3051, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: martigny, name: Martigny, kind: town, lon: 7.0717, lat: 46.1028, side: rhone, status: draft }
+  - { id: monthey, name: Monthey, kind: town, lon: 6.9549, lat: 46.255, side: rhone, status: draft }
+  - { id: saint-maurice, name: Saint-Maurice, kind: town, lon: 7.0034, lat: 46.2179, side: rhone, status: draft }
+  - { id: sion, name: Sion, kind: town, lon: 7.3592, lat: 46.2311, side: rhone, status: draft }
+  - { id: champery, name: Champéry, kind: town, lon: 6.87, lat: 46.177, side: chablais, status: draft }
+  - { id: col-de-la-forclaz, name: Col de la Forclaz, kind: pass, lon: 7.0042, lat: 46.0587, side: rhone, status: draft, note: "pass, 1,527 m — VERIFY position" }
+forecast_points:
+  - { id: valley, place: martigny, band: valley }
+  - { id: mid, place: col-de-la-forclaz, band: mid, elev: 1527 }
+  - { id: summit, place: dents-du-midi, band: summit }
+  - { id: east-valley, place: sion, band: valley }
+avalanche: { provider: slf, region: CH-1312 }   # Dents du Midi, Val d'Illiez, Monthey (data check); Martigny is CH-4115
+observation_stations:                       # from the data check (tools/resolve_pack.py): stations within 15 km of the centre
+  - { id: slf-FUL2, provider: slf-imis, code: "FUL2", name: Grand Cor, elev: 2602, lat: 46.1947, lon: 7.0897, type: snow_flat }
+  - { id: slf-FNH2, provider: slf-imis, code: "FNH2", name: "L'Ecreuleuse", elev: 2252, lat: 46.1008, lon: 6.9641, type: snow_flat }
+  - { id: slf-FUL1, provider: slf-imis, code: "FUL1", name: Grand Chavalard, elev: 2899, lat: 46.1787, lon: 7.113, type: wind }
+  - { id: slf-FNH1, provider: slf-imis, code: "FNH1", name: Le Luisin, elev: 2785, lat: 46.1207, lon: 6.97, type: wind }
+profile_lines:
+  - { id: stmaurice-dentsdumidi, from: saint-maurice, to: dents-du-midi, sides: [Saint-Maurice, Dents du Midi] }
+  - { id: martigny-muveran, from: martigny, to: grand-muveran, sides: [Martigny, Grand Muveran] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: [Lower Valais, Bas-Valais, Martigny, Monthey, Dents du Midi]
+    fr: [Bas-Valais, Chablais valaisan, Martigny, Monthey, Dents du Midi]
+    de: [Unterwallis, Martigny, Monthey]

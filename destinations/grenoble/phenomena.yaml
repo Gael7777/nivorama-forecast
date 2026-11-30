@@ -1,0 +1,150 @@
+# Local phenomena — STATIC knowledge + detection rules + indicator (severity levels). Every human text is an {en, fr, de} map.
+# Drafts: thresholds and wording await review by a local forecaster.
+- id: valley-inversion
+  name:
+    en: Valley temperature inversion
+    fr: Inversion de température
+    de: Temperaturinversion
+  summary:
+    en: 'The Grenoble basin is one of the strongest cold pools in France: in winter the city stays cold and grey while the
+      Chartreuse, Vercors and Belledonne slopes are milder.'
+    fr: 'La cuvette grenobloise est l''un des réservoirs d''air froid les plus marqués de France : en hiver la ville reste
+      froide et grise pendant que la Chartreuse, le Vercors et Belledonne sont plus doux.'
+    de: 'Das Becken von Grenoble ist einer der stärksten Kaltluftseen Frankreichs: im Winter bleibt die Stadt kalt und grau,
+      Chartreuse, Vercors und Belledonne sind milder.'
+  detect:
+    all:
+    - var: t2m
+      at: valley
+      op: <
+      ref:
+        var: t_at_elev
+        at: mid
+      delta: -1.0
+  evidence:
+  - t2m@valley
+  - t_at_elev@mid
+  visual: cold-pool
+  indicator:
+    type: inversion_dT
+    label:
+      en: mid-slope minus valley
+      fr: mi-pente moins vallée
+      de: Mittelhang minus Tal
+    unit: °C
+    levels:
+    - 1
+    - 3
+    - 6
+  status: draft
+- id: valley-fog
+  name:
+    en: Fog and low stratus
+    fr: Brouillard et stratus
+    de: Nebel und Hochnebel
+  summary:
+    en: Fog or low stratus over the Grésivaudan and the city, often with poor air quality under the inversion.
+    fr: Brouillard ou stratus bas sur le Grésivaudan et la ville, souvent avec une mauvaise qualité de l'air sous l'inversion.
+    de: Nebel oder Hochnebel über dem Grésivaudan und der Stadt, unter der Inversion oft mit schlechter Luftqualität.
+  detect:
+    all:
+    - ref_phenomenon: valley-inversion
+    - var: low_cloud
+      at: valley
+      op: '>='
+      value: 90
+    - var: rh
+      at: valley
+      op: '>='
+      value: 95
+  evidence:
+  - low_cloud@valley
+  - rh@valley
+  indicator:
+    type: agreement
+    label:
+      en: models showing it
+      fr: modèles qui le prévoient
+      de: Modelle, die es zeigen
+    unit: '%'
+    levels:
+    - 34
+    - 50
+    - 75
+  visual: cloud-sea
+  status: draft
+- id: sea-of-clouds
+  name:
+    en: Sea of clouds
+    fr: Mer de nuages
+    de: Nebelmeer
+  summary:
+    en: 'Sea of clouds: the basin is under the cloud while Chamrousse, the Moucherotte and Chamechaude are in the sun.'
+    fr: 'Mer de nuages : la cuvette est sous les nuages pendant que Chamrousse, le Moucherotte et Chamechaude sont au soleil.'
+    de: 'Nebelmeer: das Becken liegt unter den Wolken, während Chamrousse, Moucherotte und Chamechaude in der Sonne liegen.'
+  detect:
+    all:
+    - ref_phenomenon: valley-inversion
+    - var: low_cloud
+      at: valley
+      op: '>='
+      value: 70
+    - var: total_cloud
+      at: summit
+      op: <=
+      value: 30
+  evidence:
+  - low_cloud@valley
+  - total_cloud@summit
+  indicator:
+    type: agreement
+    label:
+      en: models showing it
+      fr: modèles qui le prévoient
+      de: Modelle, die es zeigen
+    unit: '%'
+    levels:
+    - 34
+    - 50
+    - 75
+  visual: cloud-sea
+  status: draft
+- id: north-stau
+  name:
+    en: Westerly stau
+    fr: Flux d'ouest
+    de: Weststau
+  summary:
+    en: West to north-west flow piles clouds and snow against the Chartreuse and Belledonne.
+    fr: Le flux d'ouest à nord-ouest bloque nuages et neige sur la Chartreuse et Belledonne.
+    de: West- bis Nordwestströmung staut Wolken und Schnee an Chartreuse und Belledonne.
+  detect:
+    all:
+    - var: wind_dir_700
+      at: summit
+      op: between
+      value: &id001
+      - 270
+      - 360
+    - var: precip
+      at: summit
+      op: '>='
+      value: 5
+  evidence:
+  - wind_dir_700@summit
+  - precip@summit
+  visual: stau-clouds
+  indicator:
+    type: precip_sector
+    sector: *id001
+    at: summit
+    label:
+      en: precipitation in west to north-west flow
+      fr: précipitations en flux d'ouest à nord-ouest
+      de: Niederschlag bei West- bis Nordwestströmung
+    unit: mm
+    levels:
+    - 2
+    - 10
+    - 25
+  status: draft

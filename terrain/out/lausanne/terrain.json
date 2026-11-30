@@ -1,0 +1,124 @@
+{
+ "destination": "lausanne",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 50000.0,
+ "res_m": 48.828,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  302355.5,
+  5127062.9,
+  352355.5,
+  5177062.9
+ ],
+ "wgs84_bbox": [
+  6.43505,
+  46.26836,
+  7.06763,
+  46.7308
+ ],
+ "min_m": 370.74,
+ "max_m": 2412.91,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "swissaltiregio": 1.0,
+  "ign-rgealti": 0.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "swissimage",
+  "ign-ortho"
+ ],
+ "places": [
+  {
+   "id": "rochers-de-naye",
+   "name": "Rochers de Naye",
+   "kind": "summit",
+   "side": "prealps",
+   "u": 0.8431,
+   "v": 0.6609,
+   "elev_dem": 1995,
+   "snapped_m": 107,
+   "elev_dem_peak": 2039,
+   "elev": 2042,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "dent-doche",
+   "name": "Dent d'Oche",
+   "kind": "summit",
+   "side": "prealps",
+   "u": 0.4619,
+   "v": 0.8259,
+   "elev_dem": 1858,
+   "snapped_m": 396,
+   "elev_dem_peak": 2211,
+   "elev": 2222,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "lausanne",
+   "name": "Lausanne",
+   "kind": "town",
+   "side": "lake",
+   "u": 0.32069,
+   "v": 0.45094,
+   "elev_dem": 493,
+   "elev": 493,
+   "status": "draft"
+  },
+  {
+   "id": "vevey",
+   "name": "Vevey",
+   "kind": "town",
+   "side": "lake",
+   "u": 0.64046,
+   "v": 0.58665,
+   "elev_dem": 383,
+   "elev": 383,
+   "status": "draft"
+  },
+  {
+   "id": "montreux",
+   "name": "Montreux",
+   "kind": "town",
+   "side": "lake",
+   "u": 0.74256,
+   "v": 0.65967,
+   "elev_dem": 382,
+   "elev": 382,
+   "status": "draft"
+  },
+  {
+   "id": "mont-pelerin",
+   "name": "Mont Pèlerin",
+   "kind": "point",
+   "side": "lake",
+   "u": 0.60445,
+   "v": 0.50493,
+   "elev_dem": 1076,
+   "elev": 1076,
+   "status": "draft"
+  },
+  {
+   "id": "evian",
+   "name": "Évian-les-Bains",
+   "kind": "town",
+   "side": "lake",
+   "u": 0.24774,
+   "v": 0.7132,
+   "elev_dem": 380,
+   "elev": 380,
+   "status": "draft"
+  }
+ ],
+ "stations": [],
+ "attribution": [
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "© swisstopo, SWISSIMAGE.",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0."
+ ]
+}

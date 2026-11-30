@@ -1,0 +1,224 @@
+{
+ "destination": "st-moritz",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 40000.0,
+ "res_m": 39.062,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  546037.7,
+  5125518.0,
+  586037.7,
+  5165518.0
+ ],
+ "wgs84_bbox": [
+  9.59759,
+  46.28168,
+  10.12412,
+  46.6377
+ ],
+ "min_m": 961.7,
+ "max_m": 4022.05,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "swissaltiregio": 1.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "swissimage"
+ ],
+ "places": [
+  {
+   "id": "piz-nair",
+   "name": "Piz Nair",
+   "kind": "summit",
+   "side": "engadin",
+   "u": 0.35662,
+   "v": 0.32562,
+   "elev_dem": 3080,
+   "snapped_m": 24,
+   "elev_dem_peak": 3083,
+   "elev": 3057,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "piz-corvatsch",
+   "name": "Piz Corvatsch",
+   "kind": "summit",
+   "side": "bernina",
+   "u": 0.42462,
+   "v": 0.63238,
+   "elev_dem": 3171,
+   "snapped_m": 241,
+   "elev_dem_peak": 3431,
+   "elev": 3451,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "piz-bernina",
+   "name": "Piz Bernina",
+   "kind": "summit",
+   "side": "bernina",
+   "u": 0.59488,
+   "v": 0.71412,
+   "elev_dem": 4038,
+   "snapped_m": 27,
+   "elev_dem_peak": 4044,
+   "elev": 4049,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "st-moritz",
+   "name": "St. Moritz",
+   "kind": "town",
+   "side": "engadin",
+   "u": 0.45742,
+   "v": 0.39572,
+   "elev_dem": 1828,
+   "elev": 1828,
+   "status": "draft"
+  },
+  {
+   "id": "samedan",
+   "name": "Samedan",
+   "kind": "town",
+   "side": "engadin",
+   "u": 0.52115,
+   "v": 0.2939,
+   "elev_dem": 1720,
+   "elev": 1720,
+   "status": "draft"
+  },
+  {
+   "id": "pontresina",
+   "name": "Pontresina",
+   "kind": "town",
+   "side": "engadin",
+   "u": 0.58191,
+   "v": 0.41018,
+   "elev_dem": 1805,
+   "elev": 1805,
+   "status": "draft"
+  },
+  {
+   "id": "corviglia",
+   "name": "Corviglia slopes",
+   "kind": "point",
+   "side": "engadin",
+   "u": 0.40259,
+   "v": 0.36212,
+   "elev_dem": 2608,
+   "elev": 2608,
+   "status": "draft"
+  },
+  {
+   "id": "poschiavo",
+   "name": "Poschiavo",
+   "kind": "town",
+   "side": "south",
+   "u": 0.88705,
+   "v": 0.87093,
+   "elev_dem": 1011,
+   "elev": 1011,
+   "status": "draft"
+  }
+ ],
+ "stations": [
+  {
+   "id": "slf-BER1",
+   "name": "Lagalb",
+   "elev": 2956,
+   "u": 0.81509,
+   "v": 0.57543,
+   "elev_dem": 2956
+  },
+  {
+   "id": "slf-JUL2",
+   "name": "Vairana",
+   "elev": 2426,
+   "u": 0.17762,
+   "v": 0.45177,
+   "elev_dem": 2426
+  },
+  {
+   "id": "slf-JUL1",
+   "name": "Piz Bardella",
+   "elev": 2838,
+   "u": 0.19786,
+   "v": 0.44103,
+   "elev_dem": 2834
+  },
+  {
+   "id": "slf-LAG1",
+   "name": "Lagrev",
+   "elev": 3085,
+   "u": 0.25668,
+   "v": 0.53329,
+   "elev_dem": 3065
+  },
+  {
+   "id": "slf-BER2",
+   "name": "Motta Bianca",
+   "elev": 2447,
+   "u": 0.82624,
+   "v": 0.60557,
+   "elev_dem": 2447
+  },
+  {
+   "id": "slf-BEV1",
+   "name": "Cho d'Valetta",
+   "elev": 2490,
+   "u": 0.48485,
+   "v": 0.25318,
+   "elev_dem": 2492
+  },
+  {
+   "id": "slf-LAG3",
+   "name": "Materdell",
+   "elev": 2300,
+   "u": 0.1895,
+   "v": 0.60168,
+   "elev_dem": 2306
+  },
+  {
+   "id": "slf-BER3",
+   "name": "Puoz Bass",
+   "elev": 2625,
+   "u": 0.60793,
+   "v": 0.55185,
+   "elev_dem": 2625
+  },
+  {
+   "id": "slf-LAG2",
+   "name": "Tscheppa",
+   "elev": 2730,
+   "u": 0.27869,
+   "v": 0.52614,
+   "elev_dem": 2731
+  },
+  {
+   "id": "slf-BEV2",
+   "name": "Valetta",
+   "elev": 2512,
+   "u": 0.4537,
+   "v": 0.27935,
+   "elev_dem": 2513
+  },
+  {
+   "id": "slf-ALB2",
+   "name": "Teststation Albula",
+   "elev": 2322,
+   "u": 0.45075,
+   "v": 0.16464,
+   "elev_dem": 2321
+  }
+ ],
+ "attribution": [
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "© swisstopo, SWISSIMAGE."
+ ]
+}

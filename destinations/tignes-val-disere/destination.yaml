@@ -1,0 +1,54 @@
+# Destination pack — STATIC knowledge. Tignes and Val d'Isère (Haute-Tarentaise, Savoie): one domain, Grande Motte glacier, Bellevarde; Haute-Maurienne across the Iseran.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: tignes-val-disere
+name: "Tignes – Val d'Isère"
+subdomain: tignes-val-disere
+country: FR
+timezone: Europe/Paris
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 6.95, lat: 45.45 }
+  size_m: 40000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [ign-rgealti, swissaltiregio, copernicus-glo30]
+  ortho_sources: [ign-ortho, swissimage]
+camera: { from: rocher-de-bellevarde, look_at: grande-motte, toward: grande-motte }
+sides:
+  - { id: tignes, name: Tignes }
+  - { id: val-disere, name: "Val d'Isère" }
+  - { id: maurienne, name: Haute-Maurienne }
+places:
+  - { id: grande-motte, name: Grande Motte, kind: summit, lon: 6.8705, lat: 45.4109, side: tignes, snap_m: 400, elev_official: 3653, elev_source: IGN map — VERIFY, status: draft }
+  - { id: rocher-de-bellevarde, name: Rocher de Bellevarde, kind: summit, lon: 6.9506, lat: 45.4465, side: val-disere, snap_m: 400, elev_official: 2827, elev_source: IGN map — VERIFY, status: draft }
+  - { id: tignes, name: Tignes (Le Lac), kind: town, lon: 6.9061, lat: 45.4686, side: tignes, status: draft }
+  - { id: val-disere, name: "Val d'Isère", kind: town, lon: 6.9797, lat: 45.4483, side: val-disere, status: draft }
+  - { id: tignes-les-breviaires, name: Tignes-les-Brévières, kind: town, lon: 6.913, lat: 45.5182, side: tignes, status: draft, note: "Isère valley floor below Les Brévières (DEM 1,540 m) — VERIFY" }
+  - { id: bonneval-sur-arc, name: Bonneval-sur-Arc, kind: town, lon: 7.0458, lat: 45.3713, side: maurienne, status: draft }
+forecast_points:
+  - { id: valley, place: tignes-les-breviaires, band: valley }
+  - { id: mid, place: tignes, band: mid, verify_station: mf-73296005 }
+  - { id: summit, place: grande-motte, band: summit }
+  - { id: maurienne-valley, place: bonneval-sur-arc, band: valley, verify_station: mf-73040005 }
+avalanche: { provider: meteofrance-bra, massif: Haute-Tarentaise }
+observation_stations:                       # from the data check (tools/resolve_pack.py): stations within 15 km of the centre
+  - { id: mf-73197002, provider: meteofrance-hor, code: "73197002", dept: 73, name: Peisey Nancroix Rosuel, elev: 1557, lat: 45.519, lon: 6.8063 }
+  - { id: mf-73040400, provider: meteofrance-hor, code: "73040400", dept: 73, name: Bessans, elev: 1713, lat: 45.3207, lon: 6.9953 }
+  - { id: mf-73040005, provider: meteofrance-hor, code: "73040005", dept: 73, name: Bessans-Clim, elev: 1731, lat: 45.3228, lon: 7.0023 }
+  - { id: mf-73304005, provider: meteofrance-hor, code: "73304005", dept: 73, name: "Val D'Isere Jos", elev: 1850, lat: 45.4448, lon: 6.9782 }
+  - { id: mf-73296005, provider: meteofrance-hor, code: "73296005", dept: 73, name: Tignes, elev: 2084, lat: 45.467, lon: 6.9072 }
+  - { id: mf-73296406, provider: meteofrance-hor, code: "73296406", dept: 73, name: Le Chevril-Nivose, elev: 2559, lat: 45.4997, lon: 6.9553 }
+  - { id: mf-73040402, provider: meteofrance-hor, code: "73040402", dept: 73, name: Bonneval-Nivose, elev: 2741, lat: 45.3517, lon: 7.0512 }
+  - { id: mf-73071403, provider: meteofrance-hor, code: "73071403", dept: 73, name: Bellecote-Nivose, elev: 2992, lat: 45.489, lon: 6.7712 }
+profile_lines:
+  - { id: breviaires-grandemotte, from: tignes-les-breviaires, via: [tignes], to: grande-motte, sides: [Tignes-les-Brévières, Grande Motte] }
+  - { id: valdisere-bellevarde, from: val-disere, to: rocher-de-bellevarde, sides: ["Val d'Isère", Rocher de Bellevarde] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: [Tignes, "Val d'Isere", "Val d'Isère", Espace Killy, Grande Motte]
+    fr: [Tignes, "Val d'Isère", Espace Killy, Grande Motte]
+    de: [Tignes, "Val d'Isère"]

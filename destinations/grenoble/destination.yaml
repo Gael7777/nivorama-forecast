@@ -1,0 +1,53 @@
+# Destination pack — STATIC knowledge. Grenoble basin between Chartreuse, Vercors and Belledonne: winter inversions, fog and sea of clouds, Chamrousse above the city.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: grenoble
+name: Grenoble
+subdomain: grenoble
+country: FR
+timezone: Europe/Paris
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 5.75, lat: 45.19 }
+  size_m: 50000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [ign-rgealti, swissaltiregio, copernicus-glo30]
+  ortho_sources: [ign-ortho, swissimage]
+camera: { from: moucherotte, look_at: croix-de-chamrousse, toward: croix-de-chamrousse }
+sides:
+  - { id: basin, name: Grenoble basin }
+  - { id: chartreuse, name: Chartreuse }
+  - { id: vercors, name: Vercors }
+  - { id: belledonne, name: Belledonne }
+places:
+  - { id: croix-de-chamrousse, name: Croix de Chamrousse, kind: summit, lon: 5.9039, lat: 45.1262, side: belledonne, snap_m: 400, elev_official: 2253, elev_source: IGN map — VERIFY, status: draft }
+  - { id: chamechaude, name: Chamechaude, kind: summit, lon: 5.7883, lat: 45.2875, side: chartreuse, snap_m: 400, elev_official: 2082, elev_source: IGN map — VERIFY, status: draft }
+  - { id: moucherotte, name: Le Moucherotte, kind: summit, lon: 5.6388, lat: 45.1472, side: vercors, snap_m: 400, elev_official: 1901, elev_source: IGN map — VERIFY, status: draft }
+  - { id: grenoble, name: Grenoble, kind: town, lon: 5.7245, lat: 45.1885, side: basin, status: draft }
+  - { id: chamrousse, name: Chamrousse, kind: town, lon: 5.878, lat: 45.126, side: belledonne, status: draft, note: Chamrousse 1650 (Roche Béranger) — VERIFY position }
+  - { id: voiron, name: Voiron, kind: town, lon: 5.592, lat: 45.364, side: basin, status: draft }
+forecast_points:
+  - { id: valley, place: grenoble, band: valley, verify_station: mf-38185012 }
+  - { id: mid, place: chamrousse, band: mid, verify_station: mf-38567002 }
+  - { id: summit, place: croix-de-chamrousse, band: summit }
+avalanche: { provider: meteofrance-bra, massif: Belledonne }   # Chamrousse (mid and summit points); Chartreuse and Vercors have their own bulletins
+observation_stations:                       # from the data check (tools/resolve_pack.py): stations within 15 km of the centre
+  - { id: mf-38185012, provider: meteofrance-hor, code: "38185012", dept: 38, name: Grenoble-Cea-Radome, elev: 213, lat: 45.2115, lon: 5.6828 }
+  - { id: mf-38538002, provider: meteofrance-hor, code: "38538002", dept: 38, name: Grenoble - Lvd, elev: 220, lat: 45.2172, lon: 5.8485 }
+  - { id: mf-38524001, provider: meteofrance-hor, code: "38524001", dept: 38, name: Varces, elev: 253, lat: 45.1012, lon: 5.6977 }
+  - { id: mf-38153001, provider: meteofrance-hor, code: "38153001", dept: 38, name: Engins, elev: 877, lat: 45.1762, lon: 5.6172 }
+  - { id: mf-38442008, provider: meteofrance-hor, code: "38442008", dept: 38, name: St-Pierre-Les Egaux, elev: 950, lat: 45.3173, lon: 5.8038 }
+  - { id: mf-38472403, provider: meteofrance-hor, code: "38472403", dept: 38, name: Col De Porte-Nivose, elev: 1325, lat: 45.295, lon: 5.7653 }
+  - { id: mf-38567002, provider: meteofrance-hor, code: "38567002", dept: 38, name: Chamrousse, elev: 1730, lat: 45.128, lon: 5.8783 }
+profile_lines:
+  - { id: grenoble-chamrousse, from: grenoble, to: croix-de-chamrousse, sides: [Grenoble, Croix de Chamrousse] }
+  - { id: moucherotte-chamechaude, from: moucherotte, via: [grenoble], to: chamechaude, sides: [Moucherotte, Chamechaude] }
+# SEO (docs/seo.md): other names people search for → schema.org alternateName.
+seo:
+  aliases:
+    en: [Grenoble, Grenoble weather, Chamrousse]
+    fr: [Grenoble, météo Grenoble, inversion Grenoble, Chamrousse]
+    de: [Grenoble, Chamrousse]

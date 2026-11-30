@@ -1,0 +1,179 @@
+{
+ "destination": "tignes-val-disere",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 40000.0,
+ "res_m": 39.062,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  319698.9,
+  5014985.8,
+  359698.9,
+  5054985.8
+ ],
+ "wgs84_bbox": [
+  6.70173,
+  45.26524,
+  7.1999,
+  45.63424
+ ],
+ "min_m": 694.39,
+ "max_m": 3834.96,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "ign-rgealti": 0.895,
+  "swissaltiregio": 0.105,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "ign-ortho",
+  "swissimage"
+ ],
+ "places": [
+  {
+   "id": "grande-motte",
+   "name": "Grande Motte",
+   "kind": "summit",
+   "side": "tignes",
+   "u": 0.34138,
+   "v": 0.60488,
+   "elev_dem": 3637,
+   "snapped_m": 19,
+   "elev_dem_peak": 3639,
+   "elev": 3653,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "rocher-de-bellevarde",
+   "name": "Rocher de Bellevarde",
+   "kind": "summit",
+   "side": "val-disere",
+   "u": 0.50113,
+   "v": 0.50962,
+   "elev_dem": 2820,
+   "snapped_m": 9,
+   "elev_dem_peak": 2824,
+   "elev": 2827,
+   "elev_source": "IGN map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "tignes",
+   "name": "Tignes (Le Lac)",
+   "kind": "town",
+   "side": "tignes",
+   "u": 0.41553,
+   "v": 0.44613,
+   "elev_dem": 2093,
+   "elev": 2093,
+   "status": "draft"
+  },
+  {
+   "id": "val-disere",
+   "name": "Val d'Isère",
+   "kind": "town",
+   "side": "val-disere",
+   "u": 0.55794,
+   "v": 0.50619,
+   "elev_dem": 1829,
+   "elev": 1829,
+   "status": "draft"
+  },
+  {
+   "id": "tignes-les-breviaires",
+   "name": "Tignes-les-Brévières",
+   "kind": "town",
+   "side": "tignes",
+   "u": 0.43259,
+   "v": 0.30872,
+   "elev_dem": 1536,
+   "elev": 1536,
+   "status": "draft"
+  },
+  {
+   "id": "bonneval-sur-arc",
+   "name": "Bonneval-sur-Arc",
+   "kind": "town",
+   "side": "maurienne",
+   "u": 0.68197,
+   "v": 0.72324,
+   "elev_dem": 1785,
+   "elev": 1785,
+   "status": "draft"
+  }
+ ],
+ "stations": [
+  {
+   "id": "mf-73197002",
+   "name": "Peisey Nancroix Rosuel",
+   "elev": 1557,
+   "u": 0.22432,
+   "v": 0.30094,
+   "elev_dem": 1558
+  },
+  {
+   "id": "mf-73040400",
+   "name": "Bessans",
+   "elev": 1713,
+   "u": 0.57961,
+   "v": 0.86135,
+   "elev_dem": 1713
+  },
+  {
+   "id": "mf-73040005",
+   "name": "Bessans-Clim",
+   "elev": 1731,
+   "u": 0.59347,
+   "v": 0.85585,
+   "elev_dem": 1731
+  },
+  {
+   "id": "mf-73304005",
+   "name": "Val D'Isere Jos",
+   "elev": 1850,
+   "u": 0.55476,
+   "v": 0.51584,
+   "elev_dem": 1855
+  },
+  {
+   "id": "mf-73296005",
+   "name": "Tignes",
+   "elev": 2084,
+   "u": 0.41756,
+   "v": 0.45063,
+   "elev_dem": 2086
+  },
+  {
+   "id": "mf-73296406",
+   "name": "Le Chevril-Nivose",
+   "elev": 2559,
+   "u": 0.51387,
+   "v": 0.36223,
+   "elev_dem": 2563
+  },
+  {
+   "id": "mf-73040402",
+   "name": "Bonneval-Nivose",
+   "elev": 2741,
+   "u": 0.69122,
+   "v": 0.77794,
+   "elev_dem": 2741
+  },
+  {
+   "id": "mf-73071403",
+   "name": "Bellecote-Nivose",
+   "elev": 2992,
+   "u": 0.15347,
+   "v": 0.38238,
+   "elev_dem": 2992
+  }
+ ],
+ "attribution": [
+  "IGN – RGE ALTI®, Licence Ouverte Etalab 2.0 (updates stopped in 2024).",
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0.",
+  "© swisstopo, SWISSIMAGE."
+ ]
+}

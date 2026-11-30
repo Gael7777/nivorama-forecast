@@ -1,0 +1,152 @@
+# Local phenomena — STATIC knowledge + detection rules + indicator (severity levels). Every human text is an {en, fr, de} map.
+# Drafts: thresholds and wording await review by a local forecaster.
+- id: valley-inversion
+  name:
+    en: Valley temperature inversion
+    fr: Inversion de température
+    de: Temperaturinversion
+  summary:
+    en: Cold air pools in the Davos valley on clear nights; the slopes of Parsenn and Jakobshorn are often milder.
+    fr: L'air froid stagne dans la vallée de Davos par nuit claire ; les pentes de la Parsenn et du Jakobshorn sont souvent
+      plus douces.
+    de: In klaren Nächten sammelt sich Kaltluft im Davoser Tal; die Hänge von Parsenn und Jakobshorn sind oft milder.
+  detect:
+    all:
+    - var: t2m
+      at: valley
+      op: <
+      ref:
+        var: t_at_elev
+        at: mid
+      delta: -1.0
+  evidence:
+  - t2m@valley
+  - t_at_elev@mid
+  visual: cold-pool
+  indicator:
+    type: inversion_dT
+    label:
+      en: mid-slope minus valley
+      fr: mi-pente moins vallée
+      de: Mittelhang minus Tal
+    unit: °C
+    levels:
+    - 1
+    - 3
+    - 6
+  status: draft
+- id: sea-of-clouds
+  name:
+    en: Sea of clouds
+    fr: Mer de nuages
+    de: Nebelmeer
+  summary:
+    en: Low stratus fills the Prättigau and the Rhine valley below Klosters while Davos and the summits are in the sun.
+    fr: Des stratus bas remplissent le Prättigau et la vallée du Rhin sous Klosters pendant que Davos et les sommets sont
+      au soleil.
+    de: Hochnebel füllt das Prättigau und das Rheintal unterhalb von Klosters, während Davos und die Gipfel in der Sonne liegen.
+  detect:
+    all:
+    - ref_phenomenon: valley-inversion
+    - var: low_cloud
+      at: valley
+      op: '>='
+      value: 70
+    - var: total_cloud
+      at: summit
+      op: <=
+      value: 30
+  evidence:
+  - low_cloud@valley
+  - total_cloud@summit
+  indicator:
+    type: agreement
+    label:
+      en: models showing it
+      fr: modèles qui le prévoient
+      de: Modelle, die es zeigen
+    unit: '%'
+    levels:
+    - 34
+    - 50
+    - 75
+  visual: cloud-sea
+  status: draft
+- id: north-stau
+  name:
+    en: Northerly stau
+    fr: Flux de nord
+    de: Nordstau
+  summary:
+    en: 'North-westerly flow piles clouds and snow against the northern Grisons: Klosters and Parsenn get the most.'
+    fr: 'Le flux de nord-ouest bloque nuages et neige sur le nord des Grisons : Klosters et la Parsenn en reçoivent le plus.'
+    de: 'Nordwestströmung staut Wolken und Schnee an den Nordbündner Bergen: Klosters und Parsenn bekommen am meisten.'
+  detect:
+    all:
+    - var: wind_dir_700
+      at: summit
+      op: between
+      value: &id001
+      - 280
+      - 360
+    - var: precip
+      at: summit
+      op: '>='
+      value: 5
+  evidence:
+  - wind_dir_700@summit
+  - precip@summit
+  visual: stau-clouds
+  indicator:
+    type: precip_sector
+    sector: *id001
+    at: summit
+    label:
+      en: precipitation in north-west flow
+      fr: précipitations en flux de nord-ouest
+      de: Niederschlag bei Nordwestströmung
+    unit: mm
+    levels:
+    - 2
+    - 10
+    - 25
+  status: draft
+- id: south-foehn
+  name:
+    en: South foehn
+    fr: Foehn du sud
+    de: Südföhn
+  summary:
+    en: 'Southerly foehn: dry, gusty and mild in Davos and the Prättigau, while the south side of the Alps gets the precipitation.'
+    fr: 'Foehn du sud : sec, en rafales et doux à Davos et dans le Prättigau, les précipitations restant côté sud des Alpes.'
+    de: 'Südföhn: trocken, böig und mild in Davos und im Prättigau, der Niederschlag bleibt auf der Alpensüdseite.'
+  detect:
+    all:
+    - var: wind_dir_700
+      at: summit
+      op: between
+      value: &id002
+      - 150
+      - 240
+    - var: wind_speed_700
+      at: summit
+      op: '>='
+      value: 40
+  evidence:
+  - wind_dir_700@summit
+  - wind_speed_700@summit
+  - rh@valley
+  visual: foehn-wall
+  indicator:
+    type: wind_sector
+    sector: *id002
+    label:
+      en: southerly wind at 3,000 m
+      fr: vent de sud à 3 000 m
+      de: Südwind auf 3000 m
+    unit: km/h
+    levels:
+    - 30
+    - 50
+    - 80
+  status: draft
