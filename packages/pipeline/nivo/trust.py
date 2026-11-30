@@ -1,5 +1,5 @@
 """Trust score per day (0–100), fully explained on the page. Three measured ingredients, no guess:
-  agreement (60 %): how close the models are. Freezing level: median spread ≤150 m → 1, ≥800 m → 0 (linear);
+  agreement (60 %): how close the models are (shrunk toward 0.6 when only 2 or 3 models cover the day). Freezing level: median spread ≤150 m → 1, ≥800 m → 0 (linear);
                     new snow up high: range between models 0 cm → 1, ≥10 cm → 0. Weighted 0.7 / 0.3.
   track record (25 %): verified temperature error of these models here (next-24 h MAE vs ground stations, best estimator):
                     ≤1 °C → 1, ≥5 °C → 0.2. Fewer than 200 checks → 0.6 and flagged "learning".
@@ -29,9 +29,13 @@ def score(days, models, scores):
         parts = [(x, w) for x, w in ((fl, .7), (snA, .3)) if x is not None]
         A = round(sum(x * w for x, w in parts) / sum(w for _, w in parts), 3) if parts else None
         L = max(0.4, round(1 - 0.15 * i, 2))
-        if A is None or len(models) < 2:
+        # models that actually cover this day (ICON-D2 stops at 48 h; a run can miss a model)
+        nm = max((len([v for v in (x or {}).values() if v is not None]) for x in (d.get("by_model") or {}).values()), default=len(models))
+        if A is None or len(models) < 2 or nm < 2:
             d["trust"] = {"score": None, "reason": "single-model"}; continue
+        # two models agreeing is weak evidence (they can share the same error): pull agreement toward neutral 0.6
+        A = round(0.6 + (A - 0.6) * {2: 0.6, 3: 0.85}.get(nm, 1.0), 3)
         s = round(100 * (0.6 * A + 0.25 * K + 0.15 * L))
         d["trust"] = {"score": s, "level": "high" if s >= 75 else "fair" if s >= 50 else "low",
-                      "parts": {"agreement": A, "track_record": K, "lead": L}, "mae_c": mae, "checks": n, "learning": n < 200}
+                      "parts": {"agreement": A, "track_record": K, "lead": L}, "mae_c": mae, "checks": n, "learning": n < 200, "models": nm}
     return days
