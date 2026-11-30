@@ -19,7 +19,7 @@ jobs:
   forecast:
     if: github.repository == 'Gael7777/nivorama-forecast'   # forks never publish
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     environment: production
     env:
       HOST: ${{ secrets.HOSTING_HOST }}
