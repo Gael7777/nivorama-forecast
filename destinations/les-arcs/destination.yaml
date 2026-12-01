@@ -4,6 +4,7 @@ id: les-arcs
 name: Les Arcs
 subdomain: les-arcs
 country: FR
+countries: [FR, IT]
 timezone: Europe/Paris
 locales: [en, fr, de]
 terrain:

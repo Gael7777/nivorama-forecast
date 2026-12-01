@@ -1,6 +1,6 @@
 """Fixed-fixture tests for derivations, de-accumulation and the rules engine (deterministic, no network)."""
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from nivo.derive import freezing_level, profile_value_at, wind, snowfall_cm
+from nivo.derive import freezing_level, profile_value_at, wind, snowfall_cm, ground_snow_line
 from nivo.extract import deaccumulate
 from nivo.analyse import rules
 
@@ -56,3 +56,12 @@ def test_prune_raw_never_deletes_runs_in_use(tmp_path):
         (tmp_path / rel).mkdir(parents=True)
     assert prune_raw(12, tmp_path, now, keep_runs={"2026113012"}) == 1
     assert (tmp_path / "ecmwf-ifs/2026113012").exists() and not (tmp_path / "gfs/2026113000").exists()
+
+
+def test_ground_snow_line_is_not_the_rain_snow_limit():
+    # spring: snow lying from ~1500 m even though it would rain up to 2500 m
+    assert ground_snow_line([(1000, 0), (2000, 65), (3000, 185)]) == (1500, "between")
+    assert ground_snow_line([(1000, 0), (2000, 45)]) == (1111, "between")
+    assert ground_snow_line([(1000, 20), (2000, 60)]) == (1000, "below")
+    assert ground_snow_line([(1000, 0), (2000, 2)]) == (2000, "above")
+    assert ground_snow_line([(1000, None)]) == (None, None)

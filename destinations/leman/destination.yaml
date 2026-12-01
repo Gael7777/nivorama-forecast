@@ -5,6 +5,8 @@ id: leman
 name: Léman
 subdomain: leman
 country: CH
+countries: [CH, FR]              # Swiss shore + Chablais (Évian)
+template: lowland                 # lake region: the Rochers de Naye bulletin stays in the data, the page does not show avalanche danger
 timezone: Europe/Zurich
 locales: [en, fr, de]
 terrain:

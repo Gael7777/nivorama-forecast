@@ -4,6 +4,7 @@ id: chamonix
 name: Chamonix-Mont-Blanc
 subdomain: chamonix            # → chamonix.nivorama.com (decision pending, task #889)
 country: FR
+countries: [FR, IT, CH]              # Mont-Blanc massif: Chamonix, Courmayeur side, Trient
 timezone: Europe/Paris
 locales: [en, fr, de]
 avalanche: { provider: meteofrance-bra, massif: Mont-Blanc }   # VERIFY massif id

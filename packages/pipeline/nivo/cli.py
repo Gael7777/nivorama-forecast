@@ -74,6 +74,8 @@ def run(dest, models, hours):
                                   "models": {m: [aligned[m]["valley"].get(s, {}).get("freezing_level") for s in steps] for m in ok}},
                "snow_line": [div["valley"]["snow_line"][s].get("median") for s in steps],
                "low_cloud": [div["valley"]["low_cloud"][s].get("median") for s in steps],
+               # ground snow cover (limite d'enneigement) from model snow depth at the band points; NOT the rain/snow limit above
+               "ground_snow": ground_snow(div, pts, steps),
                "layers": layers.build(aligned, ok, steps)}
     agree = {"times": times, "points": {pid: {var: {str(s): {k: x[k] for k in x if k != "values"} for s, x in div[pid][var].items()} for var in ("freezing_level", "t2m", "precip", "snowfall", "wind_speed_700")} for pid in div}}
     conditions["indicators"] = ind
@@ -110,6 +112,14 @@ def run(dest, models, hours):
     pruned = prune(dest); pruned["raw_runs_deleted"] = prune_raw(keep_runs=in_use)
     print(json.dumps({"models": {m["id"]: m["status"] for m in meta}, "ref": ref.isoformat(), "seconds": round(time.time() - t0), "model_seconds": {m["id"]: m.get("seconds") for m in meta}, "headline": v["headline"],
                       "obs": obs_info, "verification": ver, "pruned": pruned}, ensure_ascii=False))
+
+def ground_snow(div, pts, steps):
+    from .derive import ground_snow_line
+    el = {x["id"]: x["elev"] for x in pts if x["id"] in ("valley", "mid", "summit")}
+    depth = {pid: [div[pid]["snow_depth"][s].get("median") for s in steps] for pid in el}
+    line = [ground_snow_line([(el[pid], depth[pid][i]) for pid in el]) for i in range(len(steps))]
+    return {"min_depth_cm": 5, "line": [x[0] for x in line], "state": [x[1] for x in line],
+            "points": {pid: {"elev": el[pid], "depth_cm": [None if v is None else round(v) for v in depth[pid]]} for pid in el}}
 
 def main():
     ap = argparse.ArgumentParser(prog="nivo"); sub = ap.add_subparsers(dest="cmd", required=True)

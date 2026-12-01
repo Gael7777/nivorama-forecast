@@ -5,6 +5,7 @@ id: lausanne
 name: Lausanne
 subdomain: lausanne
 country: CH
+template: lowland                 # city + lake: snow matters, avalanches do not
 timezone: Europe/Zurich
 locales: [en, fr, de]
 terrain:
