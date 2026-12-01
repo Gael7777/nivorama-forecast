@@ -75,11 +75,7 @@ def run(dest, models, hours):
                "snow_line": [div["valley"]["snow_line"][s].get("median") for s in steps],
                "low_cloud": [div["valley"]["low_cloud"][s].get("median") for s in steps],
                # ground snow cover (limite d'enneigement) from model snow depth at the band points; NOT the rain/snow limit above
-<<<<<<< HEAD
                "ground_snow": ground_snow(aligned, meta, pts, steps),
-=======
-               "ground_snow": ground_snow(div, pts, steps),
->>>>>>> ad3821e43b36d64a5c8836be3503de6e971dbf58
                "layers": layers.build(aligned, ok, steps)}
     agree = {"times": times, "points": {pid: {var: {str(s): {k: x[k] for k in x if k != "values"} for s, x in div[pid][var].items()} for var in ("freezing_level", "t2m", "precip", "snowfall", "wind_speed_700")} for pid in div}}
     conditions["indicators"] = ind
@@ -117,7 +113,6 @@ def run(dest, models, hours):
     print(json.dumps({"models": {m["id"]: m["status"] for m in meta}, "ref": ref.isoformat(), "seconds": round(time.time() - t0), "model_seconds": {m["id"]: m.get("seconds") for m in meta}, "headline": v["headline"],
                       "obs": obs_info, "verification": ver, "pruned": pruned}, ensure_ascii=False))
 
-<<<<<<< HEAD
 GROUND_SNOW_MAX_RES_KM = 4      # snow depth only from km-scale models: a 13-25 km cell (GFS, IFS) has ONE depth for valley and summit
 
 def ground_snow(aligned, meta, pts, steps):
@@ -131,14 +126,6 @@ def ground_snow(aligned, meta, pts, steps):
     depth = {pid: [med(pid, s) for s in steps] for pid in el}
     line = [ground_snow_line([(el[pid], depth[pid][i]) for pid in el]) for i in range(len(steps))]
     return {"min_depth_cm": 5, "models": hires, "line": [x[0] for x in line], "state": [x[1] for x in line],
-=======
-def ground_snow(div, pts, steps):
-    from .derive import ground_snow_line
-    el = {x["id"]: x["elev"] for x in pts if x["id"] in ("valley", "mid", "summit")}
-    depth = {pid: [div[pid]["snow_depth"][s].get("median") for s in steps] for pid in el}
-    line = [ground_snow_line([(el[pid], depth[pid][i]) for pid in el]) for i in range(len(steps))]
-    return {"min_depth_cm": 5, "line": [x[0] for x in line], "state": [x[1] for x in line],
->>>>>>> ad3821e43b36d64a5c8836be3503de6e971dbf58
             "points": {pid: {"elev": el[pid], "depth_cm": [None if v is None else round(v) for v in depth[pid]]} for pid in el}}
 
 def main():
