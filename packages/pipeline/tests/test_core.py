@@ -65,3 +65,14 @@ def test_ground_snow_line_is_not_the_rain_snow_limit():
     assert ground_snow_line([(1000, 20), (2000, 60)]) == (1000, "below")
     assert ground_snow_line([(1000, 0), (2000, 2)]) == (2000, "above")
     assert ground_snow_line([(1000, None)]) == (None, None)
+
+def test_ground_snow_ignores_coarse_models():
+    # GFS has one depth per 25 km cell (same in the valley and on the summit): it must not put snow on the valley floor
+    from nivo.cli import ground_snow
+    pts = [{"id": "valley", "elev": 800}, {"id": "mid", "elev": 2000}, {"id": "summit", "elev": 3000}]
+    al = {"gfs": {p: {0: {"snow_depth": 25}} for p in ("valley", "mid", "summit")},
+          "icon-d2": {"valley": {0: {"snow_depth": 0}}, "mid": {0: {"snow_depth": 65}}, "summit": {0: {"snow_depth": 185}}}}
+    meta = [{"id": "gfs", "status": "ok", "res_km": 25}, {"id": "icon-d2", "status": "ok", "res_km": 2.2}]
+    g = ground_snow(al, meta, pts, [0])
+    assert g["models"] == ["icon-d2"] and g["line"] == [1500] and g["state"] == ["between"]
+    assert ground_snow({"gfs": al["gfs"]}, meta[:1], pts, [0])["line"] == [None]
