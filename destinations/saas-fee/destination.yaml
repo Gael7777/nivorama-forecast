@@ -5,6 +5,7 @@ id: saas-fee
 name: Saas-Fee
 subdomain: saas-fee
 country: CH
+countries: [CH, IT]
 timezone: Europe/Zurich
 locales: [en, fr, de]
 terrain:

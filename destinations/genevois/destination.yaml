@@ -5,6 +5,8 @@ id: genevois
 name: Genevois
 subdomain: genevois
 country: CH
+countries: [CH, FR]              # Geneva + French Genevois (Salève, Gex)
+template: lowland                 # snow and weather, no avalanche / ski content
 timezone: Europe/Zurich
 locales: [en, fr, de]
 terrain:

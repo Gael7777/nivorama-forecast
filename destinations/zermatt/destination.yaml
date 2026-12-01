@@ -5,6 +5,7 @@ id: zermatt
 name: Zermatt
 subdomain: zermatt
 country: CH
+countries: [CH, IT]                  # Matterhorn / Monte Rosa border
 timezone: Europe/Zurich
 locales: [en, fr, de]
 terrain:

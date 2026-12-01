@@ -3,6 +3,7 @@ import math
 DERIVE_VERSION = "0.1"
 SNOW_LINE_BELOW_FL_M = 300      # derived snow line = freezing level - 300 m when the model has no native snow line (methodology v0.1)
 SNOW_RATIO_CM_PER_MM = 1.0      # 10:1 snow-to-liquid ratio (methodology v0.1)
+GROUND_SNOW_MIN_CM = 5          # "snow on the ground" = model snow depth >= 5 cm (thin cover is patchy)
 
 def profile_value_at(height, prof):
     """Linear interpolation of a quantity in height. prof = [(height_m, value)], any order. None outside the profile."""
@@ -28,3 +29,21 @@ def snowfall_cm(precip_mm, snow_line, elev):
     if precip_mm is None or snow_line is None or elev is None: return None
     frac = min(max((elev - (snow_line - 100)) / 200, 0), 1)
     return round(precip_mm * frac * SNOW_RATIO_CM_PER_MM, 2)
+
+def ground_snow_line(bands):
+    """Snow line ON THE GROUND (limite d'enneigement): lowest altitude with snow lying, from model snow depth at the
+    forecast points. bands = [(elev_m, depth_cm)]. Not the rain/snow limit (that is where precipitation turns to snow).
+    Linear in depth between the highest snow-free point and the lowest snowy point above it.
+    Returns (line_m, state): state "below" = snow down to the lowest point, "above" = no snow even at the highest point."""
+    pr = sorted((e, d) for e, d in bands if e is not None and d is not None)
+    if not pr: return None, None
+    if pr[0][1] >= GROUND_SNOW_MIN_CM: return pr[0][0], "below"
+    for k, ((e0, d0), (e1, d1)) in enumerate(zip(pr, pr[1:])):
+        if d0 < GROUND_SNOW_MIN_CM <= d1:
+            # snow depth grows roughly linearly with altitude above the snow line: when a higher snowy point exists, extend
+            # that depth gradient down (a snow-free point only says "the line is above me"); else interpolate linearly
+            if k + 2 < len(pr) and pr[k + 2][1] > d1:
+                e2, d2 = pr[k + 2]; g = (d2 - d1) / (e2 - e1)
+                return round(min(e1, max(e0, e1 - (d1 - GROUND_SNOW_MIN_CM) / g))), "between"
+            return round(e0 + (e1 - e0) * (GROUND_SNOW_MIN_CM - d0) / (d1 - d0)), "between"
+    return pr[-1][0], "above"
