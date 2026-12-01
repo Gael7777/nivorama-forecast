@@ -19,7 +19,7 @@ jobs:
   forecast:
     if: github.repository == 'Gael7777/nivorama-forecast'   # forks never publish
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     environment: production
     env:
       HOST: ${{ secrets.HOSTING_HOST }}
@@ -57,10 +57,13 @@ jobs:
             id=$(basename "$d")
             [ -f "terrain/out/$id/terrain.json" ] || { echo "skip $id: terrain not built"; continue; }
             # one JSON status line per destination; tracebacks stay out of the public log
-            out=$(timeout 25m python packages/pipeline/run.py run "$id" 2>/dev/null | tail -1) && echo "$id: $(echo "$out" | cut -c1-200)" ||
-              echo "::warning::pipeline $id failed, the site keeps the previous forecast"
+            t0=$(date +%s)
+            out=$(timeout 25m python packages/pipeline/run.py run "$id" 2>/dev/null | tail -1) && echo "$id ($(( $(date +%s) - t0 )) s): $(echo "$out" | cut -c1-260)" ||
+              { echo "::warning::pipeline $id failed, the site keeps the previous forecast"; continue; }
+            # publish this destination right away: a slow or cancelled run still delivers what it finished
+            rsync -rlz --exclude raw/ --delay-updates "data/$id/" "$SSH_TARGET:$DATA_DIR/$id/" || echo "::warning::publish $id failed"
           done
-      - name: publish
+      - name: publish (anything left, e.g. shared files)
         run: |
           rsync -rlz --exclude raw/ --exclude .htaccess --exclude _overrides --delay-updates data/ "$SSH_TARGET:$DATA_DIR/"
           echo "published"
