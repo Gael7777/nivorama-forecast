@@ -104,7 +104,10 @@ def run(dest, models, hours):
     for f in out.iterdir():
         try: shutil.copy2(f, arch / f.name)
         except OSError as e: print("archive copy skipped:", f.name, str(e)[:80])   # e.g. file locked on Windows; latest/ is what the site uses
-    pruned = prune(dest); pruned["raw_runs_deleted"] = prune_raw()
+    # never delete the runs this refresh is using: the next destination reads them from the cache (deleting them made
+    # every destination re-download ECMWF/ICON/GFS once the runs in use were >12 h old: ~200 s per destination instead of ~20 s)
+    in_use = {dt.datetime.fromisoformat(m["run"]).strftime("%Y%m%d%H") for m in meta if m.get("run")}
+    pruned = prune(dest); pruned["raw_runs_deleted"] = prune_raw(keep_runs=in_use)
     print(json.dumps({"models": {m["id"]: m["status"] for m in meta}, "ref": ref.isoformat(), "seconds": round(time.time() - t0), "model_seconds": {m["id"]: m.get("seconds") for m in meta}, "headline": v["headline"],
                       "obs": obs_info, "verification": ver, "pruned": pruned}, ensure_ascii=False))
 
@@ -187,7 +190,7 @@ def prune(dest, keep_hours=48):
             except OSError: stats["errors"] += 1
     return stats
 
-def prune_raw(keep_hours=12, raw=None, now=None):
+def prune_raw(keep_hours=12, raw=None, now=None, keep_runs=()):
     """Delete downloaded GRIB run folders (RAW/<model>/<YYYYMMDDHH>/) older than keep_hours. Extracted values already live in
     data/<dest>/latest + archive, so raw files are only a cache shared by destinations of the same refresh (~800 MB per ICON-D2 run).
     Without this the cache grew ~19 GB in a few days and filled the VPS disk. Other entries (e.g. RAW/obs) are left alone."""
@@ -196,7 +199,7 @@ def prune_raw(keep_hours=12, raw=None, now=None):
         if not d.is_dir() or len(d.name) != 10 or not d.name.isdigit(): continue
         try: r = dt.datetime.strptime(d.name, "%Y%m%d%H").replace(tzinfo=dt.timezone.utc)
         except ValueError: continue
-        if (now - r).total_seconds() / 3600 <= keep_hours: continue
+        if (now - r).total_seconds() / 3600 <= keep_hours or d.name in keep_runs: continue
         shutil.rmtree(d, ignore_errors=True); deleted += 1
     return deleted
 

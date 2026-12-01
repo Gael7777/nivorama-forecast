@@ -46,3 +46,13 @@ def test_prune_raw_keeps_recent_runs_only(tmp_path):
     assert prune_raw(12, tmp_path, now) == 2
     assert (tmp_path / "icon-d2/2026112915").exists() and (tmp_path / "obs/somefile").exists()
     assert not (tmp_path / "icon-d2/2026112700").exists() and not (tmp_path / "gfs/2026112812").exists()
+
+def test_prune_raw_never_deletes_runs_in_use(tmp_path):
+    # a run older than keep_hours that the current refresh still uses must stay cached for the next destination
+    import datetime as dt
+    from nivo.cli import prune_raw
+    now = dt.datetime(2026, 12, 1, 0, 30, tzinfo=dt.timezone.utc)
+    for rel in ("ecmwf-ifs/2026113012", "gfs/2026113000"):
+        (tmp_path / rel).mkdir(parents=True)
+    assert prune_raw(12, tmp_path, now, keep_runs={"2026113012"}) == 1
+    assert (tmp_path / "ecmwf-ifs/2026113012").exists() and not (tmp_path / "gfs/2026113000").exists()
