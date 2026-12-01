@@ -30,7 +30,7 @@ def run(dest, models, hours):
     models = [m for m in models if m in providers.select(p)["model"]] or models    # drop models whose domain misses the destination
     for mid in models:
         mod = importlib.import_module(f".models.{MODELS[mid]}", __package__); m = dict(mod.META)
-        r = latest_run(m["run_every"], m["delay_h"])
+        r = latest_run(m["run_every"], m["delay_h"]); tm = time.time()
         try:
             files = mod.fetch(r, steps, pts)
             if not files: raise RuntimeError("no files")
@@ -39,6 +39,7 @@ def run(dest, models, hours):
             m.update(run=r.isoformat(), status="ok", files=len(files))
         except Exception as e:
             m.update(run=r.isoformat(), status="missing", error=str(e)[:200])
+        m["seconds"] = round(time.time() - tm)          # per-model fetch + extract time, printed in the run summary
         meta.append(m)
     ok = [m["id"] for m in meta if m["status"] == "ok"]
     ref = min(dt.datetime.fromisoformat(m["run"]) for m in meta if m["status"] == "ok")   # common time axis = oldest run
@@ -104,7 +105,7 @@ def run(dest, models, hours):
         try: shutil.copy2(f, arch / f.name)
         except OSError as e: print("archive copy skipped:", f.name, str(e)[:80])   # e.g. file locked on Windows; latest/ is what the site uses
     pruned = prune(dest); pruned["raw_runs_deleted"] = prune_raw()
-    print(json.dumps({"models": {m["id"]: m["status"] for m in meta}, "ref": ref.isoformat(), "seconds": round(time.time() - t0), "headline": v["headline"],
+    print(json.dumps({"models": {m["id"]: m["status"] for m in meta}, "ref": ref.isoformat(), "seconds": round(time.time() - t0), "model_seconds": {m["id"]: m.get("seconds") for m in meta}, "headline": v["headline"],
                       "obs": obs_info, "verification": ver, "pruned": pruned}, ensure_ascii=False))
 
 def main():
