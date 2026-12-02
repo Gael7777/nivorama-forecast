@@ -1,0 +1,121 @@
+# Local phenomena — STATIC knowledge + detection rules + indicator (severity levels). Every human text is an {en, fr, de} map.
+# Drafts: thresholds and wording await review by a local forecaster.
+- id: valley-inversion
+  name:
+    en: Valley temperature inversion
+    fr: Inversion de température
+    de: Temperaturinversion
+  summary:
+    en: Cold air drains into the closed valley of La Brévine and the Val-de-Travers; the Chasseron and the Creux du Van are
+      often much milder.
+    fr: L'air froid s'accumule dans la vallée fermée de La Brévine et le Val-de-Travers ; le Chasseron et le Creux du Van
+      sont souvent bien plus doux.
+    de: Kaltluft sammelt sich im geschlossenen Tal von La Brévine und im Val-de-Travers; Chasseron und Creux du Van sind oft
+      viel milder.
+  detect:
+    all:
+    - var: t2m
+      at: valley
+      op: <
+      ref:
+        var: t_at_elev
+        at: mid
+      delta: -1.0
+  evidence:
+  - t2m@valley
+  - t_at_elev@mid
+  visual: cold-pool
+  indicator:
+    type: inversion_dT
+    label:
+      en: mid-slope minus valley
+      fr: mi-pente moins vallée
+      de: Mittelhang minus Tal
+    unit: °C
+    levels:
+    - 1
+    - 3
+    - 6
+  status: draft
+- id: extreme-cold-pool
+  name:
+    en: Extreme cold pool
+    fr: Lac d'air froid extrême
+    de: Extremer Kaltluftsee
+  summary:
+    en: 'Clear, calm night over snow: cold air drains into the La Brévine valley (record −41.8 °C, 1987) and can sit 10 to
+      20 °C below the crests.'
+    fr: 'Nuit claire et calme sur la neige : l''air froid s''écoule dans la vallée de La Brévine (record −41,8 °C, 1987) et
+      peut y être 10 à 20 °C plus froid que sur les crêtes.'
+    de: 'Klare, windstille Nacht über Schnee: Kaltluft fliesst in das Tal von La Brévine (Rekord −41,8 °C, 1987) und kann
+      10 bis 20 °C kälter sein als auf den Kreten.'
+  detect:
+    all:
+    - var: t2m
+      at: valley
+      op: <
+      ref:
+        var: t_at_elev
+        at: mid
+      delta: -5.0
+    - var: t2m
+      at: valley
+      op: <=
+      value: -15
+    - var: total_cloud
+      at: valley
+      op: <=
+      value: 30
+  evidence:
+  - t2m@valley
+  - t_at_elev@mid
+  - total_cloud@valley
+  visual: cold-pool
+  indicator:
+    type: inversion_dT
+    label:
+      en: crest minus basin
+      fr: crête moins cuvette
+      de: Krete minus Mulde
+    unit: °C
+    levels:
+    - 5
+    - 10
+    - 15
+  status: draft
+- id: valley-fog
+  name:
+    en: Fog and low stratus
+    fr: Brouillard et stratus
+    de: Nebel und Hochnebel
+  summary:
+    en: Freezing fog or low stratus in the valleys, with hoarfrost on trees.
+    fr: Brouillard givrant ou stratus bas dans les vallées, avec du givre sur les arbres.
+    de: Gefrierender Nebel oder Hochnebel in den Tälern, mit Raureif an den Bäumen.
+  detect:
+    all:
+    - ref_phenomenon: valley-inversion
+    - var: low_cloud
+      at: valley
+      op: '>='
+      value: 90
+    - var: rh
+      at: valley
+      op: '>='
+      value: 95
+  evidence:
+  - low_cloud@valley
+  - rh@valley
+  indicator:
+    type: agreement
+    label:
+      en: models showing it
+      fr: modèles qui le prévoient
+      de: Modelle, die es zeigen
+    unit: '%'
+    levels:
+    - 34
+    - 50
+    - 75
+  visual: cloud-sea
+  status: draft

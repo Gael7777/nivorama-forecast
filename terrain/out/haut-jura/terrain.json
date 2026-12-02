@@ -1,0 +1,160 @@
+{
+ "destination": "haut-jura",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 50000.0,
+ "res_m": 48.828,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  254986.3,
+  5134161.2,
+  304986.3,
+  5184161.2
+ ],
+ "wgs84_bbox": [
+  5.81749,
+  46.31672,
+  6.44519,
+  46.78247
+ ],
+ "min_m": 366.16,
+ "max_m": 1682.38,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "ign-rgealti": 1.0,
+  "swissaltiregio": 0.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "ign-ortho",
+  "swissimage"
+ ],
+ "places": [
+  {
+   "id": "mont-tendre",
+   "name": "Mont Tendre",
+   "kind": "summit",
+   "side": "crests",
+   "u": 0.7793,
+   "v": 0.4105,
+   "elev_dem": 1663,
+   "snapped_m": 52,
+   "elev_dem_peak": 1672,
+   "elev": 1679,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "la-dole",
+   "name": "La Dôle",
+   "kind": "summit",
+   "side": "crests",
+   "u": 0.4433,
+   "v": 0.7755,
+   "elev_dem": 1672,
+   "snapped_m": 85,
+   "elev_dem_peak": 1677,
+   "elev": 1677,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "mont-dor",
+   "name": "Mont d'Or",
+   "kind": "summit",
+   "side": "crests",
+   "u": 0.8611,
+   "v": 0.1043,
+   "elev_dem": 1267,
+   "snapped_m": 482,
+   "elev_dem_peak": 1461,
+   "elev": 1463,
+   "elev_source": "IGN map — VERIFY position",
+   "status": "draft"
+  },
+  {
+   "id": "mouthe",
+   "name": "Mouthe",
+   "kind": "town",
+   "side": "doubs",
+   "u": 0.61022,
+   "v": 0.14684,
+   "elev_dem": 936,
+   "elev": 936,
+   "status": "draft"
+  },
+  {
+   "id": "chapelle-des-bois",
+   "name": "Chapelle-des-Bois",
+   "kind": "town",
+   "side": "doubs",
+   "u": 0.47628,
+   "v": 0.38053,
+   "elev_dem": 1088,
+   "elev": 1088,
+   "status": "draft"
+  },
+  {
+   "id": "bellefontaine",
+   "name": "Bellefontaine",
+   "kind": "town",
+   "side": "rousses",
+   "u": 0.42909,
+   "v": 0.47893,
+   "elev_dem": 1161,
+   "elev": 1161,
+   "status": "draft"
+  },
+  {
+   "id": "les-rousses",
+   "name": "Les Rousses",
+   "kind": "town",
+   "side": "rousses",
+   "u": 0.39017,
+   "v": 0.64193,
+   "elev_dem": 1125,
+   "elev": 1125,
+   "status": "draft"
+  },
+  {
+   "id": "le-brassus",
+   "name": "Le Brassus",
+   "kind": "town",
+   "side": "joux",
+   "u": 0.63127,
+   "v": 0.42995,
+   "elev_dem": 1024,
+   "elev": 1024,
+   "status": "draft"
+  },
+  {
+   "id": "le-sentier",
+   "name": "Le Sentier",
+   "kind": "town",
+   "side": "joux",
+   "u": 0.66782,
+   "v": 0.37628,
+   "elev_dem": 1011,
+   "elev": 1011,
+   "status": "draft"
+  },
+  {
+   "id": "mijoux",
+   "name": "Mijoux",
+   "kind": "town",
+   "side": "valserine",
+   "u": 0.29088,
+   "v": 0.897,
+   "elev_dem": 1023,
+   "elev": 1023,
+   "status": "draft"
+  }
+ ],
+ "stations": [],
+ "attribution": [
+  "IGN – RGE ALTI®, Licence Ouverte Etalab 2.0 (updates stopped in 2024).",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0.",
+  "© swisstopo, SWISSIMAGE."
+ ]
+}

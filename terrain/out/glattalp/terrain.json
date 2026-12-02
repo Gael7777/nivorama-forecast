@@ -1,0 +1,107 @@
+{
+ "destination": "glattalp",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 50000.0,
+ "res_m": 48.828,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  467390.4,
+  5174612.7,
+  517390.4,
+  5224612.7
+ ],
+ "wgs84_bbox": [
+  8.57326,
+  46.72427,
+  9.22949,
+  47.17478
+ ],
+ "min_m": 409.56,
+ "max_m": 3592.62,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "swissaltiregio": 1.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "swissimage"
+ ],
+ "places": [
+  {
+   "id": "ortstock",
+   "name": "Ortstock",
+   "kind": "summit",
+   "side": "glattalp",
+   "u": 0.5841,
+   "v": 0.5545,
+   "elev_dem": 1086,
+   "snapped_m": 2124,
+   "elev_dem_peak": 2502,
+   "elev": 2717,
+   "elev_source": "swisstopo national map — VERIFY position",
+   "status": "draft"
+  },
+  {
+   "id": "glattalp",
+   "name": "Glattalp",
+   "kind": "point",
+   "side": "glattalp",
+   "u": 0.589,
+   "v": 0.57098,
+   "elev_dem": 1823,
+   "elev": 1823,
+   "status": "draft"
+  },
+  {
+   "id": "muotathal",
+   "name": "Muotathal",
+   "kind": "town",
+   "side": "muota",
+   "u": 0.2868,
+   "v": 0.44109,
+   "elev_dem": 612,
+   "elev": 612,
+   "status": "draft"
+  }
+ ],
+ "stations": [
+  {
+   "id": "slf-ORT2",
+   "name": "Ortstock Matt",
+   "elev": 1824,
+   "u": 0.589,
+   "v": 0.57098,
+   "elev_dem": 1823
+  },
+  {
+   "id": "slf-MUO1",
+   "name": "Wasserbergfirst",
+   "elev": 2325,
+   "u": 0.32781,
+   "v": 0.52344,
+   "elev_dem": 2318
+  },
+  {
+   "id": "slf-MUO2",
+   "name": "Rupperslaui",
+   "elev": 2083,
+   "u": 0.26493,
+   "v": 0.52569,
+   "elev_dem": 2082
+  },
+  {
+   "id": "slf-KLT4",
+   "name": "Schiiterböden",
+   "elev": 1745,
+   "u": 0.63077,
+   "v": 0.28451,
+   "elev_dem": 1745
+  }
+ ],
+ "attribution": [
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "© swisstopo, SWISSIMAGE."
+ ]
+}

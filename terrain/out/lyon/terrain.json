@@ -1,0 +1,132 @@
+{
+ "destination": "lyon",
+ "crs": "EPSG:32631",
+ "grid": 1025,
+ "size_m": 50000.0,
+ "res_m": 48.828,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  613374.2,
+  5046145.1,
+  663374.2,
+  5096145.1
+ ],
+ "wgs84_bbox": [
+  4.45269,
+  45.55961,
+  5.10989,
+  45.9994
+ ],
+ "min_m": 150.35,
+ "max_m": 943.14,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "ign-rgealti": 1.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "ign-ortho"
+ ],
+ "places": [
+  {
+   "id": "mont-verdun",
+   "name": "Mont Verdun",
+   "kind": "summit",
+   "side": "monts-dor",
+   "u": 0.4985,
+   "v": 0.3427,
+   "elev_dem": 473,
+   "snapped_m": 1197,
+   "elev_dem_peak": 605,
+   "elev": 625,
+   "elev_source": "IGN map — VERIFY position",
+   "status": "draft"
+  },
+  {
+   "id": "signal-saint-andre",
+   "name": "Signal de Saint-André",
+   "kind": "summit",
+   "side": "lyonnais",
+   "u": 0.2009,
+   "v": 0.8583,
+   "elev_dem": 764,
+   "snapped_m": 595,
+   "elev_dem_peak": 879,
+   "elev": 934,
+   "elev_source": "IGN map — VERIFY position",
+   "status": "draft"
+  },
+  {
+   "id": "fourviere",
+   "name": "Fourvière",
+   "kind": "point",
+   "side": "city",
+   "u": 0.56713,
+   "v": 0.53784,
+   "elev_dem": 292,
+   "elev": 292,
+   "status": "draft"
+  },
+  {
+   "id": "lyon",
+   "name": "Lyon",
+   "kind": "town",
+   "side": "city",
+   "u": 0.58742,
+   "v": 0.53359,
+   "elev_dem": 168,
+   "elev": 168,
+   "status": "draft"
+  },
+  {
+   "id": "villefranche",
+   "name": "Villefranche-sur-Saône",
+   "kind": "town",
+   "side": "city",
+   "u": 0.39404,
+   "v": 0.03613,
+   "elev_dem": 182,
+   "elev": 182,
+   "status": "draft"
+  }
+ ],
+ "stations": [
+  {
+   "id": "mf-69123002",
+   "name": "Lyon Tete D'Or",
+   "elev": 170,
+   "u": 0.61729,
+   "v": 0.51334,
+   "elev_dem": 168
+  },
+  {
+   "id": "mf-69029001",
+   "name": "Lyon-Bron",
+   "elev": 202,
+   "u": 0.76624,
+   "v": 0.62429,
+   "elev_dem": 201
+  },
+  {
+   "id": "mf-69204002",
+   "name": "St-Genis-Laval",
+   "elev": 290,
+   "u": 0.5078,
+   "v": 0.68946,
+   "elev_dem": 295
+  },
+  {
+   "id": "mf-69028001",
+   "name": "Brindas",
+   "elev": 317,
+   "u": 0.36819,
+   "v": 0.65114,
+   "elev_dem": 319
+  }
+ ],
+ "attribution": [
+  "IGN – RGE ALTI®, Licence Ouverte Etalab 2.0 (updates stopped in 2024).",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0."
+ ]
+}

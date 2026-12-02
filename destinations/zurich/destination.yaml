@@ -1,0 +1,43 @@
+# Destination pack — STATIC knowledge. Zürich: city, lake and Limmat valley between the Uetliberg, the Lägern and the Zürcher Oberland: Hochnebel and Nebelmeer.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: zurich
+name: Zürich
+subdomain: zurich
+country: CH
+template: lowland                 # city + lake: fog and snow, no avalanche content
+timezone: Europe/Zurich
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 8.6, lat: 47.37 }
+  size_m: 50000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [swissaltiregio, ign-rgealti, copernicus-glo30]
+  ortho_sources: [swissimage, ign-ortho]
+camera: { from: uetliberg, look_at: zurich, toward: bachtel }
+sides:
+  - { id: city, name: Zürich and the lake }
+  - { id: hills, name: Uetliberg and Lägern }
+  - { id: oberland, name: Zürcher Oberland }
+places:
+  - { id: uetliberg, name: Uetliberg, kind: summit, lon: 8.4917, lat: 47.3497, side: hills, snap_m: 300, elev_official: 869, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: laegern, name: Lägern (Burghorn), kind: summit, lon: 8.3961, lat: 47.4836, side: hills, snap_m: 300, elev_official: 859, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: bachtel, name: Bachtel, kind: summit, lon: 8.8845, lat: 47.2909, side: oberland, snap_m: 300, elev_official: 1115, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: zurich, name: Zürich, kind: town, lon: 8.5417, lat: 47.3769, side: city, status: draft }
+  - { id: winterthur, name: Winterthur, kind: town, lon: 8.724, lat: 47.4997, side: city, status: draft }
+  - { id: rapperswil, name: Rapperswil, kind: town, lon: 8.8167, lat: 47.2266, side: city, status: draft }
+forecast_points:
+  - { id: valley, place: zurich, band: valley }
+  - { id: mid, place: uetliberg, band: mid }
+  - { id: summit, place: bachtel, band: summit }
+observation_stations: []                    # MeteoSwiss SwissMetNet (Zürich-Fluntern, Kloten, Uetliberg) once the provider exists
+profile_lines:
+  - { id: uetliberg-bachtel, from: uetliberg, via: [zurich], to: bachtel, sides: [Uetliberg, Bachtel] }
+seo:
+  aliases:
+    en: [Zurich, Zurich weather, Zurich fog, Uetliberg]
+    fr: [Zurich, météo Zurich, brouillard Zurich]
+    de: [Zürich, Wetter Zürich, Hochnebel Zürich, Nebelmeer Uetliberg, Uetliberg]

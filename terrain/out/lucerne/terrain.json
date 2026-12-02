@@ -1,0 +1,102 @@
+{
+ "destination": "lucerne",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 50000.0,
+ "res_m": 48.828,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  426370.9,
+  5183696.6,
+  476370.9,
+  5233696.6
+ ],
+ "wgs84_bbox": [
+  8.03507,
+  46.80275,
+  8.6877,
+  47.25633
+ ],
+ "min_m": 383.81,
+ "max_m": 3071.25,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "swissaltiregio": 1.0,
+  "ign-rgealti": 0.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "swissimage",
+  "ign-ortho"
+ ],
+ "places": [
+  {
+   "id": "pilatus",
+   "name": "Pilatus (Esel)",
+   "kind": "summit",
+   "side": "pilatus",
+   "u": 0.3411,
+   "v": 0.6117,
+   "elev_dem": 2021,
+   "snapped_m": 126,
+   "elev_dem_peak": 2117,
+   "elev": 2118,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "rigi-kulm",
+   "name": "Rigi Kulm",
+   "kind": "summit",
+   "side": "rigi",
+   "u": 0.6909,
+   "v": 0.4421,
+   "elev_dem": 1793,
+   "snapped_m": 21,
+   "elev_dem_peak": 1797,
+   "elev": 1798,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "luzern",
+   "name": "Lucerne",
+   "kind": "town",
+   "side": "lake",
+   "u": 0.42335,
+   "v": 0.45445,
+   "elev_dem": 436,
+   "elev": 436,
+   "status": "draft"
+  },
+  {
+   "id": "zug",
+   "name": "Zug",
+   "kind": "town",
+   "side": "lake",
+   "u": 0.73833,
+   "v": 0.19899,
+   "elev_dem": 423,
+   "elev": 423,
+   "status": "draft"
+  },
+  {
+   "id": "weggis",
+   "name": "Weggis",
+   "kind": "town",
+   "side": "rigi",
+   "u": 0.61021,
+   "v": 0.49596,
+   "elev_dem": 444,
+   "elev": 444,
+   "status": "draft"
+  }
+ ],
+ "stations": [],
+ "attribution": [
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "© swisstopo, SWISSIMAGE.",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0."
+ ]
+}

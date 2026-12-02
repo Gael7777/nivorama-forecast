@@ -1,0 +1,42 @@
+# Destination pack — STATIC knowledge. Bern: Aare basin from the city to Thun, Gurten and Bantiger above, Stockhorn on the edge of the Alps: Hochnebel season.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: bern
+name: Bern
+subdomain: bern
+country: CH
+template: lowland
+timezone: Europe/Zurich
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 7.47, lat: 46.84 }
+  size_m: 50000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [swissaltiregio, ign-rgealti, copernicus-glo30]
+  ortho_sources: [swissimage, ign-ortho]
+camera: { from: stockhorn, look_at: bern, toward: bern }
+sides:
+  - { id: plateau, name: Aare valley }
+  - { id: prealps, name: Gantrisch Prealps }
+places:
+  - { id: gurten, name: Gurten, kind: summit, lon: 7.44, lat: 46.9184, side: plateau, snap_m: 300, elev_official: 858, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: bantiger, name: Bantiger, kind: summit, lon: 7.5286, lat: 46.9776, side: plateau, snap_m: 300, elev_official: 947, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: stockhorn, name: Stockhorn, kind: summit, lon: 7.5375, lat: 46.6942, side: prealps, snap_m: 400, elev_official: 2190, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: bern, name: Bern, kind: town, lon: 7.4474, lat: 46.948, side: plateau, status: draft }
+  - { id: thun, name: Thun, kind: town, lon: 7.628, lat: 46.758, side: plateau, status: draft }
+forecast_points:
+  - { id: valley, place: bern, band: valley }
+  - { id: mid, place: gurten, band: mid }
+  - { id: summit, place: stockhorn, band: summit }
+avalanche: { provider: slf, region: CH-1221 }   # Stockhorn (summit point), data check
+observation_stations: []                    # MeteoSwiss SwissMetNet (Bern-Zollikofen) once the provider exists
+profile_lines:
+  - { id: bern-stockhorn, from: bern, via: [gurten], to: stockhorn, sides: [Bern, Stockhorn] }
+seo:
+  aliases:
+    en: [Bern, Berne, Bern weather, Bern fog]
+    fr: [Berne, météo Berne, brouillard Berne]
+    de: [Bern, Wetter Bern, Hochnebel Bern, Gurten, Gantrisch]

@@ -1,0 +1,44 @@
+# Destination pack — STATIC knowledge. Glattalp (Muotathal, SZ): a closed karst basin at about 1,850 m holding the Swiss cold record (−52.5 °C, Feb 1991, private Meteotest station).
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: glattalp
+name: Glattalp – Muotathal
+subdomain: glattalp
+country: CH
+template: mountain                # alpine terrain: avalanche bulletin applies
+timezone: Europe/Zurich
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 8.9, lat: 46.95 }
+  size_m: 50000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [swissaltiregio, copernicus-glo30]
+  ortho_sources: [swissimage]
+camera: { from: ortstock, look_at: glattalp, toward: muotathal }
+sides:
+  - { id: muota, name: Muotathal }
+  - { id: glattalp, name: Glattalp basin }
+places:
+  - { id: ortstock, name: Ortstock, kind: summit, lon: 8.975, lat: 46.912, side: glattalp, snap_m: 1500, elev_official: 2717, elev_source: swisstopo national map — VERIFY position, status: draft }
+  - { id: glattalp, name: Glattalp, kind: point, lon: 8.9585, lat: 46.9181, side: glattalp, status: draft, note: "basin floor at SLF station Ortstock Matt (ORT2, 1,824 m) — VERIFY against Glattalpsee" }
+  - { id: muotathal, name: Muotathal, kind: town, lon: 8.7598, lat: 46.9763, side: muota, status: draft }
+forecast_points:
+  - { id: valley, place: muotathal, band: valley }
+  - { id: mid, place: glattalp, band: mid }
+  - { id: summit, place: ortstock, band: summit }
+avalanche: { provider: slf, region: CH-3112 }   # EAWS micro-region of the Glattalp basin and Ortstock (data check)
+observation_stations:                       # from the data check: SLF IMIS stations within 15 km (ORT2 sits in the basin)
+  - { id: slf-ORT2, provider: slf-imis, code: "ORT2", name: Ortstock Matt, elev: 1824, lat: 46.9181, lon: 8.9585, type: snow_flat }
+  - { id: slf-MUO1, provider: slf-imis, code: "MUO1", name: Wasserbergfirst, elev: 2325, lat: 46.9393, lon: 8.7869, type: wind }
+  - { id: slf-MUO2, provider: slf-imis, code: "MUO2", name: Rupperslaui, elev: 2083, lat: 46.9382, lon: 8.7456, type: snow_flat }
+  - { id: slf-KLT4, provider: slf-imis, code: "KLT4", name: Schiiterböden, elev: 1745, lat: 47.047, lon: 8.9859, type: snow_flat }
+profile_lines:
+  - { id: muotathal-ortstock, from: muotathal, via: [glattalp], to: ortstock, sides: [Muotathal, Ortstock] }
+seo:
+  aliases:
+    en: [Glattalp, coldest place in Switzerland, Glattalp record, Muotathal]
+    fr: [Glattalp, record de froid Suisse, Muotathal]
+    de: [Glattalp, Kälterekord Schweiz, Glattalp Temperatur, Muotathal]
