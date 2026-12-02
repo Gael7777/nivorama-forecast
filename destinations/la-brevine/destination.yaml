@@ -1,0 +1,49 @@
+# Destination pack — STATIC knowledge. La Brévine and Val-de-Travers (Neuchâtel Jura): "the Swiss Siberia", closed high valleys where clear calm nights trap extreme cold (−41.8 °C at La Brévine, 1987).
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: la-brevine
+name: La Brévine – Val-de-Travers
+subdomain: la-brevine
+country: CH
+countries: [CH, FR]
+template: lowland                 # cold pools, fog and valley snow; no avalanche content
+timezone: Europe/Zurich
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 6.62, lat: 46.97 }
+  size_m: 50000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [swissaltiregio, ign-rgealti, copernicus-glo30]
+  ortho_sources: [swissimage, ign-ortho]
+camera: { from: chasseron, look_at: la-brevine, toward: la-brevine }
+sides:
+  - { id: brevine, name: Vallée de La Brévine }
+  - { id: travers, name: Val-de-Travers }
+  - { id: sagne, name: La Sagne and Les Ponts }
+  - { id: crests, name: Jura crests }
+places:
+  - { id: chasseron, name: Le Chasseron, kind: summit, lon: 6.5369, lat: 46.8516, side: crests, snap_m: 400, elev_official: 1607, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: soliat, name: Le Soliat (Creux du Van), kind: summit, lon: 6.7283, lat: 46.9328, side: crests, snap_m: 400, elev_official: 1463, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: la-brevine, name: La Brévine, kind: town, lon: 6.6067, lat: 46.9806, side: brevine, status: draft, note: "valley floor about 1,040 m; MeteoSwiss station BRL" }
+  - { id: lac-des-tailleres, name: Lac des Taillères, kind: point, lon: 6.5786, lat: 46.9661, side: brevine, status: draft, note: "lake, about 1,037 m — VERIFY position" }
+  - { id: fleurier, name: Fleurier, kind: town, lon: 6.582, lat: 46.903, side: travers, status: draft }
+  - { id: couvet, name: Couvet, kind: town, lon: 6.632, lat: 46.926, side: travers, status: draft }
+  - { id: les-ponts-de-martel, name: Les Ponts-de-Martel, kind: town, lon: 6.7317, lat: 46.9975, side: sagne, status: draft }
+  - { id: la-sagne, name: La Sagne, kind: town, lon: 6.807, lat: 47.04, side: sagne, status: draft }
+  - { id: le-locle, name: Le Locle, kind: town, lon: 6.7473, lat: 47.0565, side: sagne, status: draft }
+forecast_points:
+  - { id: valley, place: la-brevine, band: valley }
+  - { id: mid, place: soliat, band: mid }
+  - { id: summit, place: chasseron, band: summit }
+observation_stations: []                    # MeteoSwiss SwissMetNet La Brévine (BRL), Le Chasseron (CHA? VERIFY) once the provider exists
+profile_lines:
+  - { id: chasseron-brevine, from: chasseron, via: [fleurier], to: la-brevine, sides: [Chasseron, La Brévine] }
+  - { id: brevine-sagne, from: la-brevine, via: [les-ponts-de-martel], to: la-sagne, sides: [La Brévine, La Sagne] }
+seo:
+  aliases:
+    en: [La Brevine, La Brévine, La Brevine temperature, coldest place in Switzerland, Swiss Siberia, Val-de-Travers]
+    fr: [La Brévine, température La Brévine, Sibérie de la Suisse, Val-de-Travers, lac des Taillères, La Sagne]
+    de: [La Brévine, Sibirien der Schweiz, kältester Ort der Schweiz, Val-de-Travers]

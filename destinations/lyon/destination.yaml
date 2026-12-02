@@ -1,0 +1,46 @@
+# Destination pack — STATIC knowledge. Lyon: Rhône and Saône confluence under the Monts d'Or, with the Monts du Lyonnais to the west: winter fog and stratus.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: lyon
+name: Lyon
+subdomain: lyon
+country: FR
+template: lowland
+timezone: Europe/Paris
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32631
+  center: { lon: 4.78, lat: 45.78 }
+  size_m: 50000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [ign-rgealti, copernicus-glo30]
+  ortho_sources: [ign-ortho]
+camera: { from: mont-verdun, look_at: lyon, toward: lyon }
+sides:
+  - { id: city, name: Lyon and the confluence }
+  - { id: monts-dor, name: Monts d'Or }
+  - { id: lyonnais, name: Monts du Lyonnais }
+places:
+  - { id: mont-verdun, name: Mont Verdun, kind: summit, lon: 4.7826, lat: 45.8615, side: monts-dor, snap_m: 1200, elev_official: 625, elev_source: IGN map — VERIFY position, status: draft }
+  - { id: signal-saint-andre, name: Signal de Saint-André, kind: summit, lon: 4.583, lat: 45.627, side: lyonnais, snap_m: 800, elev_official: 934, elev_source: IGN map — VERIFY position, status: draft }
+  - { id: fourviere, name: Fourvière, kind: point, lon: 4.8226, lat: 45.7623, side: city, status: draft, note: "basilica hill, DEM about 290 m" }
+  - { id: lyon, name: Lyon, kind: town, lon: 4.8357, lat: 45.764, side: city, status: draft }
+  - { id: villefranche, name: Villefranche-sur-Saône, kind: town, lon: 4.7183, lat: 45.9897, side: city, status: draft }
+forecast_points:
+  - { id: valley, place: lyon, band: valley, verify_station: mf-69123002 }
+  - { id: mid, place: mont-verdun, band: mid }
+  - { id: summit, place: signal-saint-andre, band: summit }
+observation_stations:                       # from the data check (tools/resolve_pack.py): stations within 15 km of the centre
+  - { id: mf-69123002, provider: meteofrance-hor, code: "69123002", dept: 69, name: "Lyon Tete D'Or", elev: 170, lat: 45.7728, lon: 4.8552 }
+  - { id: mf-69029001, provider: meteofrance-hor, code: "69029001", dept: 69, name: Lyon-Bron, elev: 202, lat: 45.7213, lon: 4.9492 }
+  - { id: mf-69204002, provider: meteofrance-hor, code: "69204002", dept: 69, name: St-Genis-Laval, elev: 290, lat: 45.6947, lon: 4.7823 }
+  - { id: mf-69028001, provider: meteofrance-hor, code: "69028001", dept: 69, name: Brindas, elev: 317, lat: 45.7133, lon: 4.6932 }
+profile_lines:
+  - { id: lyonnais-verdun, from: signal-saint-andre, via: [lyon], to: mont-verdun, sides: [Monts du Lyonnais, Mont Verdun] }
+seo:
+  aliases:
+    en: [Lyon, Lyon weather, Lyon fog, Lyon snow]
+    fr: [Lyon, météo Lyon, brouillard Lyon, neige Lyon, Monts d'Or]
+    de: [Lyon, Wetter Lyon]

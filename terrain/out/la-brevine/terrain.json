@@ -1,0 +1,146 @@
+{
+ "destination": "la-brevine",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 50000.0,
+ "res_m": 48.828,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  293961.4,
+  5179579.7,
+  343961.4,
+  5229579.7
+ ],
+ "wgs84_bbox": [
+  6.30297,
+  46.73798,
+  6.93977,
+  47.20118
+ ],
+ "min_m": 429.27,
+ "max_m": 1595.73,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "swissaltiregio": 1.0,
+  "ign-rgealti": 0.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "swissimage",
+  "ign-ortho"
+ ],
+ "places": [
+  {
+   "id": "chasseron",
+   "name": "Le Chasseron",
+   "kind": "summit",
+   "side": "crests",
+   "u": 0.3675,
+   "v": 0.7589,
+   "elev_dem": 1495,
+   "snapped_m": 110,
+   "elev_dem_peak": 1605,
+   "elev": 1607,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "soliat",
+   "name": "Le Soliat (Creux du Van)",
+   "kind": "summit",
+   "side": "crests",
+   "u": 0.6565,
+   "v": 0.5955,
+   "elev_dem": 1231,
+   "snapped_m": 493,
+   "elev_dem_peak": 1461,
+   "elev": 1463,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "la-brevine",
+   "name": "La Brévine",
+   "kind": "town",
+   "side": "brevine",
+   "u": 0.48049,
+   "v": 0.47583,
+   "elev_dem": 1044,
+   "elev": 1044,
+   "status": "draft"
+  },
+  {
+   "id": "lac-des-tailleres",
+   "name": "Lac des Taillères",
+   "kind": "point",
+   "side": "brevine",
+   "u": 0.43675,
+   "v": 0.50674,
+   "elev_dem": 1084,
+   "elev": 1084,
+   "status": "draft"
+  },
+  {
+   "id": "fleurier",
+   "name": "Fleurier",
+   "kind": "town",
+   "side": "travers",
+   "u": 0.4376,
+   "v": 0.64713,
+   "elev_dem": 743,
+   "elev": 743,
+   "status": "draft"
+  },
+  {
+   "id": "couvet",
+   "name": "Couvet",
+   "kind": "town",
+   "side": "travers",
+   "u": 0.5153,
+   "v": 0.59834,
+   "elev_dem": 748,
+   "elev": 748,
+   "status": "draft"
+  },
+  {
+   "id": "les-ponts-de-martel",
+   "name": "Les Ponts-de-Martel",
+   "kind": "town",
+   "side": "sagne",
+   "u": 0.6717,
+   "v": 0.44393,
+   "elev_dem": 1003,
+   "elev": 1003,
+   "status": "draft"
+  },
+  {
+   "id": "la-sagne",
+   "name": "La Sagne",
+   "kind": "town",
+   "side": "sagne",
+   "u": 0.78884,
+   "v": 0.35273,
+   "elev_dem": 1033,
+   "elev": 1033,
+   "status": "draft"
+  },
+  {
+   "id": "le-locle",
+   "name": "Le Locle",
+   "kind": "town",
+   "side": "sagne",
+   "u": 0.69919,
+   "v": 0.31349,
+   "elev_dem": 918,
+   "elev": 918,
+   "status": "draft"
+  }
+ ],
+ "stations": [],
+ "attribution": [
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "© swisstopo, SWISSIMAGE.",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0."
+ ]
+}

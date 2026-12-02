@@ -1,0 +1,42 @@
+# Destination pack — STATIC knowledge. Lucerne: lake and city between Pilatus and Rigi, the classic Nebelmeer viewpoints.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: lucerne
+name: Lucerne
+subdomain: lucerne
+country: CH
+template: lowland
+timezone: Europe/Zurich
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 8.36, lat: 47.03 }
+  size_m: 50000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [swissaltiregio, ign-rgealti, copernicus-glo30]
+  ortho_sources: [swissimage, ign-ortho]
+camera: { from: rigi-kulm, look_at: luzern, toward: pilatus }
+sides:
+  - { id: lake, name: Lake Lucerne }
+  - { id: pilatus, name: Pilatus }
+  - { id: rigi, name: Rigi }
+places:
+  - { id: pilatus, name: Pilatus (Esel), kind: summit, lon: 8.2545, lat: 46.979, side: pilatus, snap_m: 400, elev_official: 2118, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: rigi-kulm, name: Rigi Kulm, kind: summit, lon: 8.4853, lat: 47.0565, side: rigi, snap_m: 300, elev_official: 1798, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: luzern, name: Lucerne, kind: town, lon: 8.3093, lat: 47.0502, side: lake, status: draft }
+  - { id: zug, name: Zug, kind: town, lon: 8.5156, lat: 47.1662, side: lake, status: draft }
+  - { id: weggis, name: Weggis, kind: town, lon: 8.4325, lat: 47.0322, side: rigi, status: draft }
+forecast_points:
+  - { id: valley, place: luzern, band: valley }
+  - { id: mid, place: rigi-kulm, band: mid }
+  - { id: summit, place: pilatus, band: summit }
+observation_stations: []                    # MeteoSwiss SwissMetNet (Luzern, Pilatus, Rigi) once the provider exists
+profile_lines:
+  - { id: pilatus-rigi, from: pilatus, via: [luzern], to: rigi-kulm, sides: [Pilatus, Rigi] }
+seo:
+  aliases:
+    en: [Lucerne, Luzern, Lucerne weather, Pilatus, Rigi, Lucerne sea of fog]
+    fr: [Lucerne, météo Lucerne, Pilatus, Rigi, mer de brouillard]
+    de: [Luzern, Wetter Luzern, Nebelmeer Pilatus, Nebelmeer Rigi, Pilatus, Rigi]

@@ -1,0 +1,108 @@
+# Local phenomena — STATIC knowledge + detection rules + indicator (severity levels). Every human text is an {en, fr, de} map.
+# Drafts: thresholds and wording await review by a local forecaster.
+- id: valley-inversion
+  name:
+    en: Valley temperature inversion
+    fr: Inversion de température
+    de: Temperaturinversion
+  summary:
+    en: Cold air pools over Lake Lucerne and the city; Rigi and Pilatus are often much milder.
+    fr: L'air froid stagne sur le lac des Quatre-Cantons et la ville ; le Rigi et le Pilate sont souvent bien plus doux.
+    de: Kaltluft liegt über dem Vierwaldstättersee und der Stadt; Rigi und Pilatus sind oft deutlich milder.
+  detect:
+    all:
+    - var: t2m
+      at: valley
+      op: <
+      ref:
+        var: t_at_elev
+        at: mid
+      delta: -1.0
+  evidence:
+  - t2m@valley
+  - t_at_elev@mid
+  visual: cold-pool
+  indicator:
+    type: inversion_dT
+    label:
+      en: mid-slope minus valley
+      fr: mi-pente moins vallée
+      de: Mittelhang minus Tal
+    unit: °C
+    levels:
+    - 1
+    - 3
+    - 6
+  status: draft
+- id: valley-fog
+  name:
+    en: Fog and low stratus
+    fr: Brouillard et stratus
+    de: Nebel und Hochnebel
+  summary:
+    en: Grey Hochnebel over Lucerne and the lake, sometimes for days in winter.
+    fr: Stratus gris sur Lucerne et le lac, parfois plusieurs jours en hiver.
+    de: Grauer Hochnebel über Luzern und dem See, im Winter manchmal tagelang.
+  detect:
+    all:
+    - ref_phenomenon: valley-inversion
+    - var: low_cloud
+      at: valley
+      op: '>='
+      value: 90
+    - var: rh
+      at: valley
+      op: '>='
+      value: 95
+  evidence:
+  - low_cloud@valley
+  - rh@valley
+  indicator:
+    type: agreement
+    label:
+      en: models showing it
+      fr: modèles qui le prévoient
+      de: Modelle, die es zeigen
+    unit: '%'
+    levels:
+    - 34
+    - 50
+    - 75
+  visual: cloud-sea
+  status: draft
+- id: sea-of-clouds
+  name:
+    en: Sea of clouds
+    fr: Mer de nuages
+    de: Nebelmeer
+  summary:
+    en: 'Sea of fog: the lake is under the stratus while Rigi Kulm and Pilatus are in the sun, the famous Nebelmeer view.'
+    fr: 'Mer de brouillard : le lac est sous le stratus pendant que le Rigi et le Pilate sont au soleil.'
+    de: 'Nebelmeer: der See liegt unter dem Hochnebel, Rigi Kulm und Pilatus in der Sonne.'
+  detect:
+    all:
+    - ref_phenomenon: valley-inversion
+    - var: low_cloud
+      at: valley
+      op: '>='
+      value: 70
+    - var: total_cloud
+      at: summit
+      op: <=
+      value: 30
+  evidence:
+  - low_cloud@valley
+  - total_cloud@summit
+  indicator:
+    type: agreement
+    label:
+      en: models showing it
+      fr: modèles qui le prévoient
+      de: Modelle, die es zeigen
+    unit: '%'
+    levels:
+    - 34
+    - 50
+    - 75
+  visual: cloud-sea
+  status: draft

@@ -1,0 +1,121 @@
+# Local phenomena — STATIC knowledge + detection rules + indicator (severity levels). Every human text is an {en, fr, de} map.
+# Drafts: thresholds and wording await review by a local forecaster.
+- id: valley-inversion
+  name:
+    en: Valley temperature inversion
+    fr: Inversion de température
+    de: Temperaturinversion
+  summary:
+    en: Cold air drains into the Haut-Doubs, the Vallée de Joux and the Valserine; the Mont Tendre and La Dôle are often much
+      milder.
+    fr: L'air froid s'accumule dans le Haut-Doubs, la Vallée de Joux et la Valserine ; le Mont Tendre et la Dôle sont souvent
+      bien plus doux.
+    de: Kaltluft sammelt sich im Haut-Doubs, im Vallée de Joux und in der Valserine; Mont Tendre und La Dôle sind oft viel
+      milder.
+  detect:
+    all:
+    - var: t2m
+      at: valley
+      op: <
+      ref:
+        var: t_at_elev
+        at: mid
+      delta: -1.0
+  evidence:
+  - t2m@valley
+  - t_at_elev@mid
+  visual: cold-pool
+  indicator:
+    type: inversion_dT
+    label:
+      en: mid-slope minus valley
+      fr: mi-pente moins vallée
+      de: Mittelhang minus Tal
+    unit: °C
+    levels:
+    - 1
+    - 3
+    - 6
+  status: draft
+- id: extreme-cold-pool
+  name:
+    en: Extreme cold pool
+    fr: Lac d'air froid extrême
+    de: Extremer Kaltluftsee
+  summary:
+    en: 'Clear, calm night over snow: cold air drains into the basins of Mouthe, Chapelle-des-Bois and the Vallée de Joux
+      and can sit 10 to 20 °C below the crests.'
+    fr: 'Nuit claire et calme sur la neige : l''air froid s''écoule dans les cuvettes de Mouthe, Chapelle-des-Bois et la Vallée
+      de Joux et peut y être 10 à 20 °C plus froid que sur les crêtes.'
+    de: 'Klare, windstille Nacht über Schnee: Kaltluft fliesst in die Mulden von Mouthe, Chapelle-des-Bois und das Vallée
+      de Joux und kann 10 bis 20 °C kälter sein als auf den Kreten.'
+  detect:
+    all:
+    - var: t2m
+      at: valley
+      op: <
+      ref:
+        var: t_at_elev
+        at: mid
+      delta: -5.0
+    - var: t2m
+      at: valley
+      op: <=
+      value: -15
+    - var: total_cloud
+      at: valley
+      op: <=
+      value: 30
+  evidence:
+  - t2m@valley
+  - t_at_elev@mid
+  - total_cloud@valley
+  visual: cold-pool
+  indicator:
+    type: inversion_dT
+    label:
+      en: crest minus basin
+      fr: crête moins cuvette
+      de: Krete minus Mulde
+    unit: °C
+    levels:
+    - 5
+    - 10
+    - 15
+  status: draft
+- id: valley-fog
+  name:
+    en: Fog and low stratus
+    fr: Brouillard et stratus
+    de: Nebel und Hochnebel
+  summary:
+    en: Freezing fog in the valley bottoms (Mouthe, Lac de Joux, Bellefontaine), with hoarfrost.
+    fr: Brouillard givrant dans les fonds de vallée (Mouthe, lac de Joux, Bellefontaine), avec du givre.
+    de: Gefrierender Nebel in den Talböden (Mouthe, Lac de Joux, Bellefontaine), mit Raureif.
+  detect:
+    all:
+    - ref_phenomenon: valley-inversion
+    - var: low_cloud
+      at: valley
+      op: '>='
+      value: 90
+    - var: rh
+      at: valley
+      op: '>='
+      value: 95
+  evidence:
+  - low_cloud@valley
+  - rh@valley
+  indicator:
+    type: agreement
+    label:
+      en: models showing it
+      fr: modèles qui le prévoient
+      de: Modelle, die es zeigen
+    unit: '%'
+    levels:
+    - 34
+    - 50
+    - 75
+  visual: cloud-sea
+  status: draft

@@ -1,0 +1,105 @@
+{
+ "destination": "bern",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 50000.0,
+ "res_m": 48.828,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  358335.0,
+  5163520.5,
+  408335.0,
+  5213520.5
+ ],
+ "wgs84_bbox": [
+  7.15,
+  46.61029,
+  7.79273,
+  47.06883
+ ],
+ "min_m": 429.1,
+ "max_m": 2393.2,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "swissaltiregio": 1.0,
+  "ign-rgealti": 0.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "swissimage",
+  "ign-ortho"
+ ],
+ "places": [
+  {
+   "id": "gurten",
+   "name": "Gurten",
+   "kind": "summit",
+   "side": "plateau",
+   "u": 0.4631,
+   "v": 0.3273,
+   "elev_dem": 847,
+   "snapped_m": 296,
+   "elev_dem_peak": 858,
+   "elev": 858,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "bantiger",
+   "name": "Bantiger",
+   "kind": "summit",
+   "side": "plateau",
+   "u": 0.5943,
+   "v": 0.1955,
+   "elev_dem": 945,
+   "snapped_m": 45,
+   "elev_dem_peak": 947,
+   "elev": 947,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "stockhorn",
+   "name": "Stockhorn",
+   "kind": "summit",
+   "side": "prealps",
+   "u": 0.5967,
+   "v": 0.8265,
+   "elev_dem": 2131,
+   "snapped_m": 28,
+   "elev_dem_peak": 2186,
+   "elev": 2190,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "bern",
+   "name": "Bern",
+   "kind": "town",
+   "side": "plateau",
+   "u": 0.47028,
+   "v": 0.2593,
+   "elev_dem": 540,
+   "elev": 540,
+   "status": "draft"
+  },
+  {
+   "id": "thun",
+   "name": "Thun",
+   "kind": "town",
+   "side": "plateau",
+   "u": 0.73777,
+   "v": 0.68669,
+   "elev_dem": 558,
+   "elev": 558,
+   "status": "draft"
+  }
+ ],
+ "stations": [],
+ "attribution": [
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "© swisstopo, SWISSIMAGE.",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0."
+ ]
+}

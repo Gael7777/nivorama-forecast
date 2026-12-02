@@ -1,0 +1,116 @@
+{
+ "destination": "zurich",
+ "crs": "EPSG:32632",
+ "grid": 1025,
+ "size_m": 50000.0,
+ "res_m": 48.828,
+ "master_res_m": 10.0,
+ "texture_px": 3000,
+ "utm_bbox": [
+  444800.4,
+  5221359.8,
+  494800.4,
+  5271359.8
+ ],
+ "wgs84_bbox": [
+  8.27198,
+  47.14343,
+  8.93083,
+  47.59563
+ ],
+ "min_m": 319.29,
+ "max_m": 1283.19,
+ "encoding": "uint16le, row0=north, h=min+v/65535*(max-min)",
+ "coverage": {
+  "swissaltiregio": 1.0,
+  "ign-rgealti": 0.0,
+  "copernicus-glo30": 0.0
+ },
+ "ortho_sources": [
+  "swissimage",
+  "ign-ortho"
+ ],
+ "places": [
+  {
+   "id": "uetliberg",
+   "name": "Uetliberg",
+   "kind": "summit",
+   "side": "hills",
+   "u": 0.3349,
+   "v": 0.5439,
+   "elev_dem": 856,
+   "snapped_m": 65,
+   "elev_dem_peak": 871,
+   "elev": 869,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "laegern",
+   "name": "Lägern (Burghorn)",
+   "kind": "summit",
+   "side": "hills",
+   "u": 0.1913,
+   "v": 0.2493,
+   "elev_dem": 758,
+   "snapped_m": 235,
+   "elev_dem_peak": 863,
+   "elev": 859,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "bachtel",
+   "name": "Bachtel",
+   "kind": "summit",
+   "side": "oberland",
+   "u": 0.9313,
+   "v": 0.6711,
+   "elev_dem": 973,
+   "snapped_m": 322,
+   "elev_dem_peak": 1095,
+   "elev": 1115,
+   "elev_source": "swisstopo national map — VERIFY",
+   "status": "draft"
+  },
+  {
+   "id": "zurich",
+   "name": "Zürich",
+   "kind": "town",
+   "side": "city",
+   "u": 0.41206,
+   "v": 0.48418,
+   "elev_dem": 408,
+   "elev": 408,
+   "status": "draft"
+  },
+  {
+   "id": "winterthur",
+   "name": "Winterthur",
+   "kind": "town",
+   "side": "city",
+   "u": 0.68826,
+   "v": 0.21253,
+   "elev_dem": 439,
+   "elev": 439,
+   "status": "draft"
+  },
+  {
+   "id": "rapperswil",
+   "name": "Rapperswil",
+   "kind": "town",
+   "side": "city",
+   "u": 0.82646,
+   "v": 0.81995,
+   "elev_dem": 414,
+   "elev": 414,
+   "status": "draft"
+  }
+ ],
+ "stations": [],
+ "attribution": [
+  "© swisstopo, swissALTIRegio (multi-source; VERIFY exact attribution string on the swisstopo product page).",
+  "© swisstopo, SWISSIMAGE.",
+  "IGN – BD ORTHO®, Licence Ouverte Etalab 2.0."
+ ]
+}

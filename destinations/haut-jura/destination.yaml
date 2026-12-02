@@ -1,0 +1,51 @@
+# Destination pack — STATIC knowledge. Haut-Jura cold pools: Mouthe ("la petite Sibérie", source of the Doubs), Chapelle-des-Bois, Bellefontaine, Les Rousses, the Vallée de Joux and Mijoux in the Valserine.
+# Coordinates and official heights from published maps, all draft until Gael reviews; the terrain workflow's data check
+# (tools/resolve_pack.py) compares every place with the DEM.
+id: haut-jura
+name: Haut-Jura – Mouthe, Mijoux, Vallée de Joux
+subdomain: haut-jura
+country: FR
+countries: [FR, CH]
+template: lowland                 # cold pools, fog and valley snow; no avalanche bulletin covers the Jura
+timezone: Europe/Paris
+locales: [en, fr, de]
+terrain:
+  crs: EPSG:32632
+  center: { lon: 6.13, lat: 46.55 }
+  size_m: 50000
+  master_res_m: 10
+  web_grid: 1025
+  texture_px: 3000
+  dem_sources: [ign-rgealti, swissaltiregio, copernicus-glo30]
+  ortho_sources: [ign-ortho, swissimage]
+camera: { from: mont-tendre, look_at: bellefontaine, toward: mouthe }
+sides:
+  - { id: doubs, name: Haut-Doubs (Mouthe) }
+  - { id: rousses, name: Les Rousses and Bellefontaine }
+  - { id: joux, name: Vallée de Joux }
+  - { id: valserine, name: Valserine (Mijoux) }
+  - { id: crests, name: Jura crests }
+places:
+  - { id: mont-tendre, name: Mont Tendre, kind: summit, lon: 6.3094, lat: 46.5944, side: crests, snap_m: 400, elev_official: 1679, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: la-dole, name: La Dôle, kind: summit, lon: 6.0989, lat: 46.4247, side: crests, snap_m: 300, elev_official: 1677, elev_source: swisstopo national map — VERIFY, status: draft }
+  - { id: mont-dor, name: Mont d'Or, kind: summit, lon: 6.3555, lat: 46.7378, side: crests, snap_m: 600, elev_official: 1463, elev_source: IGN map — VERIFY position, status: draft }
+  - { id: mouthe, name: Mouthe, kind: town, lon: 6.1936, lat: 46.7105, side: doubs, status: draft, note: "valley floor about 935 m" }
+  - { id: chapelle-des-bois, name: Chapelle-des-Bois, kind: town, lon: 6.1117, lat: 46.6033, side: doubs, status: draft }
+  - { id: bellefontaine, name: Bellefontaine, kind: town, lon: 6.0833, lat: 46.5583, side: rousses, status: draft }
+  - { id: les-rousses, name: Les Rousses, kind: town, lon: 6.0619, lat: 46.4844, side: rousses, status: draft }
+  - { id: le-brassus, name: Le Brassus, kind: town, lon: 6.2139, lat: 46.5836, side: joux, status: draft, note: "MeteoSwiss station BRA? VERIFY" }
+  - { id: le-sentier, name: Le Sentier, kind: town, lon: 6.2365, lat: 46.6083, side: joux, status: draft }
+  - { id: mijoux, name: Mijoux, kind: town, lon: 6.0036, lat: 46.3681, side: valserine, status: draft, note: "VERIFY position" }
+forecast_points:
+  - { id: valley, place: mouthe, band: valley }
+  - { id: mid, place: mont-dor, band: mid }
+  - { id: summit, place: mont-tendre, band: summit }
+observation_stations: []                    # filled from the data check (Météo-France hourly stations, depts 25 and 39)
+profile_lines:
+  - { id: tendre-mouthe, from: mont-tendre, via: [le-sentier, chapelle-des-bois], to: mouthe, sides: [Mont Tendre, Mouthe] }
+  - { id: dole-mijoux, from: la-dole, via: [les-rousses], to: mijoux, sides: [La Dôle, Mijoux] }
+seo:
+  aliases:
+    en: [Mouthe, Mouthe temperature, coldest village in France, Mijoux, Vallee de Joux, Les Rousses, Haut-Jura]
+    fr: [Mouthe, température Mouthe, petite Sibérie, village le plus froid de France, Mijoux, Chapelle-des-Bois, Bellefontaine, Vallée de Joux, Les Rousses]
+    de: [Mouthe, Vallée de Joux, Haut-Jura, Les Rousses]

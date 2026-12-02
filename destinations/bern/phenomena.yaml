@@ -1,0 +1,108 @@
+# Local phenomena — STATIC knowledge + detection rules + indicator (severity levels). Every human text is an {en, fr, de} map.
+# Drafts: thresholds and wording await review by a local forecaster.
+- id: valley-inversion
+  name:
+    en: Valley temperature inversion
+    fr: Inversion de température
+    de: Temperaturinversion
+  summary:
+    en: Cold air pools in the Aare valley around Bern; the Gurten and the Stockhorn are often milder.
+    fr: L'air froid stagne dans la vallée de l'Aar autour de Berne ; le Gurten et le Stockhorn sont souvent plus doux.
+    de: Kaltluft liegt im Aaretal um Bern; Gurten und Stockhorn sind oft milder.
+  detect:
+    all:
+    - var: t2m
+      at: valley
+      op: <
+      ref:
+        var: t_at_elev
+        at: mid
+      delta: -1.0
+  evidence:
+  - t2m@valley
+  - t_at_elev@mid
+  visual: cold-pool
+  indicator:
+    type: inversion_dT
+    label:
+      en: mid-slope minus valley
+      fr: mi-pente moins vallée
+      de: Mittelhang minus Tal
+    unit: °C
+    levels:
+    - 1
+    - 3
+    - 6
+  status: draft
+- id: valley-fog
+  name:
+    en: Fog and low stratus
+    fr: Brouillard et stratus
+    de: Nebel und Hochnebel
+  summary:
+    en: Grey Hochnebel over Bern and the Mittelland, sometimes for days; it often ends between 800 and 1,300 m.
+    fr: Stratus gris sur Berne et le Plateau, parfois plusieurs jours ; il s'arrête souvent entre 800 et 1 300 m.
+    de: Grauer Hochnebel über Bern und dem Mittelland, manchmal tagelang; er endet oft zwischen 800 und 1300 m.
+  detect:
+    all:
+    - ref_phenomenon: valley-inversion
+    - var: low_cloud
+      at: valley
+      op: '>='
+      value: 90
+    - var: rh
+      at: valley
+      op: '>='
+      value: 95
+  evidence:
+  - low_cloud@valley
+  - rh@valley
+  indicator:
+    type: agreement
+    label:
+      en: models showing it
+      fr: modèles qui le prévoient
+      de: Modelle, die es zeigen
+    unit: '%'
+    levels:
+    - 34
+    - 50
+    - 75
+  visual: cloud-sea
+  status: draft
+- id: sea-of-clouds
+  name:
+    en: Sea of clouds
+    fr: Mer de nuages
+    de: Nebelmeer
+  summary:
+    en: 'Sea of fog: Bern is under the stratus while the Stockhorn and the Prealps look over it in the sun.'
+    fr: 'Mer de brouillard : Berne est sous le stratus pendant que le Stockhorn et les Préalpes sont au soleil.'
+    de: 'Nebelmeer: Bern liegt unter dem Hochnebel, Stockhorn und Voralpen darüber in der Sonne.'
+  detect:
+    all:
+    - ref_phenomenon: valley-inversion
+    - var: low_cloud
+      at: valley
+      op: '>='
+      value: 70
+    - var: total_cloud
+      at: summit
+      op: <=
+      value: 30
+  evidence:
+  - low_cloud@valley
+  - total_cloud@summit
+  indicator:
+    type: agreement
+    label:
+      en: models showing it
+      fr: modèles qui le prévoient
+      de: Modelle, die es zeigen
+    unit: '%'
+    levels:
+    - 34
+    - 50
+    - 75
+  visual: cloud-sea
+  status: draft
