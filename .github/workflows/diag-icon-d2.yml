@@ -10,10 +10,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: packages/pipeline/requirements.txt }
       - run: pip install -q -r packages/pipeline/requirements.txt
-      - run: curl -s https://opendata.dwd.de/weather/nwp/icon-d2/grib/00/t_2m/ | grep -o 'href="[^"]*"' | head -5
-      - run: curl -s https://opendata.dwd.de/weather/nwp/icon-d2/grib/00/t/ | grep -o 'href="[^"]*"' | head -5
-      - run: curl -s https://opendata.dwd.de/weather/nwp/icon-d2/grib/00/fi/ | grep -o 'href="[^"]*"' | head -5
-      - run: curl -s https://opendata.dwd.de/weather/nwp/icon-d2/grib/00/ | grep -o 'href="[^"]*"' | tr '\n' ' '
+      - run: |
+          for u in https://opendata.dwd.de/ https://opendata.dwd.de/weather/nwp/ https://opendata.dwd.de/weather/nwp/icon-d2/grib/ https://opendata.dwd.de/weather/nwp/icon-d2/grib/09/t_2m/ https://opendata.dwd.de/weather/nwp/icon-eu/grib/09/t_2m/; do
+            echo "== $u"; curl -sS -m 30 -o /tmp/b -w '%{http_code} %{size_download}\n' "$u" || true; grep -o 'href="[^"]*"' /tmp/b | head -8 | tr '\n' ' '; echo; done
       - name: run one destination with icon-d2 only
         run: |
           cd packages/pipeline && python - <<'PY'
