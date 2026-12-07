@@ -3,7 +3,7 @@ import datetime as dt
 from ..common import RAW, get, parallel
 META = {"id": "icon-d2", "name": "ICON-D2", "provider": "DWD", "res_km": 2.2, "licence": "CC BY 4.0",
         "attribution": "Source: Deutscher Wetterdienst (DWD), ICON-D2, CC BY 4.0", "max_step": 48, "run_every": 3, "delay_h": 2}
-SL = ["t_2m", "tot_prec", "hzerocl", "snowlmt", "clct", "clcl", "pmsl", "h_snow", "relhum_2m"]
+SL = ["t_2m", "tot_prec", "hzerocl", "snowlmt", "clct", "clcl", "pmsl", "h_snow", "relhum_2m", "snow_gsp", "snow_con"]   # snow_*: maps.py
 PL = [(v, l) for v in ("t", "fi") for l in (1000, 950, 850, 700, 600, 500)] + [("u", 700), ("v", 700)]
 # Open-data layout since late 2026 (the old /weather/nwp/icon-d2/grib/ tree answers 404, so every run since then had no ICON-D2):
 #   single level: /weather/nwp/v1/m/icon-d2/p/<VAR>/r/<YYYY-MM-DDTHH:MM>/s/PT<hhh>H00M.grib2
@@ -36,3 +36,6 @@ def _register_coords(run, r, rd):
             try: vals[v] = ec.codes_get_values(g)
             finally: ec.codes_release(g)
     register_grid(vals["CLAT"], vals["CLON"])
+    global COORDS; COORDS = (vals["CLAT"], vals["CLON"])      # also used by maps.py
+
+COORDS = None

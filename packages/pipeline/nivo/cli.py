@@ -100,10 +100,21 @@ def run(dest, models, hours):
         sheets = station_sheets(dest, p, aligned, ref)
         if sheets: (out / "stations.json").write_text(json.dumps(sheets, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     except Exception as e: print("stations sheet skipped:", str(e)[:120])
+    # precipitation + snowfall maps over the destination square (ICON-D2 only; the site shows them when capabilities.maps)
+    d2 = next((m for m in meta if m["id"] == "icon-d2" and m["status"] == "ok"), None)
+    if d2:
+        try:
+            import sys
+            from . import maps
+            from .models import icon_d2
+            print("maps:", maps.render(dest, dt.datetime.fromisoformat(d2["run"]), steps, icon_d2.COORDS, out), file=sys.stderr)
+            conditions["capabilities"]["maps"] = (out / "maps" / "maps.json").exists()
+        except Exception as e: print("maps skipped:", str(e)[:120], file=sys.stderr)
     for name, obj in (("forecast", forecast), ("conditions", conditions), ("visuals", visuals), ("divergence", agree)):
         (out / f"{name}.json").write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     arch = OUT / dest / "archive" / ref.strftime("%Y%m%d%H"); arch.mkdir(parents=True, exist_ok=True)
     for f in out.iterdir():
+        if not f.is_file(): continue                    # maps/: latest only (PNG frames are not worth archiving)
         try: shutil.copy2(f, arch / f.name)
         except OSError as e: print("archive copy skipped:", f.name, str(e)[:80])   # e.g. file locked on Windows; latest/ is what the site uses
     # never delete the runs this refresh is using: the next destination reads them from the cache (deleting them made
