@@ -34,7 +34,7 @@ def extract(files, pts):
                     s0, s1 = m0 // 60, m1 // 60
                     miss = ec.codes_get(g, "missingValue")
                     if ec.codes_get(g, "gridType") == "unstructured_grid":
-                        geo = ("unstructured", ec.codes_get(g, "numberOfValues"))
+                        geo = ("unstructured", ec.codes_get(g, "numberOfDataPoints"))   # numberOfValues excludes bitmap-masked cells
                         if geo not in idx_cache: idx_cache[geo] = _nearest_unstructured(geo[1], pts)
                     else:
                         geo = tuple(ec.codes_get(g, k) for k in ("gridType", "Ni", "Nj", "latitudeOfFirstGridPointInDegrees", "longitudeOfFirstGridPointInDegrees", "iDirectionIncrementInDegrees"))
