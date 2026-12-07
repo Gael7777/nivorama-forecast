@@ -1,5 +1,22 @@
 """GRIB -> raw point values. Model-agnostic: nearest grid cell per point via eccodes, keyed by (shortName, typeOfLevel, level)."""
-import collections, eccodes as ec
+import collections, math, eccodes as ec
+
+# Unstructured (icosahedral) grids carry no coordinates: the model adapter registers the cell centres (degrees) per grid size
+# (ICON-D2 open data since late 2026: CLAT/CLON files). Nearest cell = smallest great-circle distance, searched once per grid.
+UNSTRUCTURED = {}          # numberOfValues -> (lats, lons)
+
+def register_grid(lats, lons):
+    UNSTRUCTURED[len(lats)] = (lats, lons)
+
+def _nearest_unstructured(n, pts):
+    if n not in UNSTRUCTURED: raise RuntimeError(f"unstructured grid with {n} cells and no registered coordinates")
+    import numpy as np
+    la, lo = (np.radians(np.asarray(a, dtype=float)) for a in UNSTRUCTURED[n]); out = []
+    for p in pts:
+        y, x = math.radians(p["lat"]), math.radians(p["lon"])
+        d = np.sin((la - y) / 2) ** 2 + math.cos(y) * np.cos(la) * np.sin((lo - x) / 2) ** 2
+        out.append(int(np.argmin(d)))
+    return out
 
 def extract(files, pts):
     """Returns {point_id: {(short, levtype, level): {end_step: value}}} and accumulations {(pid, key): [(start, end, value)]}."""
@@ -16,9 +33,13 @@ def extract(files, pts):
                     if m0 % 60 or m1 % 60: continue                       # keep whole hours only
                     s0, s1 = m0 // 60, m1 // 60
                     miss = ec.codes_get(g, "missingValue")
-                    geo = tuple(ec.codes_get(g, k) for k in ("gridType", "Ni", "Nj", "latitudeOfFirstGridPointInDegrees", "longitudeOfFirstGridPointInDegrees", "iDirectionIncrementInDegrees"))
-                    if geo not in idx_cache:
-                        idx_cache[geo] = [ec.codes_grib_find_nearest(g, p["lat"], p["lon"])[0]["index"] for p in pts]
+                    if ec.codes_get(g, "gridType") == "unstructured_grid":
+                        geo = ("unstructured", ec.codes_get(g, "numberOfValues"))
+                        if geo not in idx_cache: idx_cache[geo] = _nearest_unstructured(geo[1], pts)
+                    else:
+                        geo = tuple(ec.codes_get(g, k) for k in ("gridType", "Ni", "Nj", "latitudeOfFirstGridPointInDegrees", "longitudeOfFirstGridPointInDegrees", "iDirectionIncrementInDegrees"))
+                        if geo not in idx_cache:
+                            idx_cache[geo] = [ec.codes_grib_find_nearest(g, p["lat"], p["lon"])[0]["index"] for p in pts]
                     vals = ec.codes_get_double_elements(g, "values", idx_cache[geo])
                     for p, v in zip(pts, vals):
                         v = None if v == miss or v >= 9.9e20 else float(v)
