@@ -10,10 +10,14 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: packages/pipeline/requirements.txt }
       - run: pip install -q -r packages/pipeline/requirements.txt pytest
-      - run: python -m pytest -q packages/pipeline/tests
       - run: |
-          for d in verbier chamonix; do /usr/bin/time -f "%e s" python packages/pipeline/run.py run $d 2>&1 | grep -E "maps|^\{|s$" | cut -c1-300; done
+          for d in verbier; do /usr/bin/time -f "%e s" python packages/pipeline/run.py run $d 2>&1 | grep -E "maps|^\{|s$" | cut -c1-300; done
           ls -la data/verbier/latest/maps | head; python -c "import json; m=json.load(open('data/verbier/latest/maps/maps.json')); print(m['run'], len(m['frames'])); [print(f['time'], f.get('precip',{}).get('max'), f.get('snow',{}).get('max')) for f in m['frames']]"
-          python -c "import json; print(json.load(open('data/verbier/latest/conditions.json'))['capabilities'].get('maps'))"
+          cd packages/pipeline && python - <<'PY'
+          import sys, glob, numpy as np; sys.path.insert(0, '.')
+          from nivo.maps import _field
+          for f in sorted(glob.glob('../../data/raw/icon-d2/*/048_2d_tot_prec.grib2') + glob.glob('../../data/raw/icon-d2/*/048_2d_snow_gsp.grib2')):
+              v = _field(__import__('pathlib').Path(f)); print(f[-40:], 'domain max', np.nanmax(v), 'cells > 1 mm', int(np.nansum(v > 1)))
+          PY
       - uses: actions/upload-artifact@v4
         with: { name: maps, path: data/*/latest/maps/, retention-days: 3 }
