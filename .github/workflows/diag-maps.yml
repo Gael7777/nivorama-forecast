@@ -14,10 +14,12 @@ jobs:
           for d in verbier; do /usr/bin/time -f "%e s" python packages/pipeline/run.py run $d 2>&1 | grep -E "maps|^\{|s$" | cut -c1-300; done
           ls -la data/verbier/latest/maps | head; python -c "import json; m=json.load(open('data/verbier/latest/maps/maps.json')); print(m['run'], len(m['frames'])); [print(f['time'], f.get('precip',{}).get('max'), f.get('snow',{}).get('max')) for f in m['frames']]"
           cd packages/pipeline && python - <<'PY'
-          import sys, glob, numpy as np; sys.path.insert(0, '.')
-          from nivo.maps import _field
-          for f in sorted(glob.glob('../../data/raw/icon-d2/*/048_2d_tot_prec.grib2') + glob.glob('../../data/raw/icon-d2/*/048_2d_snow_gsp.grib2')):
-              v = _field(__import__('pathlib').Path(f)); print(f[-40:], 'domain max', np.nanmax(v), 'cells > 1 mm', int(np.nansum(v > 1)))
+          import sys, pathlib, json; sys.path.insert(0, '.')
+          from nivo.models import icon_d2; from nivo import maps; from nivo.common import latest_run, ROOT
+          r = latest_run(3, 2); icon_d2.fetch(r, list(range(0, 49, 3)))
+          for d in sorted(p.name for p in (ROOT / 'terrain' / 'out').iterdir()):
+              o = ROOT / 'data' / d / 'latest'; o.mkdir(parents=True, exist_ok=True)
+              print(d, maps.render(d, r, list(range(0, 49, 3)), icon_d2.COORDS, o), max(f.get('precip', {}).get('max', 0) for f in json.load(open(o / 'maps' / 'maps.json'))['frames']))
           PY
       - uses: actions/upload-artifact@v4
         with: { name: maps, path: data/*/latest/maps/, retention-days: 3 }
