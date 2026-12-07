@@ -20,7 +20,7 @@ jobs:
           from nivo.extract import extract
           r = latest_run(3, 2); print('run', r)
           p = pack('verbier'); pts = [x for x in points(p) if x['elev'] is not None or True]; print(pts)
-          files = icon_d2.fetch(r, [0, 3, 6], pts); print('files', len(files), files[:3])
+          files = icon_d2.fetch(r, [0, 3, 6], pts); print('files', len(files)); import nivo.extract as X; print('registered', {k: (len(v[0]), float(v[0][0]), float(v[1][0])) for k, v in X.UNSTRUCTURED.items()})
           try:
               inst, acc = extract(files, pts)
               for pid in inst: print(pid, {k: v for k, v in inst[pid].items() if k[0] in ('2t', 't', 'HZEROCL', 'z')})
