@@ -10,19 +10,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: packages/pipeline/requirements.txt }
       - run: pip install -q -r packages/pipeline/requirements.txt
-      - name: run one destination with icon-d2 only
+      - name: full pipeline, verbier + chamonix, all models
         run: |
-          cd packages/pipeline && python - <<'PY'
-          import datetime as dt, traceback, sys
-          sys.path.insert(0, '.')
-          from nivo.models import icon_d2
-          from nivo.common import latest_run, pack, points
-          from nivo.extract import extract
-          r = latest_run(3, 2); print('run', r)
-          p = pack('verbier'); pts = [x for x in points(p) if x['elev'] is not None or True]; print(pts)
-          files = icon_d2.fetch(r, [0, 3, 6], pts); print('files', len(files)); import nivo.extract as X; print('registered', {k: (len(v[0]), float(v[0][0]), float(v[1][0])) for k, v in X.UNSTRUCTURED.items()})
-          try:
-              inst, acc = extract(files, pts)
-              for pid in inst: print(pid, {k: v for k, v in inst[pid].items() if k[0] in ('2t', 't', 'HZEROCL', 'hzerocl', 'z') and k[2] in (2, 0, 850, 700)})
-          except Exception: traceback.print_exc()
-          PY
+          for d in verbier chamonix; do python packages/pipeline/run.py run $d 2>&1 | tail -3 | cut -c1-600
+          python -c "
+          import json; c = json.load(open('data/$d/latest/conditions.json'))
+          print([(m['id'], m['status'], m.get('error')) for m in c['models']])
+          for x in c['days']: print(x['date'], x['freezing_level'], {b: (v['t_min'], v['t_max'], v['new_snow_cm']) for b, v in x['bands'].items()})"; done
