@@ -58,7 +58,8 @@ jobs:
           for f in overrides/*.json; do [ -f "$f" ] || continue; id=$(basename "$f" .json); [ -d "destinations/$id" ] && cp "$f" "destinations/$id/overrides.json"; done
           echo "state: $(du -sh data | cut -f1)"
       - name: forecast pipeline
-        env: { NIVO_RAW: "${{ runner.temp }}/grib", METEOFRANCE_API_KEY: "${{ secrets.METEOFRANCE_API_KEY }}" }
+        # ECMWF open data from its official AWS mirror (same files as data.ecmwf.int, which throttles big downloads)
+        env: { NIVO_RAW: "${{ runner.temp }}/grib", NIVO_ECMWF_SOURCE: aws, METEOFRANCE_API_KEY: "${{ secrets.METEOFRANCE_API_KEY }}" }
         run: |
           for d in destinations/*/; do
             id=$(basename "$d")
@@ -73,6 +74,10 @@ jobs:
             rsync -rlz --exclude raw/ --delay-updates "data/$id/" "$SSH_TARGET:$DATA_DIR/$id/" || echo "::warning::publish $id failed"
           done
       - name: dry run result
+        if: env.DRY != ''
+        # conditions.json is public data (served at /data/<id>/latest/): also printed gzip+base64 so it can be read without the artifact
+        run: for f in data/*/latest/conditions.json; do echo "::group::$f"; gzip -9c "$f" | base64 -w0; echo; echo "::endgroup::"; done
+      - name: dry run artifact
         if: env.DRY != ''
         uses: actions/upload-artifact@v4
         with: { name: dry-run-latest, path: "data/*/latest/conditions.json", retention-days: 3 }
