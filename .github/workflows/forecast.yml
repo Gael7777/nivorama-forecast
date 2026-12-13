@@ -66,7 +66,9 @@ jobs:
             [ -f "terrain/out/$id/terrain.json" ] || { echo "skip $id: terrain not built"; continue; }
             # one JSON status line per destination; tracebacks stay out of the public log
             t0=$(date +%s)
-            out=$(timeout 25m python packages/pipeline/run.py run "$id" 2>/dev/null | tail -1) && echo "$id ($(( $(date +%s) - t0 )) s): $(echo "$out" | cut -c1-260)" ||
+            # 45 min: the first destination of a cycle downloads every model (ECMWF IFS + AIFS to 15 days, ~20 min); pipefail so a
+            # timeout counts as a failure (the site keeps the previous forecast) instead of republishing the old files as new
+            out=$(set -o pipefail; timeout 45m python packages/pipeline/run.py run "$id" 2>/dev/null | tail -1) && echo "$id ($(( $(date +%s) - t0 )) s): $(echo "$out" | cut -c1-260)" ||
               { echo "::warning::pipeline $id failed, the site keeps the previous forecast"; continue; }
             # publish this destination right away: a slow or cancelled run still delivers what it finished
             [ -n "$DRY" ] && continue
