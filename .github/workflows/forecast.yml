@@ -58,8 +58,7 @@ jobs:
           for f in overrides/*.json; do [ -f "$f" ] || continue; id=$(basename "$f" .json); [ -d "destinations/$id" ] && cp "$f" "destinations/$id/overrides.json"; done
           echo "state: $(du -sh data | cut -f1)"
       - name: forecast pipeline
-        # ECMWF open data from its official AWS mirror (same files as data.ecmwf.int, which throttles big downloads)
-        env: { NIVO_RAW: "${{ runner.temp }}/grib", NIVO_ECMWF_SOURCE: aws, METEOFRANCE_API_KEY: "${{ secrets.METEOFRANCE_API_KEY }}" }
+        env: { NIVO_RAW: "${{ runner.temp }}/grib", METEOFRANCE_API_KEY: "${{ secrets.METEOFRANCE_API_KEY }}" }
         run: |
           for d in destinations/*/; do
             id=$(basename "$d")
