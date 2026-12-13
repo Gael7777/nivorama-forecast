@@ -208,9 +208,10 @@ def outlook(aligned, voters, models, ref, tz, bands):
         d["signals"] = signals(d)
         d["sky"] = "wet" if (d["precip_mm"] or 0) >= 2 else sky_code(None, None, None, d["cloud"], None, False)
         ai = [m for m in per if m not in voters]
-        if ai and flmed is not None and per[ai[0]]["fl"] is not None: d["ai_fl_delta"] = round(per[ai[0]]["fl"] - flmed, -1)
+        if ai and flmed is not None and per[ai[0]]["fl"] is not None: d["ai_fl_delta"] = round(per[ai[0]]["fl"] - flmed, -1) + 0.0
         days.append(d)
-    out = {"version": "outlook-v1", "models": [m for m in models if m in voters], "compare": [m for m in models if m not in voters],
+    used = {m for d in days for m in d["by_model"]}
+    out = {"version": "outlook-v1", "models": [m for m in models if m in voters and m in used], "compare": [m for m in models if m not in voters and m in used],
            "trend": [d for d in days if d["day_index"] < PERIODS[0][0]], "days": days, "periods": []}
     for a, b in PERIODS:
         ds = [d for d in days if a <= d["day_index"] <= b]
