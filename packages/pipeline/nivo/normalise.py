@@ -34,12 +34,15 @@ def normalise(model_id, inst, acc, pts, steps):
                 row["freezing_level_lowest"] = _get(d, ("gh", "isothermZero", 0), s)
                 row["total_cloud"] = _get(d, ("tcc", "atmosphere", 0), s) or None; row["low_cloud"] = _get(d, ("lcc", "lowCloudLayer", 0), s)
                 row["mslp"] = _get(d, ("prmsl", "meanSea", 0), s); row["snow_depth"] = _get(d, ("sde", "surface", 0), s)
-            else:  # ecmwf-ifs
+            else:  # ecmwf-ifs, ecmwf-aifs (same ECMWF open-data encoding, except cloud cover)
                 fl = freezing_level(prof_t); sl, sl_src = None, "derived"
-                row["total_cloud"] = _get(d, ("tcc", "entireAtmosphere", 0), s); row["low_cloud"] = _get(d, ("lcc", "surface", 0), s)
+                row["total_cloud"] = _get(d, ("tcc", "entireAtmosphere", 0), s)
+                row["low_cloud"] = _get(d, ("lcc", "surface", 0), s)
+                if row["low_cloud"] is None: row["low_cloud"] = _get(d, ("lcc", "lowCloudLayer", 0), s)   # AIFS
                 row["mslp"] = _get(d, ("msl", "meanSea", 0), s); row["snow_depth"] = None   # IFS open-data sd is water equivalent: not shown
-                for c in ("total_cloud", "low_cloud"):                    # IFS open data: cloud cover as 0–1 fraction
-                    if row[c] is not None and row[c] <= 1.0: row[c] *= 100
+                if model_id == "ecmwf-ifs":                                # IFS open data: cloud cover as 0–1 fraction (AIFS: already %)
+                    for c in ("total_cloud", "low_cloud"):
+                        if row[c] is not None and row[c] <= 1.0: row[c] *= 100
             if row["mslp"] is not None: row["mslp"] /= 100.0
             if row["snow_depth"] is not None: row["snow_depth"] *= 100.0
             row["freezing_level"] = fl

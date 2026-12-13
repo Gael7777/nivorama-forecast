@@ -4,17 +4,17 @@ import argparse, json, datetime as dt, time, shutil, importlib, pathlib
 from .common import pack, points, latest_run, OUT, ROOT, RAW
 from .extract import extract
 from .normalise import normalise
-from .analyse import divergence, rules, daily, verdict, indicators
+from .analyse import divergence, rules, daily, verdict, indicators, outlook
 from . import narrative, providers
 from .derive import DERIVE_VERSION
 from . import avalanche, observations
 from .verify import verify, observed_profile, observed_daily
 from . import corrections
 EXTRACT_VERSION = 3                 # bump when levels/variables change so backfills are redone
-MODELS = {"icon-d2": "icon_d2", "ecmwf-ifs": "ecmwf_ifs", "gfs": "gfs"}   # module names; availability per destination: providers.select()
+MODELS = {"icon-d2": "icon_d2", "ecmwf-ifs": "ecmwf_ifs", "ecmwf-aifs": "ecmwf_aifs", "gfs": "gfs"}   # module names; availability per destination: providers.select()
 VARS = ["t2m", "t_at_elev", "freezing_level", "snow_line", "precip", "snowfall", "total_cloud", "low_cloud", "wind_speed_700", "wind_dir_700", "mslp", "snow_depth"]
 
-def run(dest, models, hours):
+def run(dest, models, hours, outlook_h=360):
     t0 = time.time(); p = pack(dest)
     # official/DEM elevations for points from the built terrain (places without elev_official)
     tj = ROOT / "terrain" / "out" / dest / "terrain.json"
@@ -27,16 +27,19 @@ def run(dest, models, hours):
     for o in p.get("observation_stations", []):
         if o.get("lat") is not None: pts.append({"id": o["id"], "band": "station", "lat": o["lat"], "lon": o["lon"], "elev": o["elev"]})
     steps = list(range(0, hours + 1, 3)); series, meta = {}, []
+    # days 4–15 (trend + outlook): 6-hourly beyond the detailed range; used only by analyse.outlook, never by the detailed views
+    steps_all = steps + [s for s in range(6 * (hours // 6 + 1), outlook_h + 1, 6)]
     models = [m for m in models if m in providers.select(p)["model"]] or models    # drop models whose domain misses the destination
     for mid in models:
         mod = importlib.import_module(f".models.{MODELS[mid]}", __package__); m = dict(mod.META)
         r = latest_run(m["run_every"], m["delay_h"]); tm = time.time()
         try:
-            files = mod.fetch(r, steps, pts)
+            files = mod.fetch(r, steps_all, pts)
             if not files: raise RuntimeError("no files")
             inst, acc = extract(files, pts)
-            series[mid] = normalise(mid, inst, acc, pts, [s for s in steps if s <= m["max_step"]])
+            series[mid] = normalise(mid, inst, acc, pts, [s for s in steps_all if s <= m["max_step"] and s % m.get("step_h", 3) == 0])
             m.update(run=r.isoformat(), status="ok", files=len(files))
+            if mid in providers.COMPARE_ONLY: m["role"] = "compare"
         except Exception as e:
             m.update(run=r.isoformat(), status="missing", error=str(e)[:200])
         m["seconds"] = round(time.time() - tm)          # per-model fetch + extract time, printed in the run summary
@@ -51,23 +54,27 @@ def run(dest, models, hours):
         aligned[m["id"]] = {pid: {s + off: v for s, v in ser.items()} for pid, ser in series[m["id"]].items()}
     corr = corrections.apply(dest, p, aligned, {m['id']: m['res_km'] for m in meta})
     VARS_ALL = VARS + ["t_best"]                      # learned per-model temperature corrections (verification)
-    div = divergence(aligned, ok, [x["id"] for x in pts], steps, VARS + ["t_best"])
-    rr = rules(p["phenomena"], aligned, ok, steps)
+    vote = [m for m in ok if m not in providers.COMPARE_ONLY] or ok   # compare-only (AI) model: shown, not in the median
+    div = divergence(aligned, ok, [x["id"] for x in pts], steps, VARS + ["t_best"], vote=vote)
+    rr = rules(p["phenomena"], aligned, vote, steps)
     bands = {x["id"]: x["band"] for x in pts if x["id"] in ("valley", "mid", "summit")}
-    days = daily(div, rr, ref, steps, p["timezone"], bands)
+    days = daily(div, rr, ref, steps, p["timezone"], bands, {x["id"]: x["elev"] for x in pts})
     from . import trust, layers
     sf = OUT / dest / "verification" / "scores.json"
-    trust.score(days, ok, json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else None)
+    trust.score(days, vote, json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else None)
+    try: ext = outlook(aligned, vote, ok, ref, p["timezone"], bands)
+    except Exception as e: ext = {"error": str(e)[:200]}
     names = {ph["id"]: ph["name"]["en"] for ph in p["phenomena"]}
-    v = verdict(days, names, len(ok))
+    v = verdict(days, names, len(vote))
     ind = indicators(p["phenomena"], div, rr, ref, steps, p["timezone"])
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
     times = [(ref + dt.timedelta(hours=s)).isoformat() for s in steps]
     forecast = {"destination": dest, "generated_at": now, "derive_version": DERIVE_VERSION, "reference_run": ref.isoformat(), "steps_h": steps, "times": times,
-                "points": pts, "models": meta, "series": aligned}
+                "points": pts, "models": meta, "series": {m: {pid: {s: v for s, v in ser.items() if s <= hours} for pid, ser in by.items()} for m, by in aligned.items()}}
     conditions = {"destination": dest, "generated_at": now, "valid_from": times[0], "valid_to": times[-1],
                   "phenomena": [{"id": k, "timeline": {str(s): x for s, x in per.items()}} for k, per in rr.items()], "days": days, "verdict": v,
-                  "models": [{k: m[k] for k in ("id", "name", "provider", "res_km", "licence", "attribution", "run", "status")} for m in meta],
+                  "models": [{**{k: m[k] for k in ("id", "name", "provider", "res_km", "licence", "attribution", "run", "status")}, **{k: m[k] for k in ("role", "kind") if k in m}} for m in meta],
+                  "outlook": ext,
                   "avalanche": avalanche.fetch(p["avalanche"]) if p.get("avalanche") else None, "corrections": corr}
     visuals = {"destination": dest, "generated_at": now, "times": times,
                "freezing_level": {"median": [div["valley"]["freezing_level"][s].get("median") for s in steps],
@@ -76,7 +83,7 @@ def run(dest, models, hours):
                "low_cloud": [div["valley"]["low_cloud"][s].get("median") for s in steps],
                # ground snow cover (limite d'enneigement) from model snow depth at the band points; NOT the rain/snow limit above
                "ground_snow": ground_snow(aligned, meta, pts, steps),
-               "layers": layers.build(aligned, ok, steps)}
+               "layers": layers.build(aligned, vote, steps)}
     agree = {"times": times, "points": {pid: {var: {str(s): {k: x[k] for k in x if k != "values"} for s, x in div[pid][var].items()} for var in ("freezing_level", "t2m", "precip", "snowfall", "wind_speed_700")} for pid in div}}
     conditions["indicators"] = ind
     conditions["yesterday"] = yesterday(dest, ref, days)
@@ -91,7 +98,7 @@ def run(dest, models, hours):
         chk = yesterday_check(dest, ref, p["timezone"], conditions.get("observed_daily"))
         if chk: conditions["yesterday"] = {**(conditions.get("yesterday") or {}), "check": chk}
     except Exception as e: print("yesterday check skipped:", str(e)[:120])
-    conditions["narrative"] = narrative.build(div, days, ind, ref, steps, p["timezone"], names, len(ok), conditions.get("avalanche"))
+    conditions["narrative"] = narrative.build(div, days, ind, ref, steps, p["timezone"], names, len(vote), conditions.get("avalanche"))
     scores_f = OUT / dest / "verification" / "scores.json"
     conditions["capabilities"] = providers.capabilities(p, meta, conditions, json.loads(scores_f.read_text(encoding="utf-8")) if scores_f.exists() else None)
     out = OUT / dest / "latest"; out.mkdir(parents=True, exist_ok=True)
@@ -141,12 +148,12 @@ def ground_snow(aligned, meta, pts, steps):
 
 def main():
     ap = argparse.ArgumentParser(prog="nivo"); sub = ap.add_subparsers(dest="cmd", required=True)
-    r = sub.add_parser("run"); r.add_argument("destination"); r.add_argument("--models", default="icon-d2,ecmwf-ifs,gfs"); r.add_argument("--hours", type=int, default=72)
+    r = sub.add_parser("run"); r.add_argument("destination"); r.add_argument("--models", default="icon-d2,ecmwf-ifs,ecmwf-aifs,gfs"); r.add_argument("--hours", type=int, default=72); r.add_argument("--outlook", type=int, default=360)
     v = sub.add_parser("verify"); v.add_argument("destination")
     n = sub.add_parser("new"); n.add_argument("destination"); n.add_argument("--name", required=True); n.add_argument("--lat", type=float, required=True); n.add_argument("--lon", type=float, required=True)
     b = sub.add_parser("backfill"); b.add_argument("destination"); b.add_argument("--model", default="gfs"); b.add_argument("--days", type=int, default=8)
     a = ap.parse_args()
-    if a.cmd == "run": run(a.destination, a.models.split(","), a.hours)
+    if a.cmd == "run": run(a.destination, a.models.split(","), a.hours, a.outlook)
     if a.cmd == "new":
         from .builder import new
         for line in new(a.destination, a.name, a.lat, a.lon): print(" ·", line)

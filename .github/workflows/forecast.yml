@@ -12,6 +12,9 @@ name: forecast
 on:
   schedule: [{ cron: "17 */6 * * *" }]
   workflow_dispatch:
+    inputs:
+      dry_run: { description: "Run the pipeline without publishing (results as a downloadable artifact)", type: boolean, default: false }
+      only: { description: "Only these destinations (space-separated ids), empty = all", type: string, default: "" }
 permissions: { contents: read }
 concurrency: { group: forecast, cancel-in-progress: false }
 
@@ -25,15 +28,18 @@ jobs:
       HOST: ${{ secrets.HOSTING_HOST }}
       SSH_TARGET: ${{ secrets.HOSTING_USER }}@${{ secrets.HOSTING_HOST }}
       DATA_DIR: ${{ vars.DATA_DIR || 'sites/nivorama.com/_data' }}
+      DRY: ${{ inputs.dry_run && '1' || '' }}
+      ONLY: ${{ inputs.only }}
     steps:
       - name: hosting configured?
-        if: env.HOST == ''
+        if: env.HOST == '' && env.DRY == ''
         run: echo "::error::Add the HOSTING_HOST, HOSTING_USER and HOSTING_SSH_KEY secrets to the production environment." && exit 1
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: packages/pipeline/requirements.txt }
       - run: pip install -q -r packages/pipeline/requirements.txt
       - name: SSH to the hosting
+        if: env.DRY == ''
         env: { KEY: "${{ secrets.HOSTING_SSH_KEY }}", KNOWN: "${{ secrets.HOSTING_KNOWN_HOSTS }}" }
         run: |
           install -m 700 -d ~/.ssh
@@ -44,6 +50,7 @@ jobs:
           printf 'Host *\n  BatchMode yes\n  StrictHostKeyChecking yes\n  ServerAliveInterval 30\n  LogLevel ERROR\n' > ~/.ssh/config
           ssh "$SSH_TARGET" "mkdir -p '$DATA_DIR' && echo connected"
       - name: pull previous runs (archive, verification) and admin overrides
+        if: env.DRY == ''
         run: |
           mkdir -p data
           rsync -az --exclude .htaccess --exclude _overrides "$SSH_TARGET:$DATA_DIR/" data/
@@ -55,19 +62,27 @@ jobs:
         run: |
           for d in destinations/*/; do
             id=$(basename "$d")
+            [ -z "$ONLY" ] || [[ " $ONLY " == *" $id "* ]] || continue
             [ -f "terrain/out/$id/terrain.json" ] || { echo "skip $id: terrain not built"; continue; }
             # one JSON status line per destination; tracebacks stay out of the public log
             t0=$(date +%s)
             out=$(timeout 25m python packages/pipeline/run.py run "$id" 2>/dev/null | tail -1) && echo "$id ($(( $(date +%s) - t0 )) s): $(echo "$out" | cut -c1-260)" ||
               { echo "::warning::pipeline $id failed, the site keeps the previous forecast"; continue; }
             # publish this destination right away: a slow or cancelled run still delivers what it finished
+            [ -n "$DRY" ] && continue
             rsync -rlz --exclude raw/ --delay-updates "data/$id/" "$SSH_TARGET:$DATA_DIR/$id/" || echo "::warning::publish $id failed"
           done
+      - name: dry run result
+        if: env.DRY != ''
+        uses: actions/upload-artifact@v4
+        with: { name: dry-run-latest, path: "data/*/latest/conditions.json", retention-days: 3 }
       - name: publish (anything left, e.g. shared files)
+        if: env.DRY == ''
         run: |
           rsync -rlz --exclude raw/ --exclude .htaccess --exclude _overrides --delay-updates data/ "$SSH_TARGET:$DATA_DIR/"
           echo "published"
       - name: check
+        if: env.DRY == ''
         run: |
           sleep 3
           curl -fsS https://nivorama.com/data/chamonix/latest/conditions.json -o /dev/null && echo "https://nivorama.com/data/chamonix/latest/conditions.json OK" ||

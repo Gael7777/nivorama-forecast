@@ -1,11 +1,13 @@
 """Provider registry — the single place that knows which data sources exist, what they cover and what they deliver.
 A destination pack can pin providers (`providers:` block); otherwise every provider whose coverage contains the destination
 is selected automatically. Adding a provider = one module + one line here. Kinds: model, observations, avalanche, terrain."""
-from .models import icon_d2, ecmwf_ifs, gfs
+from .models import icon_d2, ecmwf_ifs, ecmwf_aifs, gfs
 
-MODEL = {m.META["id"]: m for m in (icon_d2, ecmwf_ifs, gfs)}
+MODEL = {m.META["id"]: m for m in (icon_d2, ecmwf_ifs, ecmwf_aifs, gfs)}
+# Shown and verified, but not in the median: the AI model until its track record here is measured (then move it out of here).
+COMPARE_ONLY = {"ecmwf-aifs"}
 COVERAGE = {   # lon_min, lat_min, lon_max, lat_max ; None = global
-    "icon-d2": (-3.94, 43.18, 20.34, 58.08), "ecmwf-ifs": None, "gfs": None,
+    "icon-d2": (-3.94, 43.18, 20.34, 58.08), "ecmwf-ifs": None, "ecmwf-aifs": None, "gfs": None,
 }
 OBSERVATIONS = {"meteofrance-hor": {"countries": ["FR"], "licence": "Licence Ouverte v2.0"},
                 "slf-imis": {"countries": ["CH"], "licence": "CC BY 4.0", "status": "planned"}}

@@ -30,7 +30,7 @@ def score(days, models, scores):
         A = round(sum(x * w for x, w in parts) / sum(w for _, w in parts), 3) if parts else None
         L = max(0.4, round(1 - 0.15 * i, 2))
         # models that actually cover this day (ICON-D2 stops at 48 h; a run can miss a model)
-        nm = max((len([v for v in (x or {}).values() if v is not None]) for x in (d.get("by_model") or {}).values()), default=len(models))
+        nm = max((len([v for k, v in (x or {}).items() if v is not None and k in models]) for x in (d.get("by_model") or {}).values()), default=len(models))
         if A is None or len(models) < 2 or nm < 2:
             d["trust"] = {"score": None, "reason": "single-model"}; continue
         # two models agreeing is weak evidence (they can share the same error): pull agreement toward neutral 0.6
