@@ -82,9 +82,10 @@ jobs:
         if: env.DRY != ''
         uses: actions/upload-artifact@v4
         with: { name: dry-run-latest, path: "data/*/latest/conditions.json", retention-days: 3 }
-      - name: publish (anything left, e.g. shared files)
+      - name: build hub summary & publish (anything left, e.g. shared files)
         if: env.DRY == ''
         run: |
+          python packages/pipeline/run.py summary || echo "::warning::alps-summary failed"
           rsync -rlz --exclude raw/ --exclude .htaccess --exclude _overrides --delay-updates data/ "$SSH_TARGET:$DATA_DIR/"
           echo "published"
       - name: check
@@ -101,6 +102,6 @@ jobs:
     permissions: { actions: write }
     steps:
       - run: |
-          [ "$(date -u +%d%H)" = "0100" ] || { echo "only on the 1st of the month"; exit 0; }
+          [ "$(date -u +%d)" = "01" ] || { echo "only on the 1st of the month"; exit 0; }
           gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/forecast.yml/enable" && echo "re-enabled"
         env: { GH_TOKEN: "${{ github.token }}" }

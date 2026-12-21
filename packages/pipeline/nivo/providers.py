@@ -9,8 +9,9 @@ COMPARE_ONLY = {"ecmwf-aifs"}
 COVERAGE = {   # lon_min, lat_min, lon_max, lat_max ; None = global
     "icon-d2": (-3.94, 43.18, 20.34, 58.08), "ecmwf-ifs": None, "ecmwf-aifs": None, "gfs": None,
 }
-OBSERVATIONS = {"meteofrance-hor": {"countries": ["FR"], "licence": "Licence Ouverte v2.0"},
-                "slf-imis": {"countries": ["CH"], "licence": "CC BY 4.0", "status": "planned"}}
+OBSERVATIONS = {"meteofrance-hor": {"countries": ["FR"], "licence": "Licence Ouverte v2.0", "status": "active"},
+                "slf-imis": {"countries": ["CH"], "licence": "CC BY 4.0", "status": "active"},
+                "meteoswiss-smn": {"countries": ["CH"], "licence": "CC BY 4.0", "status": "active"}}
 AVALANCHE = {"meteofrance-bra": {"countries": ["FR"], "licence": "Licence Ouverte v2.0"},
              "slf": {"countries": ["CH"], "licence": "CC BY 4.0"}}
 TERRAIN = {"FR": {"dem": ["ign-rgealti", "swissaltiregio", "copernicus-glo30"], "ortho": ["ign-ortho", "swissimage"]},

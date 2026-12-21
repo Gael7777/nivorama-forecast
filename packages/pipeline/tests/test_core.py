@@ -1,6 +1,6 @@
 """Fixed-fixture tests for derivations, de-accumulation and the rules engine (deterministic, no network)."""
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from nivo.derive import freezing_level, profile_value_at, wind, snowfall_cm, ground_snow_line
+from nivo.derive import freezing_level, isotherm_level, profile_value_at, wind, snowfall_cm, snow_ratio, ground_snow_line
 from nivo.extract import deaccumulate
 from nivo.analyse import rules
 
@@ -9,8 +9,11 @@ def test_freezing_level_highest_crossing():
     prof = [(500, -5), (1200, 3), (2000, 0.0), (3000, -6)]
     assert round(freezing_level(prof)) == 2000
 
-def test_freezing_level_none_when_all_below():
-    assert freezing_level([(500, -2), (3000, -15)]) is None
+def test_freezing_level_zero_when_all_below_and_none_when_all_above():
+    # cold winter storm: whole column below 0 °C -> 0 m (must NOT return None, or ECMWF snowfall drops!)
+    assert freezing_level([(500, -2), (3000, -15)]) == 0.0
+    assert freezing_level([(500, 15), (3000, 3)]) is None
+    assert round(isotherm_level([(1000, -2), (3000, -14)], -10.0)) == 2333
 
 def test_profile_interp_and_bounds():
     assert profile_value_at(1500, [(1000, 0), (2000, -10)]) == -5
@@ -20,8 +23,48 @@ def test_wind_from_north():
     sp, d = wind(0.0, -10.0)          # v<0: air moving south = wind FROM north
     assert round(sp) == 36 and round(d) == 0
 
-def test_snowfall_linear_band():
+def test_snowfall_linear_band_and_temp_ratio():
     assert snowfall_cm(10, 1500, 1700) == 10 and snowfall_cm(10, 1500, 1300) == 0 and snowfall_cm(10, 1500, 1500) == 5
+    # cold powder (-15 °C -> 15:1) produces more snow depth than wet snow (+0.5 °C -> 7:1)
+    assert snowfall_cm(10, 0, 2000, t_c=-15.0) == 15.0
+    assert snowfall_cm(10, 0, 2000, t_c=0.5) == 7.0
+    assert snow_ratio(None) == 1.0
+
+def test_normalise_gfs_zero_cloud_and_ecmwf_cold_column():
+    from nivo.normalise import normalise
+    pts = [{"id": "valley", "elev": 1000}]
+    # GFS with 0.0% clear sky must NOT be turned into None
+    gfs_inst = {"valley": {("tcc", "atmosphere", 0): {3: 0.0}, ("2t", "heightAboveGround", 2): {3: 273.15}}}
+    gfs_out = normalise("gfs", gfs_inst, {}, pts, [3])
+    assert gfs_out["valley"][3]["total_cloud"] == 0.0
+    # ECMWF with entire column below 0 °C must keep freezing_level=0.0, snow_line=0.0, and positive snowfall!
+    ifs_inst = {"valley": {
+        ("2t", "heightAboveGround", 2): {3: 268.15},
+        ("t", "isobaricInhPa", 1000): {3: 271.15}, ("gh", "isobaricInhPa", 1000): {3: 200.0},
+        ("t", "isobaricInhPa", 700): {3: 258.15}, ("gh", "isobaricInhPa", 700): {3: 3000.0},
+    }}
+    ifs_acc = {("valley", ("tp", "surface", 0)): [(0, 3, 0.010)]}   # 10 mm in m
+    ifs_out = normalise("ecmwf-ifs", ifs_inst, ifs_acc, pts, [3])
+    assert ifs_out["valley"][3]["freezing_level"] == 0.0
+    assert ifs_out["valley"][3]["snow_line"] == 0.0
+    assert ifs_out["valley"][3]["snowfall"] > 10.0
+
+def test_alps_summary_builder(tmp_path):
+    import json
+    from nivo.cli import build_alps_summary
+    d = tmp_path / "chamonix" / "latest"; d.mkdir(parents=True)
+    (d / "conditions.json").write_text(json.dumps({
+        "generated_at": "2026-12-21T06:00:00+00:00",
+        "models": [{"id": "icon-d2", "status": "ok"}],
+        "days": [{"date": "2026-12-21", "freezing_level": {"min": 1100, "max": 1300}, "confidence": "high",
+                  "trust": {"score": 82}, "bands": {"valley": {"t_min": -5, "t_max": 1}, "summit": {"new_snow_cm": 12}}, "phenomena": []}],
+        "avalanche": {"status": "current", "ratings": [{"level": 3}], "url": "https://www.slf.ch/"},
+    }), encoding="utf-8")
+    res = build_alps_summary(tmp_path)
+    assert res["destinations"] == 1
+    out = json.loads((tmp_path / "alps-summary.json").read_text(encoding="utf-8"))
+    assert out["destinations"]["chamonix"]["avalanche"]["max_level"] == 3
+    assert out["destinations"]["chamonix"]["snow72_summit_cm"] == 12.0
 
 def test_deaccumulate_gfs_buckets():
     # GFS: f003 = 0-3 h, f006 = 0-6 h, f009 = 6-9 h, f012 = 6-12 h

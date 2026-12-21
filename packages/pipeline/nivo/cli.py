@@ -12,7 +12,8 @@ from .verify import verify, observed_profile, observed_daily
 from . import corrections
 EXTRACT_VERSION = 3                 # bump when levels/variables change so backfills are redone
 MODELS = {"icon-d2": "icon_d2", "ecmwf-ifs": "ecmwf_ifs", "ecmwf-aifs": "ecmwf_aifs", "gfs": "gfs"}   # module names; availability per destination: providers.select()
-VARS = ["t2m", "t_at_elev", "freezing_level", "snow_line", "precip", "snowfall", "total_cloud", "low_cloud", "wind_speed_700", "wind_dir_700", "mslp", "snow_depth"]
+VARS = ["t2m", "t_at_elev", "freezing_level", "isotherm_m10", "snow_line", "precip", "snowfall", "total_cloud", "low_cloud",
+        "wind_speed_850", "wind_dir_850", "wind_speed_700", "wind_dir_700", "wind_speed_600", "wind_dir_600", "wind_speed_500", "wind_dir_500", "mslp", "snow_depth"]
 
 def run(dest, models, hours, outlook_h=360):
     t0 = time.time(); p = pack(dest)
@@ -152,8 +153,10 @@ def main():
     v = sub.add_parser("verify"); v.add_argument("destination")
     n = sub.add_parser("new"); n.add_argument("destination"); n.add_argument("--name", required=True); n.add_argument("--lat", type=float, required=True); n.add_argument("--lon", type=float, required=True)
     b = sub.add_parser("backfill"); b.add_argument("destination"); b.add_argument("--model", default="gfs"); b.add_argument("--days", type=int, default=8)
+    sub.add_parser("summary")
     a = ap.parse_args()
     if a.cmd == "run": run(a.destination, a.models.split(","), a.hours, a.outlook)
+    if a.cmd == "summary": print(json.dumps(build_alps_summary(), ensure_ascii=False))
     if a.cmd == "new":
         from .builder import new
         for line in new(a.destination, a.name, a.lat, a.lon): print(" ·", line)
@@ -259,5 +262,47 @@ def backfill(dest, model_id, days, every_h=12, hours=72):
         except Exception as e:
             print("skip", r, str(e)[:80])
     return done
+
+
+def build_alps_summary(out_root=None):
+    """Aggregate all destinations' latest/conditions.json into one compact data/alps-summary.json (~4 KB)
+    so the hub page loads one file instead of 24 parallel conditions.json fetches."""
+    base = pathlib.Path(out_root or OUT)
+    items = {}
+    for cj in sorted(base.glob("*/latest/conditions.json")):
+        dest = cj.parents[1].name
+        try: c = json.loads(cj.read_text(encoding="utf-8"))
+        except Exception: continue
+        days = c.get("days") or []
+        d0 = days[0] if days else None
+        snow72 = round(sum((x.get("bands", {}).get("summit", {}).get("new_snow_cm") or 0) for x in days[:3]), 1) if days else None
+        snow72_v = round(sum((x.get("bands", {}).get("valley", {}).get("new_snow_cm") or 0) for x in days[:3]), 1) if days else None
+        av = c.get("avalanche") or {}
+        av_max = av.get("max_level")
+        if av_max is None and av.get("ratings"):
+            lvls = [r.get("level") for r in av["ratings"] if r.get("level") is not None]
+            av_max = max(lvls) if lvls else None
+        inv_ind = next((x.get("days", [{}])[0] for x in (c.get("indicators") or []) if x.get("id") == "valley-inversion"), None)
+        ok_models = [m["id"] for m in (c.get("models") or []) if m.get("status") == "ok"]
+        items[dest] = {
+            "generated_at": c.get("generated_at"),
+            "models_ok": ok_models,
+            "date": d0.get("date") if d0 else None,
+            "freezing_level": d0.get("freezing_level") if d0 else None,
+            "confidence": d0.get("confidence") if d0 else None,
+            "trust": (d0.get("trust") or {}).get("score") if d0 else None,
+            "valley": d0.get("bands", {}).get("valley") if d0 else None,
+            "summit": d0.get("bands", {}).get("summit") if d0 else None,
+            "snow72_summit_cm": snow72,
+            "snow72_valley_cm": snow72_v,
+            "avalanche": {"status": av.get("status"), "max_level": av_max, "url": av.get("url") or av.get("page")} if av else None,
+            "effects_count": len(d0.get("phenomena") or []) if d0 else 0,
+            "inversion": {"value": inv_ind.get("value"), "level": inv_ind.get("level")} if inv_ind else None,
+        }
+    payload = {"generated_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(), "count": len(items), "destinations": items}
+    base.mkdir(parents=True, exist_ok=True)
+    (base / "alps-summary.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return {"destinations": len(items), "path": str(base / "alps-summary.json")}
+
 
 if __name__ == "__main__": main()

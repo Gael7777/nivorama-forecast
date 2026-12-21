@@ -1,6 +1,6 @@
 """Per-model mapping from GRIB keys to canonical variables (config/variables.yaml), per point and step."""
 from .extract import deaccumulate
-from .derive import freezing_level, profile_value_at, wind, snowfall_cm, SNOW_LINE_BELOW_FL_M
+from .derive import freezing_level, isotherm_level, profile_value_at, wind, snowfall_cm, SNOW_LINE_BELOW_FL_M
 G = 9.80665
 K = lambda x: None if x is None else x - 273.15
 
@@ -32,7 +32,7 @@ def normalise(model_id, inst, acc, pts, steps):
                 # crossing and drops to the valley floor under inversions -> kept separately as an inversion hint
                 fl = _get(d, ("gh", "highestTroposphericFreezing", 0), s); sl, sl_src = None, "derived"
                 row["freezing_level_lowest"] = _get(d, ("gh", "isothermZero", 0), s)
-                row["total_cloud"] = _get(d, ("tcc", "atmosphere", 0), s) or None; row["low_cloud"] = _get(d, ("lcc", "lowCloudLayer", 0), s)
+                row["total_cloud"] = _get(d, ("tcc", "atmosphere", 0), s); row["low_cloud"] = _get(d, ("lcc", "lowCloudLayer", 0), s)
                 row["mslp"] = _get(d, ("prmsl", "meanSea", 0), s); row["snow_depth"] = _get(d, ("sde", "surface", 0), s)
             else:  # ecmwf-ifs, ecmwf-aifs (same ECMWF open-data encoding, except cloud cover)
                 fl = freezing_level(prof_t); sl, sl_src = None, "derived"
@@ -46,13 +46,17 @@ def normalise(model_id, inst, acc, pts, steps):
             if row["mslp"] is not None: row["mslp"] /= 100.0
             if row["snow_depth"] is not None: row["snow_depth"] *= 100.0
             row["freezing_level"] = fl
-            row["snow_line"] = sl if sl is not None else (fl - SNOW_LINE_BELOW_FL_M if fl is not None else None)
+            row["isotherm_m10"] = isotherm_level(prof_t, -10.0)
+            row["snow_line"] = sl if sl is not None else (max(0.0, fl - SNOW_LINE_BELOW_FL_M) if fl is not None else None)
             row["snow_line_source"] = sl_src if sl is not None else "derived"
             row["t_at_elev"] = profile_value_at(p["elev"], prof_t) if p["elev"] else None   # free-atmosphere T at the point altitude
             if p["id"] == "valley": row["t_profile"] = [[round(h), round(t, 1)] for h, t in sorted(prof_t)] or None   # vertical column for the cross-section
-            row["wind_speed_700"], row["wind_dir_700"] = wind(_get(d, ("u", "isobaricInhPa", 700), s), _get(d, ("v", "isobaricInhPa", 700), s))
+            for L in (850, 700, 600, 500):
+                ws, wd = wind(_get(d, ("u", "isobaricInhPa", L), s), _get(d, ("v", "isobaricInhPa", L), s))
+                if L == 700 or ws is not None:
+                    row[f"wind_speed_{L}"], row[f"wind_dir_{L}"] = ws, wd
             row["precip"] = None if s == 0 or precip.get(s) is None else round(precip[s] * scale_tp, 2)
-            row["snowfall"] = snowfall_cm(row["precip"], row["snow_line"], p["elev"])
+            row["snowfall"] = snowfall_cm(row["precip"], row["snow_line"], p["elev"], t_c=row["t_at_elev"])
             series[s] = {k: (round(v, 2) if isinstance(v, float) else v) for k, v in row.items()}
         out[p["id"]] = series
     return out

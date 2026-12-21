@@ -1,7 +1,7 @@
 """Official avalanche bulletins. Values are copied, never altered or paraphrased (spec §1.3.3).
 slf: SLF CAAML JSON (CC BY 4.0, credit "WSL Institute for Snow and Avalanche Research SLF").
 meteofrance-bra: link only until the Météo-France API key exists (task #858)."""
-import json, re, urllib.request, urllib.parse, datetime as dt, xml.etree.ElementTree as ET
+import json, re, urllib.request, urllib.parse, datetime as dt, xml.etree.ElementTree as ET, zoneinfo
 from .common import UA
 LEVEL = {"low": 1, "moderate": 2, "considerable": 3, "high": 4, "very_high": 5}
 
@@ -20,7 +20,9 @@ def fetch(cfg, lang="en"):
             if any(x["regionID"] == cfg["region"] for x in b["regions"]):
                 vt = b["validTime"]; end = dt.datetime.fromisoformat(vt["endTime"].replace("Z", "+00:00"))
                 ratings = [{"value": d["mainValue"], "level": LEVEL.get(d["mainValue"]), "elevation": d.get("elevation"), "period": d.get("validTimePeriod")} for d in b.get("dangerRatings", [])]
-                return {**base, "status": "stale" if now > end else "current", "ratings": ratings,
+                lvls = [r["level"] for r in ratings if r.get("level") is not None]
+                return {**base, "status": "stale" if now > end else "current", "max_level": max(lvls) if lvls else None,
+                        "issued": b.get("publicationTime"), "ratings": ratings,
                         "problems": [p.get("problemType") for p in b.get("avalancheProblems", [])],
                         "valid_from": vt["startTime"], "valid_to": vt["endTime"], "published": b.get("publicationTime"), "next_update": b.get("nextUpdate"),
                         "bulletin_id": b.get("bulletinID")}
@@ -61,7 +63,7 @@ def bra(cfg, now):
         txt = lambda p: (root.findtext(p) or "").strip()
         snow = [{"alt": int(n.attrib["ALTI"]), "north_cm": lv(n.attrib.get("N")), "south_cm": lv(n.attrib.get("S"))} for n in root.findall("./ENNEIGEMENT/NIVEAU")]
         fresh = [{"date": n.attrib["DATE"][:10], "min_cm": lv(n.attrib.get("SS24Min")), "max_cm": lv(n.attrib.get("SS24Max"))} for n in root.findall("./NEIGEFRAICHE/NEIGE24H")]
-        end = dt.datetime.fromisoformat(a["DATEVALIDITE"]).replace(tzinfo=dt.timezone(dt.timedelta(hours=1)))   # VERIFY: BRA times are local (CET)
+        end = dt.datetime.fromisoformat(a["DATEVALIDITE"]).replace(tzinfo=zoneinfo.ZoneInfo("Europe/Paris"))
         return {**base, "status": "stale" if now > end else "current", "issued": a.get("DATEBULLETIN"), "valid_to": a.get("DATEVALIDITE"),
                 "max_level": lv(ra.get("RISQUEMAXI")), "ratings": ratings, "split_altitude": lv(ra.get("ALTITUDE")), "comment": ra.get("COMMENTAIRE"),
                 "tomorrow_max": lv(ra.get("RISQUEMAXIJ2")), "headline": txt(".//CARTOUCHERISQUE/AVIS"), "slopes": slopes,
