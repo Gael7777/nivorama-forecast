@@ -1,13 +1,10 @@
-# Forecast cycle for nivorama.com: every 6 h, run the pipeline for every destination and publish the JSON it produces.
-# Output goes to the Nivorama web hosting (folder _data, served as https://<any>.nivorama.com/data/<destination>/...).
-# The website is a separate, static build: it reads these files in the browser, so nothing is rebuilt here.
+# Forecast cycle for nivorama.com: every 6 h, run the open Alpine multi-model pipeline in ONE single-pass
+# batched job (fetching & decoding each GRIB2 file once across all 24 destinations) and publish JSON outputs.
+# Output goes to the Nivorama web hosting (folder _data, served as https://nivorama.com/data/<destination>/...).
 #
-# Secrets (Settings → Secrets and variables → Actions, environment "production"):
-#   HOSTING_HOST, HOSTING_USER, HOSTING_SSH_KEY (key of a hosting user that may write the data folder),
-#   HOSTING_KNOWN_HOSTS (optional, pins the host key), METEOFRANCE_API_KEY (optional, observations).
-# Variable (optional): DATA_DIR = the data folder as seen by HOSTING_USER (default sites/nivorama.com/_data;
-#   "." when that user is restricted to the folder itself).
-# Logs are public: the job prints only one status line per destination, never file listings or server paths.
+# Secrets (Settings -> Secrets and variables -> Actions, environment "production"):
+#   HOSTING_HOST, HOSTING_USER, HOSTING_SSH_KEY, HOSTING_KNOWN_HOSTS (optional), METEOFRANCE_API_KEY (optional).
+# Variable (optional): DATA_DIR = target folder as seen by HOSTING_USER (default sites/nivorama.com/_data).
 name: forecast
 on:
   schedule: [{ cron: "17 */6 * * *" }]
@@ -15,14 +12,14 @@ on:
     inputs:
       dry_run: { description: "Run the pipeline without publishing (results as a downloadable artifact)", type: boolean, default: false }
       only: { description: "Only these destinations (space-separated ids), empty = all", type: string, default: "" }
-permissions: { contents: read }
+permissions: { contents: read, actions: write }
 concurrency: { group: forecast, cancel-in-progress: false }
 
 jobs:
   forecast:
     if: github.repository == 'Gael7777/nivorama-forecast'   # forks never publish
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     environment: production
     env:
       HOST: ${{ secrets.HOSTING_HOST }}
@@ -34,10 +31,12 @@ jobs:
       - name: hosting configured?
         if: env.HOST == '' && env.DRY == ''
         run: echo "::error::Add the HOSTING_HOST, HOSTING_USER and HOSTING_SSH_KEY secrets to the production environment." && exit 1
+
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: packages/pipeline/requirements.txt }
       - run: pip install -q -r packages/pipeline/requirements.txt
+
       - name: SSH to the hosting
         if: env.DRY == ''
         env: { KEY: "${{ secrets.HOSTING_SSH_KEY }}", KNOWN: "${{ secrets.HOSTING_KNOWN_HOSTS }}" }
@@ -49,6 +48,7 @@ jobs:
           else echo "::warning::HOSTING_KNOWN_HOSTS not set, trusting the host key on first use"; ssh-keyscan "$HOST" > ~/.ssh/known_hosts 2>/dev/null; fi
           printf 'Host *\n  BatchMode yes\n  StrictHostKeyChecking yes\n  ServerAliveInterval 30\n  LogLevel ERROR\n' > ~/.ssh/config
           ssh "$SSH_TARGET" "mkdir -p '$DATA_DIR' && echo connected"
+
       - name: pull previous runs (archive, verification) and admin overrides
         if: env.DRY == ''
         run: |
@@ -57,51 +57,43 @@ jobs:
           rsync -az "$SSH_TARGET:$DATA_DIR/_overrides/" overrides/ 2>/dev/null || true
           for f in overrides/*.json; do [ -f "$f" ] || continue; id=$(basename "$f" .json); [ -d "destinations/$id" ] && cp "$f" "destinations/$id/overrides.json"; done
           echo "state: $(du -sh data | cut -f1)"
-      - name: forecast pipeline
+
+      - name: forecast pipeline (single-pass batched across all destinations)
         env: { NIVO_RAW: "${{ runner.temp }}/grib", METEOFRANCE_API_KEY: "${{ secrets.METEOFRANCE_API_KEY }}" }
         run: |
-          for d in destinations/*/; do
-            id=$(basename "$d")
-            [ -z "$ONLY" ] || [[ " $ONLY " == *" $id "* ]] || continue
-            [ -f "terrain/out/$id/terrain.json" ] || { echo "skip $id: terrain not built"; continue; }
-            # one JSON status line per destination; tracebacks stay out of the public log
-            t0=$(date +%s)
-            # 45 min: the first destination of a cycle downloads every model (ECMWF IFS + AIFS to 15 days, ~20 min); pipefail so a
-            # timeout counts as a failure (the site keeps the previous forecast) instead of republishing the old files as new
-            out=$(set -o pipefail; timeout 45m python packages/pipeline/run.py run "$id" 2>/dev/null | tail -1) && echo "$id ($(( $(date +%s) - t0 )) s): $(echo "$out" | cut -c1-260)" ||
-              { echo "::warning::pipeline $id failed, the site keeps the previous forecast"; continue; }
-            # publish this destination right away: a slow or cancelled run still delivers what it finished
-            [ -n "$DRY" ] && continue
-            rsync -rlz --exclude raw/ --delay-updates "data/$id/" "$SSH_TARGET:$DATA_DIR/$id/" || echo "::warning::publish $id failed"
-          done
+          set -o pipefail
+          # Single Python process fetches & decodes every GRIB2 file ONCE for all 24 destinations, then builds alps-summary.json
+          if [ -n "$ONLY" ]; then
+            timeout 50m python packages/pipeline/run.py run-all $ONLY 2>/dev/null | cut -c1-260
+          else
+            timeout 50m python packages/pipeline/run.py run-all 2>/dev/null | cut -c1-260
+          fi
+
       - name: dry run result
         if: env.DRY != ''
-        # conditions.json is public data (served at /data/<id>/latest/): also printed gzip+base64 so it can be read without the artifact
         run: for f in data/*/latest/conditions.json; do echo "::group::$f"; gzip -9c "$f" | base64 -w0; echo; echo "::endgroup::"; done
+
       - name: dry run artifact
         if: env.DRY != ''
         uses: actions/upload-artifact@v4
         with: { name: dry-run-latest, path: "data/*/latest/conditions.json", retention-days: 3 }
-      - name: build hub summary & publish (anything left, e.g. shared files)
+
+      - name: publish all destinations & alps-summary.json (single batched rsync)
         if: env.DRY == ''
         run: |
-          python packages/pipeline/run.py summary || echo "::warning::alps-summary failed"
           rsync -rlz --exclude raw/ --exclude .htaccess --exclude _overrides --delay-updates data/ "$SSH_TARGET:$DATA_DIR/"
           echo "published"
+
       - name: check
         if: env.DRY == ''
         run: |
           sleep 3
-          curl -fsS https://nivorama.com/data/chamonix/latest/conditions.json -o /dev/null && echo "https://nivorama.com/data/chamonix/latest/conditions.json OK" ||
-            echo "::warning::not served yet at /data/ (the site PR that routes /data/ to _data may not be deployed)"
+          curl -fsS https://nivorama.com/data/chamonix/latest/conditions.json -o /dev/null && echo "chamonix/conditions.json OK" || echo "::warning::chamonix conditions.json not served"
+          curl -fsS https://nivorama.com/data/alps-summary.json -o /dev/null && echo "alps-summary.json OK" || echo "::warning::alps-summary.json not served"
 
-  # GitHub turns off schedules of a public repo after 60 days without activity: re-enable this workflow monthly.
-  keepalive:
-    if: github.repository == 'Gael7777/nivorama-forecast' && github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    permissions: { actions: write }
-    steps:
-      - run: |
-          [ "$(date -u +%d)" = "01" ] || { echo "only on the 1st of the month"; exit 0; }
-          gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/forecast.yml/enable" && echo "re-enabled"
+      # Inline monthly schedule keepalive (avoids spawning a separate VM 116 times/month)
+      - name: monthly schedule keepalive
+        if: github.event_name == 'schedule'
         env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ "$(date -u +%d)" = "01" ] && gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/forecast.yml/enable" && echo "schedule keepalive refreshed" || true

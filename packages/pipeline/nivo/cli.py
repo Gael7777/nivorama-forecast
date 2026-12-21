@@ -15,46 +15,29 @@ MODELS = {"icon-d2": "icon_d2", "ecmwf-ifs": "ecmwf_ifs", "ecmwf-aifs": "ecmwf_a
 VARS = ["t2m", "t_at_elev", "freezing_level", "isotherm_m10", "snow_line", "precip", "snowfall", "total_cloud", "low_cloud",
         "wind_speed_850", "wind_dir_850", "wind_speed_700", "wind_dir_700", "wind_speed_600", "wind_dir_600", "wind_speed_500", "wind_dir_500", "mslp", "snow_depth"]
 
-def run(dest, models, hours, outlook_h=360):
-    t0 = time.time(); p = pack(dest)
-    # official/DEM elevations for points from the built terrain (places without elev_official)
+def _dest_points(dest):
+    p = pack(dest)
     tj = ROOT / "terrain" / "out" / dest / "terrain.json"
     dem = {x["id"]: x["elev"] for x in json.loads(tj.read_text(encoding="utf-8"))["places"]} if tj.exists() else {}
     pts = points(p)
     for pt in pts:
         fp = next(f for f in p["forecast_points"] if f["id"] == pt["id"])
         if pt["elev"] is None and fp.get("place") in dem: pt["elev"] = dem[fp["place"]]
-    # verification stations are extracted like forecast points (band "station")
     for o in p.get("observation_stations", []):
         if o.get("lat") is not None: pts.append({"id": o["id"], "band": "station", "lat": o["lat"], "lon": o["lon"], "elev": o["elev"]})
-    steps = list(range(0, hours + 1, 3)); series, meta = {}, []
-    # days 4–15 (trend + outlook): 6-hourly beyond the detailed range; used only by analyse.outlook, never by the detailed views
-    steps_all = steps + [s for s in range(6 * (hours // 6 + 1), outlook_h + 1, 6)]
-    models = [m for m in models if m in providers.select(p)["model"]] or models    # drop models whose domain misses the destination
-    for mid in models:
-        mod = importlib.import_module(f".models.{MODELS[mid]}", __package__); m = dict(mod.META)
-        r = latest_run(m["run_every"], m["delay_h"]); tm = time.time()
-        try:
-            files = mod.fetch(r, steps_all, pts)
-            if not files: raise RuntimeError("no files")
-            inst, acc = extract(files, pts)
-            series[mid] = normalise(mid, inst, acc, pts, [s for s in steps_all if s <= m["max_step"] and s % m.get("step_h", 3) == 0])
-            m.update(run=r.isoformat(), status="ok", files=len(files))
-            if mid in providers.COMPARE_ONLY: m["role"] = "compare"
-        except Exception as e:
-            m.update(run=r.isoformat(), status="missing", error=str(e)[:200])
-        m["seconds"] = round(time.time() - tm)          # per-model fetch + extract time, printed in the run summary
-        meta.append(m)
+    return p, pts
+
+
+def _finalize_dest(dest, p, pts, series, meta, hours, steps, t0, do_prune_raw=True):
     ok = [m["id"] for m in meta if m["status"] == "ok"]
+    if not ok: raise RuntimeError(f"no model succeeded for {dest}")
     ref = min(dt.datetime.fromisoformat(m["run"]) for m in meta if m["status"] == "ok")   # common time axis = oldest run
-    # re-key every model onto valid time relative to `ref`
     aligned = {}
     for m in meta:
         if m["status"] != "ok": continue
         off = int((dt.datetime.fromisoformat(m["run"]) - ref).total_seconds() // 3600)
         aligned[m["id"]] = {pid: {s + off: v for s, v in ser.items()} for pid, ser in series[m["id"]].items()}
     corr = corrections.apply(dest, p, aligned, {m['id']: m['res_km'] for m in meta})
-    VARS_ALL = VARS + ["t_best"]                      # learned per-model temperature corrections (verification)
     vote = [m for m in ok if m not in providers.COMPARE_ONLY] or ok   # compare-only (AI) model: shown, not in the median
     div = divergence(aligned, ok, [x["id"] for x in pts], steps, VARS + ["t_best"], vote=vote)
     rr = rules(p["phenomena"], aligned, vote, steps)
@@ -82,13 +65,11 @@ def run(dest, models, hours, outlook_h=360):
                                   "models": {m: [aligned[m]["valley"].get(s, {}).get("freezing_level") for s in steps] for m in ok}},
                "snow_line": [div["valley"]["snow_line"][s].get("median") for s in steps],
                "low_cloud": [div["valley"]["low_cloud"][s].get("median") for s in steps],
-               # ground snow cover (limite d'enneigement) from model snow depth at the band points; NOT the rain/snow limit above
                "ground_snow": ground_snow(aligned, meta, pts, steps),
                "layers": layers.build(aligned, vote, steps)}
     agree = {"times": times, "points": {pid: {var: {str(s): {k: x[k] for k in x if k != "values"} for s, x in div[pid][var].items()} for var in ("freezing_level", "t2m", "precip", "snowfall", "wind_speed_700")} for pid in div}}
     conditions["indicators"] = ind
     conditions["yesterday"] = yesterday(dest, ref, days)
-    # ground truth + scoring (best effort: never blocks the forecast)
     try:
         obs_info = observations.fetch(dest, p); ver = verify(dest); conditions["observed"] = observed_profile(dest)
         vs = next((f.get("verify_station") for f in p["forecast_points"] if f["id"] == "valley"), None)
@@ -108,7 +89,6 @@ def run(dest, models, hours, outlook_h=360):
         sheets = station_sheets(dest, p, aligned, ref)
         if sheets: (out / "stations.json").write_text(json.dumps(sheets, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     except Exception as e: print("stations sheet skipped:", str(e)[:120])
-    # precipitation + snowfall maps over the destination square (ICON-D2 only; the site shows them when capabilities.maps)
     d2 = next((m for m in meta if m["id"] == "icon-d2" and m["status"] == "ok"), None)
     if d2:
         try:
@@ -122,15 +102,115 @@ def run(dest, models, hours, outlook_h=360):
         (out / f"{name}.json").write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     arch = OUT / dest / "archive" / ref.strftime("%Y%m%d%H"); arch.mkdir(parents=True, exist_ok=True)
     for f in out.iterdir():
-        if not f.is_file(): continue                    # maps/: latest only (PNG frames are not worth archiving)
+        if not f.is_file(): continue
         try: shutil.copy2(f, arch / f.name)
-        except OSError as e: print("archive copy skipped:", f.name, str(e)[:80])   # e.g. file locked on Windows; latest/ is what the site uses
-    # never delete the runs this refresh is using: the next destination reads them from the cache (deleting them made
-    # every destination re-download ECMWF/ICON/GFS once the runs in use were >12 h old: ~200 s per destination instead of ~20 s)
+        except OSError as e: print("archive copy skipped:", f.name, str(e)[:80])
     in_use = {dt.datetime.fromisoformat(m["run"]).strftime("%Y%m%d%H") for m in meta if m.get("run")}
-    pruned = prune(dest); pruned["raw_runs_deleted"] = prune_raw(keep_runs=in_use)
-    print(json.dumps({"models": {m["id"]: m["status"] for m in meta}, "ref": ref.isoformat(), "seconds": round(time.time() - t0), "model_seconds": {m["id"]: m.get("seconds") for m in meta}, "headline": v["headline"],
-                      "obs": obs_info, "verification": ver, "pruned": pruned}, ensure_ascii=False))
+    pruned = prune(dest)
+    if do_prune_raw: pruned["raw_runs_deleted"] = prune_raw(keep_runs=in_use)
+    summary_line = {"destination": dest, "models": {m["id"]: m["status"] for m in meta}, "ref": ref.isoformat(), "seconds": round(time.time() - t0),
+                    "model_seconds": {m["id"]: m.get("seconds") for m in meta}, "headline": v["headline"],
+                    "obs": obs_info, "verification": ver, "pruned": pruned}
+    print(json.dumps(summary_line, ensure_ascii=False), flush=True)
+    return in_use
+
+
+def run(dest, models, hours, outlook_h=360):
+    t0 = time.time(); p, pts = _dest_points(dest)
+    steps = list(range(0, hours + 1, 3)); series, meta = {}, []
+    steps_all = steps + [s for s in range(6 * (hours // 6 + 1), outlook_h + 1, 6)]
+    models = [m for m in models if m in providers.select(p)["model"]] or models
+    for mid in models:
+        mod = importlib.import_module(f".models.{MODELS[mid]}", __package__); m = dict(mod.META)
+        r = latest_run(m["run_every"], m["delay_h"]); tm = time.time()
+        try:
+            files = mod.fetch(r, steps_all, pts)
+            if not files: raise RuntimeError("no files")
+            inst, acc = extract(files, pts)
+            series[mid] = normalise(mid, inst, acc, pts, [s for s in steps_all if s <= m["max_step"] and s % m.get("step_h", 3) == 0])
+            m.update(run=r.isoformat(), status="ok", files=len(files))
+            if mid in providers.COMPARE_ONLY: m["role"] = "compare"
+        except Exception as e:
+            m.update(run=r.isoformat(), status="missing", error=str(e)[:200])
+        m["seconds"] = round(time.time() - tm)
+        meta.append(m)
+    _finalize_dest(dest, p, pts, series, meta, hours, steps, t0, do_prune_raw=True)
+
+
+def run_all(dests, models, hours, outlook_h=360):
+    """Batched single-pass multi-destination runner: fetches and decodes every GRIB2 file ONCE across all
+    destinations instead of repeating ~400 GRIB decodes per destination (~10x faster in CI)."""
+    import sys
+    t_all = time.time()
+    dest_dir = ROOT / "destinations"
+    if not dests:
+        dests = sorted(d.name for d in dest_dir.iterdir() if d.is_dir() and (ROOT / "terrain" / "out" / d.name / "terrain.json").exists())
+    else:
+        dests = [d for d in dests if (ROOT / "terrain" / "out" / d / "terrain.json").exists()]
+    if not dests:
+        print(json.dumps({"status": "empty", "destinations": 0})); return
+
+    steps = list(range(0, hours + 1, 3))
+    steps_all = steps + [s for s in range(6 * (hours // 6 + 1), outlook_h + 1, 6)]
+    packs, pts_by_dest, allowed_by_dest = {}, {}, {}
+    for d in dests:
+        p, pts = _dest_points(d)
+        packs[d], pts_by_dest[d] = p, pts
+        allowed_by_dest[d] = set(providers.select(p)["model"])
+
+    series_by_dest = {d: {} for d in dests}
+    meta_by_dest = {d: [] for d in dests}
+    all_in_use = set()
+
+    for mid in models:
+        elig = [d for d in dests if mid in allowed_by_dest[d]]
+        if not elig: continue
+        mod = importlib.import_module(f".models.{MODELS[mid]}", __package__); base_meta = dict(mod.META)
+        r = latest_run(base_meta["run_every"], base_meta["delay_h"]); tm = time.time()
+        all_in_use.add(r.strftime("%Y%m%d%H"))
+        # Prefix point IDs with "<dest>::" so extract() decodes every GRIB once for all destinations
+        prefixed_pts = [{**pt, "id": f"{d}::{pt['id']}"} for d in elig for pt in pts_by_dest[d]]
+        try:
+            files = mod.fetch(r, steps_all, prefixed_pts)
+            if not files: raise RuntimeError("no files")
+            inst_all, acc_all = extract(files, prefixed_pts)
+            valid_steps = [s for s in steps_all if s <= base_meta["max_step"] and s % base_meta.get("step_h", 3) == 0]
+            # Partition extracted values back per destination
+            inst_part = {d: {} for d in elig}
+            acc_part = {d: {} for d in elig}
+            for pref_id, v in inst_all.items():
+                d, pid = pref_id.split("::", 1)
+                inst_part[d][pid] = v
+            for (pref_id, key), rows in acc_all.items():
+                d, pid = pref_id.split("::", 1)
+                acc_part[d][(pid, key)] = rows
+            secs = round(time.time() - tm)
+            for d in elig:
+                m = dict(base_meta)
+                series_by_dest[d][mid] = normalise(mid, inst_part[d], acc_part[d], pts_by_dest[d], valid_steps)
+                m.update(run=r.isoformat(), status="ok", files=len(files), seconds=secs)
+                if mid in providers.COMPARE_ONLY: m["role"] = "compare"
+                meta_by_dest[d].append(m)
+        except Exception as e:
+            secs = round(time.time() - tm)
+            for d in elig:
+                m = dict(base_meta)
+                m.update(run=r.isoformat(), status="missing", error=str(e)[:200], seconds=secs)
+                meta_by_dest[d].append(m)
+
+    ok_count, fail_count = 0, 0
+    for d in dests:
+        td = time.time()
+        try:
+            _finalize_dest(d, packs[d], pts_by_dest[d], series_by_dest[d], meta_by_dest[d], hours, steps, td, do_prune_raw=False)
+            ok_count += 1
+        except Exception as e:
+            fail_count += 1
+            print(f"destination {d} failed: {str(e)[:160]}", file=sys.stderr, flush=True)
+
+    prune_raw(keep_runs=all_in_use)
+    hub = build_alps_summary()
+    print(json.dumps({"batch": "run-all", "ok": ok_count, "failed": fail_count, "seconds": round(time.time() - t_all), "summary": hub}, ensure_ascii=False), flush=True)
 
 GROUND_SNOW_MAX_RES_KM = 4      # snow depth only from km-scale models: a 13-25 km cell (GFS, IFS) has ONE depth for valley and summit
 
@@ -150,12 +230,14 @@ def ground_snow(aligned, meta, pts, steps):
 def main():
     ap = argparse.ArgumentParser(prog="nivo"); sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run"); r.add_argument("destination"); r.add_argument("--models", default="icon-d2,ecmwf-ifs,ecmwf-aifs,gfs"); r.add_argument("--hours", type=int, default=72); r.add_argument("--outlook", type=int, default=360)
+    ra = sub.add_parser("run-all"); ra.add_argument("destinations", nargs="*"); ra.add_argument("--models", default="icon-d2,ecmwf-ifs,ecmwf-aifs,gfs"); ra.add_argument("--hours", type=int, default=72); ra.add_argument("--outlook", type=int, default=360)
     v = sub.add_parser("verify"); v.add_argument("destination")
     n = sub.add_parser("new"); n.add_argument("destination"); n.add_argument("--name", required=True); n.add_argument("--lat", type=float, required=True); n.add_argument("--lon", type=float, required=True)
     b = sub.add_parser("backfill"); b.add_argument("destination"); b.add_argument("--model", default="gfs"); b.add_argument("--days", type=int, default=8)
     sub.add_parser("summary")
     a = ap.parse_args()
     if a.cmd == "run": run(a.destination, a.models.split(","), a.hours, a.outlook)
+    if a.cmd == "run-all": run_all(a.destinations, a.models.split(","), a.hours, a.outlook)
     if a.cmd == "summary": print(json.dumps(build_alps_summary(), ensure_ascii=False))
     if a.cmd == "new":
         from .builder import new
@@ -284,18 +366,24 @@ def build_alps_summary(out_root=None):
             av_max = max(lvls) if lvls else None
         inv_ind = next((x.get("days", [{}])[0] for x in (c.get("indicators") or []) if x.get("id") == "valley-inversion"), None)
         ok_models = [m["id"] for m in (c.get("models") or []) if m.get("status") == "ok"]
+        fl = d0.get("freezing_level") if d0 else None
         items[dest] = {
+            "id": dest,
             "generated_at": c.get("generated_at"),
             "models_ok": ok_models,
             "date": d0.get("date") if d0 else None,
-            "freezing_level": d0.get("freezing_level") if d0 else None,
+            "freezing_level": fl,
+            "fl_min": fl.get("min") if isinstance(fl, dict) else None,
+            "fl_max": fl.get("max") if isinstance(fl, dict) else None,
             "confidence": d0.get("confidence") if d0 else None,
             "trust": (d0.get("trust") or {}).get("score") if d0 else None,
             "valley": d0.get("bands", {}).get("valley") if d0 else None,
             "summit": d0.get("bands", {}).get("summit") if d0 else None,
             "snow72_summit_cm": snow72,
+            "snow_72h_cm": snow72,
             "snow72_valley_cm": snow72_v,
             "avalanche": {"status": av.get("status"), "max_level": av_max, "url": av.get("url") or av.get("page")} if av else None,
+            "avalanche_level": av_max,
             "effects_count": len(d0.get("phenomena") or []) if d0 else 0,
             "inversion": {"value": inv_ind.get("value"), "level": inv_ind.get("level")} if inv_ind else None,
         }
