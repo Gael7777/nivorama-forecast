@@ -119,3 +119,16 @@ def test_ground_snow_ignores_coarse_models():
     g = ground_snow(al, meta, pts, [0])
     assert g["models"] == ["icon-d2"] and g["line"] == [1500] and g["state"] == ["between"]
     assert ground_snow({"gfs": al["gfs"]}, meta[:1], pts, [0])["line"] == [None]
+
+
+def test_slf_station_rows_are_read(tmp_path, monkeypatch):
+    """Rows as the SLF measurement API returns them: half-hourly, wind in m/s, only whole hours kept."""
+    import io, json
+    from nivo import observations as o
+    rows = [{"station_code": "ZER4", "measure_date": f"2026-12-28T06:{m}:00Z", "HS": 84.0, "TA_30MIN_MEAN": -6.4, "RH_30MIN_MEAN": 71, "VW_30MIN_MEAN": 2.0, "VW_30MIN_MAX": 5.0, "DW_30MIN_MEAN": 210} for m in ("00", "30")]
+    asked = []
+    monkeypatch.setattr(o, "OUT", tmp_path); monkeypatch.setattr(o.urllib.request, "urlopen", lambda r, timeout: asked.append(r.full_url) or io.BytesIO(json.dumps(rows).encode()))
+    assert o.slf_imis("zermatt", [{"id": "slf-ZER4", "code": "ZER4"}]) == {"slf-ZER4": 1}
+    assert asked == ["https://measurement-api.slf.ch/public/api/imis/station/ZER4/measurements"]
+    h = json.loads((tmp_path / "zermatt/obs/slf-ZER4.json").read_text())["hours"]["2026-12-28T06:00:00+00:00"]
+    assert h["snow_depth"] == 84 and h["t"] == -6.4 and h["wind"] == 7.2

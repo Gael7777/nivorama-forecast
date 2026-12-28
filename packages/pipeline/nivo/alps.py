@@ -61,13 +61,14 @@ def render(run, coords, out_root, max_h=48):
     lat, lon = grid(W); wts = weights(*coords, lat, lon); wlat, wlon = grid(WIND_W); wwts = weights(*coords, wlat, wlon)
     tmp, out = out_root / ".alps.new", out_root / "alps"
     shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True)
-    zero = np.zeros(len(coords[0])); prev_p, prev_s, prev_h = zero, zero, 0; frames, winds, size = [], [], 0
+    zero = np.zeros(len(coords[0])); prev_p, prev_s, prev_h = zero, zero, 0; frames, winds, size, top = [], [], 0, [0, 0]
     for h in range(1, max_h + 1):
         p, sg, sc = acc("tot_prec", h), acc("snow_gsp", h), acc("snow_con", h)
         if p is None or sg is None or sc is None: continue                              # a missing hour is spread over the next frame's rate
         s = sg + sc; n = h - prev_h
         rate = lambda a, b: np.clip(sample(np.nan_to_num(a - b), wts, lat.shape) / n, 0, None)
-        img = np.dstack([pack(rate(p, prev_p), SCALE["precip"]), pack(rate(s, prev_s), SCALE["snow"]), pack(sample(np.nan_to_num(s), wts, lat.shape), SCALE["total"])])
+        rain, total = rate(p, prev_p), sample(np.nan_to_num(s), wts, lat.shape); top = [max(top[0], float(rain.max())), max(top[1], float(total.max()))]
+        img = np.dstack([pack(rain, SCALE["precip"]), pack(rate(s, prev_s), SCALE["snow"]), pack(total, SCALE["total"])])
         f = tmp / f"f-{h:02d}.png"; write_rgb(f, img); size += f.stat().st_size
         frames.append({"time": (run + dt.timedelta(hours=h)).isoformat(), "png": f.name, "hours": n}); prev_p, prev_s, prev_h = p, s, h
     if len(frames) < 12: shutil.rmtree(tmp, ignore_errors=True); raise RuntimeError(f"only {len(frames)} hourly frames")
@@ -81,4 +82,4 @@ def render(run, coords, out_root, max_h=48):
             "attribution": "Source: Deutscher Wetterdienst (DWD), ICON-D2, CC BY 4.0", "frames": frames, "wind": winds}
     (tmp / "alps.json").write_text(json.dumps(meta, separators=(",", ":")), encoding="utf-8")
     shutil.rmtree(out, ignore_errors=True); os.replace(tmp, out)
-    return f"{len(frames)} h, {len(winds)} wind, {round(size / 1024)} KB"
+    return f"{len(frames)} h, {len(winds)} wind, {round(size / 1024)} KB, max {top[0]:.1f} mm/h, {top[1]:.0f} cm snow"
