@@ -39,3 +39,10 @@ def _register_coords(run, r, rd):
     global COORDS; COORDS = (vals["CLAT"], vals["CLON"])      # also used by maps.py
 
 COORDS = None
+
+HOURLY = ["tot_prec", "snow_gsp", "snow_con"]            # accumulated since run start; alps.py turns them into hourly rates
+def fetch_hourly(run: dt.datetime, max_h=48):
+    """The hours between the 3-hourly steps for the Alps map (tot_prec + snow). Same cache and names as fetch(), so the 3-hourly files are reused."""
+    r = run.strftime("%Y-%m-%dT%H%%3A%M"); rd = run.strftime("%Y%m%d%H")
+    jobs = [(v, s) for s in range(1, max_h + 1) for v in HOURLY]
+    return [p for p in parallel(lambda j: get(BASE.format(var=j[0].upper(), lev="", run=r, step=j[1]), RAW / "icon-d2" / rd / f"{j[1]:03d}_2d_{j[0]}.grib2"), jobs, 8) if p]

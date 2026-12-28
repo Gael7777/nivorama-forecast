@@ -62,12 +62,11 @@ jobs:
         env: { NIVO_RAW: "${{ runner.temp }}/grib", METEOFRANCE_API_KEY: "${{ secrets.METEOFRANCE_API_KEY }}" }
         run: |
           set -o pipefail
-          # Single Python process fetches & decodes every GRIB2 file ONCE for all 24 destinations, then builds alps-summary.json
-          if [ -n "$ONLY" ]; then
-            timeout 50m python packages/pipeline/run.py run-all $ONLY 2>/dev/null | cut -c1-260
-          else
-            timeout 50m python packages/pipeline/run.py run-all 2>/dev/null | cut -c1-260
-          fi
+          # Single Python process fetches & decodes every GRIB2 file ONCE for all destinations, then builds the Alps map and alps-summary.json.
+          # stderr goes to a file (eccodes is noisy); what failed is shown as a warning instead of disappearing.
+          timeout 50m python packages/pipeline/run.py run-all $ONLY 2> stderr.log | cut -c1-900 | tee run.log || { tail -40 stderr.log; exit 1; }
+          grep -a ' failed: ' stderr.log | sort -u | head -20 | sed 's/^/::warning::/' || true
+          grep -ao '"alps_map": "[^"]*"' run.log | grep -v ' h, ' | sed 's/^/::warning::/' || true
 
       - name: dry run result
         if: env.DRY != ''
@@ -76,7 +75,7 @@ jobs:
       - name: dry run artifact
         if: env.DRY != ''
         uses: actions/upload-artifact@v4
-        with: { name: dry-run-latest, path: "data/*/latest/conditions.json", retention-days: 3 }
+        with: { name: dry-run-latest, path: "data/*/latest/**\ndata/alps/**\ndata/alps-summary.json", retention-days: 3 }
 
       - name: publish all destinations & alps-summary.json (single batched rsync)
         if: env.DRY == ''

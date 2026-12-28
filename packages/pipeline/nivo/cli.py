@@ -208,9 +208,20 @@ def run_all(dests, models, hours, outlook_h=360):
             fail_count += 1
             print(f"destination {d} failed: {str(e)[:160]}", file=sys.stderr, flush=True)
 
+    # Alps-wide animated map (hourly rain/snow, accumulated snow, wind): best effort, the previous run's map stays online when it fails
+    alps_info = "skipped"
+    if "icon-d2" in models:
+        try:
+            from . import alps
+            from .models import icon_d2
+            m0 = next((m for ms in meta_by_dest.values() for m in ms if m["id"] == "icon-d2" and m["status"] == "ok"), None)
+            if m0:
+                r0 = dt.datetime.fromisoformat(m0["run"]); icon_d2.fetch_hourly(r0); alps_info = alps.render(r0, icon_d2.COORDS, OUT)
+        except Exception as e: alps_info = f"failed: {str(e)[:160]}"
+
     prune_raw(keep_runs=all_in_use)
     hub = build_alps_summary()
-    print(json.dumps({"batch": "run-all", "ok": ok_count, "failed": fail_count, "seconds": round(time.time() - t_all), "summary": hub}, ensure_ascii=False), flush=True)
+    print(json.dumps({"batch": "run-all", "ok": ok_count, "failed": fail_count, "seconds": round(time.time() - t_all), "summary": hub, "alps_map": alps_info}, ensure_ascii=False), flush=True)
 
 GROUND_SNOW_MAX_RES_KM = 4      # snow depth only from km-scale models: a 13-25 km cell (GFS, IFS) has ONE depth for valley and summit
 
