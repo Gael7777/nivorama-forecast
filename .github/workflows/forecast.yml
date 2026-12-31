@@ -70,10 +70,7 @@ jobs:
 
       - name: dry run result
         if: env.DRY != ''
-        run: |
-          echo "::group::files"
-          tar -c data/*/latest data/alps data/alps-summary.json | xz -6 | base64 -w 4000 | sed 's/^/DATA:/'
-          echo "::endgroup::"
+        run: for f in data/*/latest/conditions.json; do echo "::group::$f"; gzip -9c "$f" | base64 -w0; echo; echo "::endgroup::"; done
 
       - name: dry run artifact
         if: env.DRY != ''
