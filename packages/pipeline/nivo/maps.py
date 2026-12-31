@@ -63,10 +63,12 @@ def nearest_cells(clat, clon, lat, lon):
 def _png(path, px, colour_type):
     """Minimal 8-bit PNG writer (no interlace)."""
     h, w, _ = px.shape
-    raw = b"".join(b"\x00" + px[r].astype(np.uint8).tobytes() for r in range(h))
+    a = px.astype(np.uint8).reshape(h, -1); bpp = px.shape[2]
+    up = np.vstack([a[:1], a[1:] - a[:-1]]); sub = np.hstack([a[:, :bpp], a[:, bpp:] - a[:, :-bpp]])      # PNG filters 2 and 1 (bytes wrap)
+    raw = min((zlib.compress(np.hstack([np.full((h, 1), t, np.uint8), f]).tobytes(), 9) for t, f in ((0, a), (1, sub), (2, up))), key=len)
     chunk = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
     path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, colour_type, 0, 0, 0))
-                     + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
+                     + chunk(b"IDAT", raw) + chunk(b"IEND", b""))
 
 
 def write_png(path, rgba): _png(path, rgba, 6)

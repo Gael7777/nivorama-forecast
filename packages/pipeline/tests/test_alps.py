@@ -18,7 +18,9 @@ def read_png(path):
         n = struct.unpack(">I", b[i:i + 4])[0]
         if b[i + 4:i + 8] == b"IDAT": data += b[i + 8:i + 8 + n]
         i += 12 + n
-    return np.frombuffer(zlib.decompress(data), np.uint8).reshape(h, 1 + w * 3)[:, 1:].reshape(h, w, 3)
+    rows = np.frombuffer(zlib.decompress(data), np.uint8).reshape(h, 1 + w * 3); f, px = rows[0, 0], rows[:, 1:].reshape(h, w, 3)
+    assert (rows[:, 0] == f).all() and f in (0, 1, 2)
+    return px if f == 0 else np.cumsum(px, axis=2 - f if f == 2 else 1, dtype=np.uint8)
 
 def test_grid_is_web_mercator_north_up():
     lat, lon = alps.grid(100)
@@ -54,10 +56,10 @@ def test_frames_hold_hourly_rates_and_totals(tmp_path, monkeypatch):
     un = lambda px, k: (px / 255) ** 2 * meta["scale"][k]
     for f in (meta["frames"][0], next(f for f in meta["frames"] if f["hours"] == 2)):    # also after the missing hour: still a rate per hour
         px = read_png(tmp_path / "alps" / f["png"])
-        assert un(px[50, 10, 0], "precip") == pytest.approx(2, abs=.05)
-        assert px[50, 10, 1] == 0 and un(px[50, -10, 1], "snow") == pytest.approx(1, abs=.05)
+        assert un(px[50, 10, 0], "precip") == pytest.approx(2, abs=.1)
+        assert px[50, 10, 1] == 0 and un(px[50, -10, 1], "snow") == pytest.approx(1, abs=.1)
     last = read_png(tmp_path / "alps" / meta["frames"][-1]["png"])
-    assert un(last[50, -10, 2], "total") == pytest.approx(48, abs=.8)
+    assert un(last[50, -10, 2], "total") == pytest.approx(48, abs=1)
     w = read_png(tmp_path / "alps" / meta["wind"][0]["png"])
     assert (int(w[5, 5, 0]) - 128) / 2 == 10 and w[5, 5, 1] == 128
 

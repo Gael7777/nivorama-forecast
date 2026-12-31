@@ -17,6 +17,7 @@ from .maps import _field, write_rgb
 BBOX = (4.4, 43.6, 14.6, 48.2)             # west, south, east, north: Lyon to the Hohe Tauern
 W, WIND_W = 600, 96                        # output columns (about 1.3 km per pixel for a 2.2 km model) and the coarse wind grid
 SCALE = {"precip": 16.0, "snow": 12.0, "total": 200.0}
+STEPS = {"precip": 64, "snow": 64, "total": 128}
 
 
 def merc(lat): return np.log(np.tan(np.pi / 4 + np.radians(lat) / 2))
@@ -51,7 +52,9 @@ def weights(clat, clon, lat, lon, k=3, cell=.04):
 
 def sample(v, wts, shape): return (v[wts[0]] * wts[1]).sum(axis=1).reshape(shape)
 
-def pack(v, scale): return np.round(np.sqrt(np.clip(np.nan_to_num(v), 0, scale) / scale) * 255).astype(np.uint8)
+def pack(v, kind):
+    """Value -> byte, rounded to STEPS levels: the last digits of a model are noise, and noise does not compress (a storm run was 11 MB)."""
+    n = STEPS[kind]; return np.round(np.round(np.sqrt(np.clip(np.nan_to_num(v), 0, SCALE[kind]) / SCALE[kind]) * n) / n * 255).astype(np.uint8)
 
 
 def render(run, coords, out_root, max_h=48):
@@ -68,7 +71,7 @@ def render(run, coords, out_root, max_h=48):
         s = sg + sc; n = h - prev_h
         rate = lambda a, b: np.clip(sample(np.nan_to_num(a - b), wts, lat.shape) / n, 0, None)
         rain, total = rate(p, prev_p), sample(np.nan_to_num(s), wts, lat.shape); top = [max(top[0], float(rain.max())), max(top[1], float(total.max()))]
-        img = np.dstack([pack(rain, SCALE["precip"]), pack(rate(s, prev_s), SCALE["snow"]), pack(total, SCALE["total"])])
+        img = np.dstack([pack(rain, "precip"), pack(rate(s, prev_s), "snow"), pack(total, "total")])
         f = tmp / f"f-{h:02d}.png"; write_rgb(f, img); size += f.stat().st_size
         frames.append({"time": (run + dt.timedelta(hours=h)).isoformat(), "png": f.name, "hours": n}); prev_p, prev_s, prev_h = p, s, h
     if len(frames) < 12: shutil.rmtree(tmp, ignore_errors=True); raise RuntimeError(f"only {len(frames)} hourly frames")
