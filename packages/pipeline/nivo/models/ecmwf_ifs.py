@@ -1,7 +1,8 @@
-"""ECMWF IFS open data 0.25° (CC BY 4.0 + ECMWF terms) via the official ecmwf-opendata client (AWS mirror)."""
-import datetime as dt, os
+"""ECMWF IFS open data 0.25° (CC BY 4.0 + ECMWF terms) from the Google Cloud mirror (mirror.py), official ecmwf-opendata client as the fallback."""
+import datetime as dt, os, sys
 from ecmwf.opendata import Client
 from ..common import RAW
+from .. import mirror
 META = {"id": "ecmwf-ifs", "name": "ECMWF IFS", "provider": "ECMWF", "res_km": 25, "licence": "CC BY 4.0",
         "attribution": "Copyright © ECMWF. Licence: CC BY 4.0 and ECMWF Terms of Use. Modified data (point extraction, derived freezing level).",
         "max_step": 360, "run_every": 12, "delay_h": 8}
@@ -27,6 +28,10 @@ def fetch(run: dt.datetime, steps, pts=None):
         # download to *.part then rename: an interrupted download never leaves a truncated GRIB that later runs would reuse
         if not tgt.exists():
             part = tgt.with_suffix(tgt.suffix + ".part")
-            c.retrieve(date=run.strftime("%Y%m%d"), time=run.hour, type="fc", step=ss, **kw, target=str(part)); part.replace(tgt)
+            try: mirror.retrieve(run, "ifs", ss, target=part, **kw)                     # fast mirror first, the official client when it fails
+            except Exception as e:
+                print(f"ecmwf mirror failed: {str(e)[:160]}", file=sys.stderr)
+                mirror.limited(lambda: c.retrieve(date=run.strftime("%Y%m%d"), time=run.hour, type="fc", step=ss, **kw, target=str(part)), 420)
+            part.replace(tgt)
         out.append(tgt)
     return out

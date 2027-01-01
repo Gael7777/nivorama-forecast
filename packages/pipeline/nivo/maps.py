@@ -60,13 +60,19 @@ def nearest_cells(clat, clon, lat, lon):
     return out.reshape(lat.shape)
 
 
-def write_png(path, rgba):
-    """Minimal RGBA PNG writer (8 bit, no interlace)."""
-    h, w, _ = rgba.shape
-    raw = b"".join(b"\x00" + rgba[r].astype(np.uint8).tobytes() for r in range(h))
+def _png(path, px, colour_type):
+    """Minimal 8-bit PNG writer (no interlace)."""
+    h, w, _ = px.shape
+    a = px.astype(np.uint8).reshape(h, -1); bpp = px.shape[2]
+    up = np.vstack([a[:1], a[1:] - a[:-1]]); sub = np.hstack([a[:, :bpp], a[:, bpp:] - a[:, :-bpp]])      # PNG filters 2 and 1 (bytes wrap)
+    raw = min((zlib.compress(np.hstack([np.full((h, 1), t, np.uint8), f]).tobytes(), 9) for t, f in ((0, a), (1, sub), (2, up))), key=len)
     chunk = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
-    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0))
-                     + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, colour_type, 0, 0, 0))
+                     + chunk(b"IDAT", raw) + chunk(b"IEND", b""))
+
+
+def write_png(path, rgba): _png(path, rgba, 6)
+def write_rgb(path, rgb): _png(path, rgb, 2)
 
 
 def colourise(v, thresholds, colours):

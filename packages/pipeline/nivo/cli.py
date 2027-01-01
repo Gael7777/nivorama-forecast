@@ -208,9 +208,27 @@ def run_all(dests, models, hours, outlook_h=360):
             fail_count += 1
             print(f"destination {d} failed: {str(e)[:160]}", file=sys.stderr, flush=True)
 
+    # Alps-wide animated map (hourly rain/snow, accumulated snow, wind): best effort, the previous run's map stays online when it fails
+    alps_info = "skipped"
+    if "icon-d2" in models:
+        try:
+            from . import alps
+            from .models import icon_d2
+            m0 = next((m for ms in meta_by_dest.values() for m in ms if m["id"] == "icon-d2" and m["status"] == "ok"), None)
+            if m0:
+                r0 = dt.datetime.fromisoformat(m0["run"]); icon_d2.fetch_hourly(r0); alps_info = alps.render(r0, icon_d2.COORDS, OUT)
+        except Exception as e: alps_info = f"failed: {str(e)[:160]}"
+    try:
+        from . import alps_outlook, mirror
+        outlook_info = mirror.limited(lambda: alps_outlook.render(OUT), 600)       # snow chances day by day for two weeks
+    except Exception as e: outlook_info = f"failed: {str(e)[:160]}"
+
     prune_raw(keep_runs=all_in_use)
     hub = build_alps_summary()
-    print(json.dumps({"batch": "run-all", "ok": ok_count, "failed": fail_count, "seconds": round(time.time() - t_all), "summary": hub}, ensure_ascii=False), flush=True)
+    try:                                       # stories for social posts: a failure here never costs the forecast
+        from . import highlights; social = highlights.build()
+    except Exception as e: social = f"failed: {str(e)[:160]}"
+    print(json.dumps({"batch": "run-all", "ok": ok_count, "failed": fail_count, "seconds": round(time.time() - t_all), "summary": hub, "alps_map": alps_info, "alps_outlook": outlook_info, "highlights": social}, ensure_ascii=False), flush=True)
 
 GROUND_SNOW_MAX_RES_KM = 4      # snow depth only from km-scale models: a 13-25 km cell (GFS, IFS) has ONE depth for valley and summit
 
@@ -234,11 +252,13 @@ def main():
     v = sub.add_parser("verify"); v.add_argument("destination")
     n = sub.add_parser("new"); n.add_argument("destination"); n.add_argument("--name", required=True); n.add_argument("--lat", type=float, required=True); n.add_argument("--lon", type=float, required=True)
     b = sub.add_parser("backfill"); b.add_argument("destination"); b.add_argument("--model", default="gfs"); b.add_argument("--days", type=int, default=8)
-    sub.add_parser("summary")
+    sub.add_parser("summary"); sub.add_parser("highlights")
     a = ap.parse_args()
     if a.cmd == "run": run(a.destination, a.models.split(","), a.hours, a.outlook)
     if a.cmd == "run-all": run_all(a.destinations, a.models.split(","), a.hours, a.outlook)
     if a.cmd == "summary": print(json.dumps(build_alps_summary(), ensure_ascii=False))
+    if a.cmd == "highlights":
+        from . import highlights; print(json.dumps(highlights.build(), ensure_ascii=False))
     if a.cmd == "new":
         from .builder import new
         for line in new(a.destination, a.name, a.lat, a.lon): print(" ·", line)
@@ -360,8 +380,8 @@ def build_alps_summary(out_root=None):
         snow72 = round(sum((x.get("bands", {}).get("summit", {}).get("new_snow_cm") or 0) for x in days[:3]), 1) if days else None
         snow72_v = round(sum((x.get("bands", {}).get("valley", {}).get("new_snow_cm") or 0) for x in days[:3]), 1) if days else None
         av = c.get("avalanche") or {}
-        av_max = av.get("max_level")
-        if av_max is None and av.get("ratings"):
+        av_max = av.get("max_level") if av.get("status") == "current" else None      # an expired level must never look like today's
+        if av_max is None and av.get("ratings") and av.get("status") == "current":
             lvls = [r.get("level") for r in av["ratings"] if r.get("level") is not None]
             av_max = max(lvls) if lvls else None
         inv_ind = next((x.get("days", [{}])[0] for x in (c.get("indicators") or []) if x.get("id") == "valley-inversion"), None)
@@ -382,7 +402,7 @@ def build_alps_summary(out_root=None):
             "snow72_summit_cm": snow72,
             "snow_72h_cm": snow72,
             "snow72_valley_cm": snow72_v,
-            "avalanche": {"status": av.get("status"), "max_level": av_max, "url": av.get("url") or av.get("page")} if av else None,
+            "avalanche": {"status": av.get("status"), "max_level": av_max, "valid_to": av.get("valid_to"), "url": av.get("url") or av.get("page")} if av else None,
             "avalanche_level": av_max,
             "effects_count": len(d0.get("phenomena") or []) if d0 else 0,
             "inversion": {"value": inv_ind.get("value"), "level": inv_ind.get("level")} if inv_ind else None,

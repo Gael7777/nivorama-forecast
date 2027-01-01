@@ -3,13 +3,13 @@
   - slf-imis: WSL SLF IMIS automatic snow/wind stations in Switzerland (CC BY 4.0, measurement-api.slf.ch)
   - meteoswiss-smn: MeteoSwiss SwissMetNet OGD automatic stations (CC BY 4.0, data.geo.admin.ch)
 Merged across runs, stored per station in data/<dest>/obs/<id>.json. Units: °C, mm/h, km/h, cm, %. Times: UTC ISO hour."""
-import csv, datetime as dt, gzip, io, json, urllib.request
+import csv, datetime as dt, gzip, io, json, sys, urllib.request
 from .common import OUT, RAW, UA, get
 DATASET = "https://www.data.gouv.fr/api/1/datasets/donnees-climatologiques-de-base-horaires/"
 ATTR_MF = "Météo-France, données climatologiques de base horaires (Licence Ouverte v2.0)"
 ATTR_SLF = "WSL Institute for Snow and Avalanche Research SLF, IMIS (CC BY 4.0)"
 ATTR_MS = "Source: MeteoSwiss, SwissMetNet OGD (CC BY 4.0)"
-SLF_IMIS_API = "https://measurement-api.slf.ch/public/api/station-data/time-series/{code}"
+SLF_IMIS_API = "https://measurement-api.slf.ch/public/api/imis/station/{code}/measurements"
 MS_SMN_CSV = "https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/{code}/ogd-smn_{code}_h_now.csv"
 
 def _num(x, k=1.0):
@@ -55,8 +55,8 @@ def slf_imis(dest, stations):
         try:
             req = urllib.request.Request(SLF_IMIS_API.format(code=code), headers={**UA, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=20) as r: payload = json.load(r)
-        except Exception:
-            continue
+        except Exception as e:
+            print(f"station {s['id']} failed: {str(e)[:120]}", file=sys.stderr); continue
         rows = payload if isinstance(payload, list) else payload.get("data", []) if isinstance(payload, dict) else []
         hrs = {}
         for row in rows:
@@ -86,8 +86,8 @@ def meteoswiss_smn(dest, stations):
         try:
             req = urllib.request.Request(MS_SMN_CSV.format(code=code), headers=UA)
             with urllib.request.urlopen(req, timeout=20) as r: text = r.read().decode("utf-8", "replace")
-        except Exception:
-            continue
+        except Exception as e:
+            print(f"station {s['id']} failed: {str(e)[:120]}", file=sys.stderr); continue
         f = csv.reader(io.StringIO(text), delimiter=";")
         h = next(f, None)
         if not h: continue
