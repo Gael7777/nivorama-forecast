@@ -3,7 +3,7 @@ import datetime as dt
 import numpy as np, eccodes as ec
 from .. import mirror
 from ..common import latest_run
-META = {"id": "ecmwf-ens", "name": "ECMWF ENS", "res_km": 9, "members": 51, "attribution": "Copyright © ECMWF, IFS ensemble, CC BY 4.0 and ECMWF Terms of Use, modified"}
+META = {"id": "ecmwf-ens", "name": "ECMWF ENS", "res_km": 9, "members": 51, "attribution": "Copyright © ECMWF, IFS, CC BY 4.0 and ECMWF Terms of Use, modified"}
 
 
 def cropper(bbox, pad=.5):
