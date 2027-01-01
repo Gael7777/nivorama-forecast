@@ -64,6 +64,7 @@ python -m pytest -q packages/pipeline/tests
 | `latest/maps/maps.json` | ICON-D2 2.2 km 3-hourly precipitation and snowfall PNG frames georeferenced to each destination's bounding box |
 | `verification/scores.json` | Rolling 14-day model MAE and warm/cold bias per weather station |
 | `../alps-summary.json` | Compact hub summary across all 24 destinations |
+| `../hub/highlights.json` | Stories of the day for social posts: numbers, window and model range, best first |
 
 ---
 

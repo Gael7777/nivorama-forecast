@@ -90,7 +90,7 @@ jobs:
       - name: dry run artifact
         if: env.DRY != ''
         uses: actions/upload-artifact@v4
-        with: { name: dry-run-latest, path: "data/*/latest/**\ndata/alps/**\ndata/alps-outlook/**\ndata/alps-summary.json", retention-days: 3 }
+        with: { name: dry-run-latest, path: "data/*/latest/**\ndata/alps/**\ndata/alps-outlook/**\ndata/alps-summary.json\ndata/hub/**", retention-days: 3 }
 
       - name: publish all destinations & alps-summary.json (single batched rsync)
         if: env.DRY == ''
