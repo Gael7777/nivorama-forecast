@@ -218,10 +218,14 @@ def run_all(dests, models, hours, outlook_h=360):
             if m0:
                 r0 = dt.datetime.fromisoformat(m0["run"]); icon_d2.fetch_hourly(r0); alps_info = alps.render(r0, icon_d2.COORDS, OUT)
         except Exception as e: alps_info = f"failed: {str(e)[:160]}"
+    try:
+        from . import alps_outlook, mirror
+        outlook_info = mirror.limited(lambda: alps_outlook.render(OUT), 600)       # snow chances day by day for two weeks
+    except Exception as e: outlook_info = f"failed: {str(e)[:160]}"
 
     prune_raw(keep_runs=all_in_use)
     hub = build_alps_summary()
-    print(json.dumps({"batch": "run-all", "ok": ok_count, "failed": fail_count, "seconds": round(time.time() - t_all), "summary": hub, "alps_map": alps_info}, ensure_ascii=False), flush=True)
+    print(json.dumps({"batch": "run-all", "ok": ok_count, "failed": fail_count, "seconds": round(time.time() - t_all), "summary": hub, "alps_map": alps_info, "alps_outlook": outlook_info}, ensure_ascii=False), flush=True)
 
 GROUND_SNOW_MAX_RES_KM = 4      # snow depth only from km-scale models: a 13-25 km cell (GFS, IFS) has ONE depth for valley and summit
 

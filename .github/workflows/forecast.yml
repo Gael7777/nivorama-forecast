@@ -81,7 +81,7 @@ jobs:
           # stderr goes to a file (eccodes is noisy); what failed is shown as a warning instead of disappearing.
           timeout 50m python packages/pipeline/run.py run-all $ONLY 2> stderr.log | cut -c1-900 | tee run.log || { tail -40 stderr.log; exit 1; }
           grep -a ' failed: ' stderr.log | sort -u | head -20 | sed 's/^/::warning::/' || true
-          grep -ao '"alps_map": "[^"]*"' run.log | grep -v ' h, ' | sed 's/^/::warning::/' || true
+          grep -aoE '"alps_(map|outlook)": "[^"]*"' run.log | grep -E 'failed|skipped|then nothing' | sed 's/^/::warning::/' || true
 
       - name: dry run result
         if: env.DRY != ''
@@ -90,7 +90,7 @@ jobs:
       - name: dry run artifact
         if: env.DRY != ''
         uses: actions/upload-artifact@v4
-        with: { name: dry-run-latest, path: "data/*/latest/**\ndata/alps/**\ndata/alps-summary.json", retention-days: 3 }
+        with: { name: dry-run-latest, path: "data/*/latest/**\ndata/alps/**\ndata/alps-outlook/**\ndata/alps-summary.json", retention-days: 3 }
 
       - name: publish all destinations & alps-summary.json (single batched rsync)
         if: env.DRY == ''

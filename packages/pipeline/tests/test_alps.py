@@ -50,7 +50,7 @@ def fields(la, lo, missing=()):
 
 def test_frames_hold_hourly_rates_and_totals(tmp_path, monkeypatch):
     la, lo = model_grid(); monkeypatch.setattr(alps, "_field", fields(la, lo, missing=(5,)))
-    alps.render(RUN, (la, lo), tmp_path)
+    alps.render(RUN, (la, lo), tmp_path, after=None)
     meta = json.loads((tmp_path / "alps" / "alps.json").read_text()); times = [f["time"] for f in meta["frames"]]
     assert len(times) == 47 and "2026-12-28T11:00:00+00:00" not in times and not (tmp_path / ".alps.new").exists()
     un = lambda px, k: (px / 255) ** 2 * meta["scale"][k]
@@ -66,5 +66,18 @@ def test_frames_hold_hourly_rates_and_totals(tmp_path, monkeypatch):
 def test_a_failed_run_keeps_the_previous_map(tmp_path, monkeypatch):
     la, lo = model_grid(); (tmp_path / "alps").mkdir(); (tmp_path / "alps" / "alps.json").write_text("old")
     monkeypatch.setattr(alps, "_field", fields(la, lo, missing=range(1, 45)))
-    with pytest.raises(RuntimeError): alps.render(RUN, (la, lo), tmp_path)
+    with pytest.raises(RuntimeError): alps.render(RUN, (la, lo), tmp_path, after=None)
     assert (tmp_path / "alps" / "alps.json").read_text() == "old"
+
+def test_the_map_goes_on_with_the_next_model(tmp_path, monkeypatch):
+    la, lo = model_grid(); monkeypatch.setattr(alps, "_field", fields(la, lo)); last = RUN + dt.timedelta(hours=48)
+    def tail(run, at, lat, lon):
+        assert (run, at) == (RUN, last); one = np.ones(lat.shape)
+        return {"id": "icon-ch2", "name": "N"}, {last + dt.timedelta(hours=h): (one * (70 + 3 * h), one * (40 + 1.5 * h)) for h in range(0, 73, 3)}     # its own totals, from its own start
+    alps.render(RUN, (la, lo), tmp_path, after=(tail, lambda *a: {last + dt.timedelta(hours=6): [np.zeros((2, 2))] * 2}))
+    meta = json.loads((tmp_path / "alps" / "alps.json").read_text()); f = meta["frames"]
+    assert len(f) == 72 and [f[47]["hours"], f[48]["hours"], f[-1]["png"]] == [1, 3, "f-120.png"] and meta["then"]["id"] == "icon-ch2" and meta["wind"][-1]["png"] == "w-054.png"
+    un = lambda b, k: (b / 255) ** 2 * meta["scale"][k]
+    a, b, z = (read_png(tmp_path / "alps" / f[i]["png"]) for i in (47, 48, 71))
+    assert un(b[50, -10, 0], "precip") == pytest.approx(3, abs=.1) and un(b[50, -10, 1], "snow") == pytest.approx(1.5, abs=.1)
+    assert un(a[50, -10, 2], "total") == pytest.approx(48, abs=1.5) and un(z[50, -10, 2], "total") == pytest.approx(48 + 108, abs=3)      # no jump where the models change
