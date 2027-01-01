@@ -30,6 +30,12 @@ def freezing_level(prof_t):
     """Highest height where T crosses 0 °C. Returns 0.0 when the whole column is <= 0 °C; None when all > 0 °C."""
     return isotherm_level(prof_t, 0.0)
 
+def below_ground(fl, t2m, prof_t):
+    """True when a native freezing level is only the model's ground height: ICON writes the ground there when the whole column is below 0 °C
+    (1,814 m at Davos for two days on 31 Dec 2026 while the air at that height was at -8 °C). A real level has about 0 °C around it."""
+    t = profile_value_at(fl, prof_t) if fl is not None else None
+    return t is not None and t2m is not None and t2m < 0 and t < -1
+
 def wind(u, v):
     if u is None or v is None: return None, None
     return math.hypot(u, v) * 3.6, (math.degrees(math.atan2(-u, -v)) + 360) % 360   # km/h, direction the wind comes FROM

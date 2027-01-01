@@ -371,8 +371,8 @@ def build_alps_summary(out_root=None):
         snow72 = round(sum((x.get("bands", {}).get("summit", {}).get("new_snow_cm") or 0) for x in days[:3]), 1) if days else None
         snow72_v = round(sum((x.get("bands", {}).get("valley", {}).get("new_snow_cm") or 0) for x in days[:3]), 1) if days else None
         av = c.get("avalanche") or {}
-        av_max = av.get("max_level")
-        if av_max is None and av.get("ratings"):
+        av_max = av.get("max_level") if av.get("status") == "current" else None      # an expired level must never look like today's
+        if av_max is None and av.get("ratings") and av.get("status") == "current":
             lvls = [r.get("level") for r in av["ratings"] if r.get("level") is not None]
             av_max = max(lvls) if lvls else None
         inv_ind = next((x.get("days", [{}])[0] for x in (c.get("indicators") or []) if x.get("id") == "valley-inversion"), None)
@@ -393,7 +393,7 @@ def build_alps_summary(out_root=None):
             "snow72_summit_cm": snow72,
             "snow_72h_cm": snow72,
             "snow72_valley_cm": snow72_v,
-            "avalanche": {"status": av.get("status"), "max_level": av_max, "url": av.get("url") or av.get("page")} if av else None,
+            "avalanche": {"status": av.get("status"), "max_level": av_max, "valid_to": av.get("valid_to"), "url": av.get("url") or av.get("page")} if av else None,
             "avalanche_level": av_max,
             "effects_count": len(d0.get("phenomena") or []) if d0 else 0,
             "inversion": {"value": inv_ind.get("value"), "level": inv_ind.get("level")} if inv_ind else None,

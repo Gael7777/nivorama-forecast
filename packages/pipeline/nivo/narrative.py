@@ -49,6 +49,6 @@ def build(div, days, indicators, ref, steps, tz, names, n_models, avalanche=None
         out["tomorrow"] = ([M("tom.fl", a=fl["min"], b=fl["max"])] if fl["min"] is not None else []) + [M("tom.snow", cm=round(sn)) if sn and sn >= 2 else M("tom.nosnow")]
     conf = [d["confidence"] for d in days if d.get("confidence")]
     if conf: out["reliability"] = [M("rel.line", today=conf[0], tomorrow=conf[1] if len(conf) > 1 else conf[0], n=n_models)]
-    if avalanche and avalanche.get("max_level"):
+    if avalanche and avalanche.get("max_level") and avalanche.get("status") == "current":
         out["avalanche"] = [M("aval.line", level=avalanche["max_level"], date=(avalanche.get("issued") or "")[:10], headline=avalanche.get("headline") or "", headline_lang="fr" if avalanche.get("provider") == "meteofrance-bra" else "en")]
     return out

@@ -1,6 +1,6 @@
 """Per-model mapping from GRIB keys to canonical variables (config/variables.yaml), per point and step."""
 from .extract import deaccumulate
-from .derive import freezing_level, isotherm_level, profile_value_at, wind, snowfall_cm, SNOW_LINE_BELOW_FL_M
+from .derive import below_ground, freezing_level, isotherm_level, profile_value_at, wind, snowfall_cm, SNOW_LINE_BELOW_FL_M
 G = 9.80665
 K = lambda x: None if x is None else x - 273.15
 
@@ -25,6 +25,7 @@ def normalise(model_id, inst, acc, pts, steps):
                 if t is not None and h is not None: prof_t.append((h, t))
             if model_id == "icon-d2":
                 fl = _get(d, ("HZEROCL", "unknown", 0), s); sl = _get(d, ("SNOWLMT", "unknown", 0), s); sl_src = "native"
+                if below_ground(fl, row["t2m"], prof_t): fl, sl, sl_src = freezing_level(prof_t), None, "derived"
                 row["total_cloud"] = _get(d, ("CLCT", "surface", 0), s); row["low_cloud"] = _get(d, ("CLCL", "unknown", 800), s)
                 row["mslp"] = _get(d, ("prmsl", "meanSea", 0), s); row["snow_depth"] = _get(d, ("sde", "surface", 0), s)
             elif model_id == "gfs":

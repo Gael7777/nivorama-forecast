@@ -1,4 +1,5 @@
-# Forecast cycle for nivorama.com: every 6 h, run the open Alpine multi-model pipeline in ONE single-pass
+# Forecast cycle for nivorama.com. GitHub starts scheduled runs hours late and skips many (two a day instead of four in late December 2026), so the
+# schedule fires every hour and the small "due" job lets a cycle through only when the published forecast is at least 5 h old. Each cycle:  run the open Alpine multi-model pipeline in ONE single-pass
 # batched job (fetching & decoding each GRIB2 file once across all 24 destinations) and publish JSON outputs.
 # Output goes to the Nivorama web hosting (folder _data, served as https://nivorama.com/data/<destination>/...).
 #
@@ -7,7 +8,7 @@
 # Variable (optional): DATA_DIR = target folder as seen by HOSTING_USER (default sites/nivorama.com/_data).
 name: forecast
 on:
-  schedule: [{ cron: "17 */6 * * *" }]
+  schedule: [{ cron: "23 * * * *" }]
   workflow_dispatch:
     inputs:
       dry_run: { description: "Run the pipeline without publishing (results as a downloadable artifact)", type: boolean, default: false }
@@ -16,8 +17,22 @@ permissions: { contents: read, actions: write }
 concurrency: { group: forecast, cancel-in-progress: false }
 
 jobs:
-  forecast:
+  due:
     if: github.repository == 'Gael7777/nivorama-forecast'   # forks never publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: { go: "${{ steps.age.outputs.go }}" }
+    steps:
+      - id: age
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != schedule ]; then echo "go=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          made=$(curl -fsS --max-time 30 "https://nivorama.com/data/alps-summary.json?t=$(date +%s)" | jq -r '.generated_at // empty') || made=""
+          age=$(( $(date +%s) - $(date -d "${made:-1970-01-01}" +%s) )); echo "published forecast: ${made:-not readable}, $((age / 60)) min old"
+          if [ "$age" -ge 18000 ]; then echo "go=1" >> "$GITHUB_OUTPUT"; fi
+
+  forecast:
+    needs: due
+    if: needs.due.outputs.go == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     environment: production
