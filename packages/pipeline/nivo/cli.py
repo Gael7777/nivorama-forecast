@@ -221,7 +221,10 @@ def run_all(dests, models, hours, outlook_h=360):
 
     prune_raw(keep_runs=all_in_use)
     hub = build_alps_summary()
-    print(json.dumps({"batch": "run-all", "ok": ok_count, "failed": fail_count, "seconds": round(time.time() - t_all), "summary": hub, "alps_map": alps_info}, ensure_ascii=False), flush=True)
+    try:                                       # stories for social posts: a failure here never costs the forecast
+        from . import highlights; social = highlights.build()
+    except Exception as e: social = f"failed: {str(e)[:160]}"
+    print(json.dumps({"batch": "run-all", "ok": ok_count, "failed": fail_count, "seconds": round(time.time() - t_all), "summary": hub, "alps_map": alps_info, "highlights": social}, ensure_ascii=False), flush=True)
 
 GROUND_SNOW_MAX_RES_KM = 4      # snow depth only from km-scale models: a 13-25 km cell (GFS, IFS) has ONE depth for valley and summit
 
@@ -245,11 +248,13 @@ def main():
     v = sub.add_parser("verify"); v.add_argument("destination")
     n = sub.add_parser("new"); n.add_argument("destination"); n.add_argument("--name", required=True); n.add_argument("--lat", type=float, required=True); n.add_argument("--lon", type=float, required=True)
     b = sub.add_parser("backfill"); b.add_argument("destination"); b.add_argument("--model", default="gfs"); b.add_argument("--days", type=int, default=8)
-    sub.add_parser("summary")
+    sub.add_parser("summary"); sub.add_parser("highlights")
     a = ap.parse_args()
     if a.cmd == "run": run(a.destination, a.models.split(","), a.hours, a.outlook)
     if a.cmd == "run-all": run_all(a.destinations, a.models.split(","), a.hours, a.outlook)
     if a.cmd == "summary": print(json.dumps(build_alps_summary(), ensure_ascii=False))
+    if a.cmd == "highlights":
+        from . import highlights; print(json.dumps(highlights.build(), ensure_ascii=False))
     if a.cmd == "new":
         from .builder import new
         for line in new(a.destination, a.name, a.lat, a.lon): print(" ·", line)
