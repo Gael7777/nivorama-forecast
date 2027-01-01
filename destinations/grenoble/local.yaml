@@ -1,0 +1,11 @@
+# Local identity of this place on the site (site only: the forecast pipeline does not read this file). Docs: docs/seo.md, section 2b.
+# Drafts from the pack's own facts, wording to be reviewed by Gael.
+short: "Grenoble"   # brand = <short>-Nivorama
+tag:
+  en: "The city at 212 m, between Chartreuse, Vercors and Belledonne."
+  fr: "La ville à 212 m, entre Chartreuse, Vercors et Belledonne."
+  de: "Die Stadt auf 212 m zwischen Chartreuse, Vercors und Belledonne."
+intro:
+  en: "Three massifs hold the cold air in, which makes Grenoble one of the strongest winter inversions in France. When the city is grey, Chamrousse (1,671 m) or the Moucherotte (1,901 m) may be both warmer and sunny."
+  fr: "Trois massifs retiennent l'air froid, ce qui fait de Grenoble l'une des plus fortes inversions hivernales de France. Quand la ville est grise, Chamrousse (1 671 m) ou le Moucherotte (1 901 m) peuvent être à la fois plus doux et au soleil."
+  de: "Drei Massive halten die Kaltluft fest; Grenoble hat deshalb eine der stärksten Winterinversionen Frankreichs. Ist die Stadt grau, kann es in Chamrousse (1671 m) oder auf dem Moucherotte (1901 m) wärmer und sonnig sein."

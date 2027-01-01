@@ -1,0 +1,11 @@
+# Local identity of this place on the site (site only: the forecast pipeline does not read this file). Docs: docs/seo.md, section 2b.
+# Drafts from the pack's own facts, wording to be reviewed by Gael.
+short: "Lausanne"   # brand = <short>-Nivorama
+tag:
+  en: "From the lake shore and Lavaux up to the Rochers de Naye."
+  fr: "Des rives du lac et de Lavaux aux Rochers de Naye."
+  de: "Vom Seeufer und dem Lavaux bis zu den Rochers de Naye."
+intro:
+  en: "Lausanne climbs from the lake, and its weather changes with height. In winter the stratus can cover the city for days while the Rochers de Naye (2,042 m) stand above it, and Vevey, Montreux and Évian follow the lake's own rhythm."
+  fr: "Lausanne monte depuis le lac, et son temps change avec la pente. En hiver, le stratus peut couvrir la ville pendant des jours alors que les Rochers de Naye (2 042 m) sont au-dessus ; Vevey, Montreux et Évian suivent le rythme du lac."
+  de: "Lausanne steigt vom See an, und mit der Höhe ändert sich das Wetter. Im Winter kann der Hochnebel tagelang über der Stadt liegen, während die Rochers de Naye (2042 m) darüber stehen; Vevey, Montreux und Évian folgen dem Rhythmus des Sees."

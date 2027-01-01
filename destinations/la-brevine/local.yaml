@@ -1,0 +1,11 @@
+# Local identity of this place on the site (site only: the forecast pipeline does not read this file). Docs: docs/seo.md, section 2b.
+# Drafts from the pack's own facts, wording to be reviewed by Gael.
+short: "La Brévine"   # brand = <short>-Nivorama
+tag:
+  en: "The Siberia of Switzerland, and the Val-de-Travers below it."
+  fr: "La Sibérie de la Suisse, et le Val-de-Travers en contrebas."
+  de: "Das Sibirien der Schweiz und darunter das Val-de-Travers."
+intro:
+  en: "La Brévine recorded −41.8 °C in January 1987. Its closed valley at 1,044 m traps cold air on clear nights, while the Chasseron (1,607 m) and the Creux du Van often stay much milder."
+  fr: "La Brévine a connu −41,8 °C en janvier 1987. Sa vallée fermée, à 1 044 m, piège l'air froid les nuits claires, alors que le Chasseron (1 607 m) et le Creux du Van restent souvent bien plus doux."
+  de: "In La Brévine wurden im Januar 1987 −41,8 °C gemessen. Das geschlossene Tal auf 1044 m hält in klaren Nächten die Kaltluft fest, während es auf dem Chasseron (1607 m) und am Creux du Van oft viel milder bleibt."

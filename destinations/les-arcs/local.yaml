@@ -1,0 +1,11 @@
+# Local identity of this place on the site (site only: the forecast pipeline does not read this file). Docs: docs/seo.md, section 2b.
+# Drafts from the pack's own facts, wording to be reviewed by Gael.
+short: "Les Arcs"   # brand = <short>-Nivorama
+tag:
+  en: "Bourg-Saint-Maurice and the Arcs, from 819 m to 3,226 m."
+  fr: "Bourg-Saint-Maurice et les Arcs, de 819 m à 3 226 m."
+  de: "Bourg-Saint-Maurice und Les Arcs, von 819 m bis 3226 m."
+intro:
+  en: "Bourg-Saint-Maurice, Arc 1600, 1800, 1950 and 2000 are stacked on one slope, so the rain/snow limit can separate one Arc from the next. Snow also comes from Italy here, when an easterly return reaches the Haute-Tarentaise."
+  fr: "Bourg-Saint-Maurice, Arc 1600, 1800, 1950 et 2000 sont étagés sur un même versant : la limite pluie-neige peut donc passer entre deux Arcs. Ici la neige vient aussi d'Italie, quand un retour d'est atteint la Haute-Tarentaise."
+  de: "Bourg-Saint-Maurice, Arc 1600, 1800, 1950 und 2000 liegen übereinander am selben Hang; die Schneefallgrenze kann also zwischen zwei Arcs verlaufen. Schnee kommt hier auch aus Italien, wenn eine Ostlage die Haute-Tarentaise erreicht."

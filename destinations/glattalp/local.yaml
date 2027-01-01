@@ -1,0 +1,11 @@
+# Local identity of this place on the site (site only: the forecast pipeline does not read this file). Docs: docs/seo.md, section 2b.
+# Drafts from the pack's own facts, wording to be reviewed by Gael.
+short: "Glattalp"   # brand = <short>-Nivorama
+tag:
+  en: "Switzerland's cold-record basin, above Muotathal."
+  fr: "La cuvette du record de froid suisse, au-dessus de Muotathal."
+  de: "Die Mulde des Schweizer Kälterekords, über dem Muotatal."
+intro:
+  en: "A closed basin at about 1,850 m where cold air cannot drain away: −52.5 °C was measured here in February 1991 by a private station. On clear, calm nights over snow, compare it with the Ortstock just above."
+  fr: "Une cuvette fermée vers 1 850 m, d'où l'air froid ne peut pas s'écouler : une station privée y a mesuré −52,5 °C en février 1991. Par nuit claire et calme sur la neige, comparez-la avec l'Ortstock juste au-dessus."
+  de: "Eine geschlossene Mulde auf rund 1850 m, aus der die Kaltluft nicht abfliessen kann: Eine private Station mass hier im Februar 1991 −52,5 °C. Vergleichen Sie sie in klaren, windstillen Nächten über Schnee mit dem Ortstock gleich darüber."

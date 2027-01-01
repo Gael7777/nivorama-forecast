@@ -1,0 +1,11 @@
+# Local identity of this place on the site (site only: the forecast pipeline does not read this file). Docs: docs/seo.md, section 2b.
+# Drafts from the pack's own facts, wording to be reviewed by Gael.
+short: "Lyon"   # brand = <short>-Nivorama
+tag:
+  en: "The city at 168 m, the Monts d'Or and the Monts du Lyonnais."
+  fr: "La ville à 168 m, les monts d'Or et les monts du Lyonnais."
+  de: "Die Stadt auf 168 m, die Monts d'Or und die Monts du Lyonnais."
+intro:
+  en: "In Lyon, winter often means fog along the Saône and the Rhône, and snow that hesitates between the city and the hills. Mont Verdun (625 m) and the Signal de Saint-André (934 m) show what happens just above."
+  fr: "À Lyon, l'hiver rime souvent avec brouillard le long de la Saône et du Rhône, et avec une neige qui hésite entre la ville et les hauteurs. Le mont Verdun (625 m) et le signal de Saint-André (934 m) montrent ce qui se passe juste au-dessus."
+  de: "In Lyon bedeutet Winter oft Nebel entlang von Saône und Rhône und Schnee, der zwischen Stadt und Hügeln zögert. Mont Verdun (625 m) und Signal de Saint-André (934 m) zeigen, was knapp darüber geschieht."

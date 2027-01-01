@@ -1,0 +1,12 @@
+# Local identity of this place on the site (site only: the forecast pipeline does not read this file). Docs: docs/seo.md, section 2b.
+# Drafts from the pack's own facts, wording to be reviewed by Gael.
+short: { en: "St. Moritz", fr: "Saint-Moritz", de: "St. Moritz" }   # brand = <short>-Nivorama
+name: { en: "St. Moritz", fr: "Saint-Moritz", de: "St. Moritz" }   # shown instead of the pack name, per language
+tag:
+  en: "The Upper Engadine, from Samedan's cold pool to the Bernina."
+  fr: "La Haute-Engadine, du lac d'air froid de Samedan à la Bernina."
+  de: "Das Oberengadin, vom Kaltluftsee in Samedan bis zur Bernina."
+intro:
+  en: "On clear nights Samedan (1,720 m) can be far colder than Corviglia above it. Snow here usually comes from the south, over Maloja and the Bernina; with north-westerly flow the Engadine is often in the lee."
+  fr: "Par nuit claire, Samedan (1 720 m) peut être bien plus froid que Corviglia au-dessus. La neige arrive surtout du sud, par la Maloja et la Bernina ; par flux de nord-ouest, l'Engadine est souvent à l'abri."
+  de: "In klaren Nächten kann es in Samedan (1720 m) viel kälter sein als auf Corviglia darüber. Schnee kommt hier meist von Süden, über Maloja und Bernina; bei Nordwestlagen liegt das Engadin oft im Lee."

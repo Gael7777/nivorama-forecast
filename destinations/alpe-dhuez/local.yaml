@@ -1,0 +1,11 @@
+# Local identity of this place on the site (site only: the forecast pipeline does not read this file). Docs: docs/seo.md, section 2b.
+# Drafts from the pack's own facts, wording to be reviewed by Gael.
+short: "Alpe d'Huez"   # brand = <short>-Nivorama
+tag:
+  en: "The sun terrace above the Oisans, from 719 m to 3,330 m."
+  fr: "La terrasse au soleil de l'Oisans, de 719 m à 3 330 m."
+  de: "Die Sonnenterrasse über dem Oisans, von 719 m bis 3330 m."
+intro:
+  en: "The resort sits more than 1,000 m above Le Bourg-d'Oisans. In winter that often means cold air or low cloud on the plain and sunshine on the terrace, so this page keeps the two apart."
+  fr: "La station domine Le Bourg-d'Oisans de plus de 1 000 m. En hiver, cela donne souvent de l'air froid ou des nuages bas dans la plaine et du soleil sur la terrasse : cette page sépare donc les deux."
+  de: "Der Ort liegt über 1000 m höher als Le Bourg-d'Oisans. Im Winter heisst das oft: Kaltluft oder tiefe Wolken in der Ebene, Sonne auf der Terrasse. Darum zeigt diese Seite beides getrennt."

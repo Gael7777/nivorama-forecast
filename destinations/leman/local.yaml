@@ -1,0 +1,23 @@
+# Local identity of this place on the site (site only: the forecast pipeline does not read this file). Docs: docs/seo.md, section 2b.
+# Drafts from the pack's own facts, wording to be reviewed by Gael.
+short: { en: "Lake Geneva", fr: "Léman", de: "Genfersee" }   # brand = <short>-Nivorama
+name: { en: "Lake Geneva", fr: "Léman", de: "Genfersee" }   # shown instead of the pack name, per language
+tag:
+  en: "The whole lake, from Geneva to Montreux, both shores."
+  fr: "Tout le lac, de Genève à Montreux, sur les deux rives."
+  de: "Der ganze See, von Genf bis Montreux, beide Ufer."
+intro:
+  en: "The lake at a glance, Swiss and French shores together: where the stratus lies, how high it reaches, and whether La Dôle, the Dent d'Oche or the Rochers de Naye are above it."
+  fr: "Le lac d'un coup d'œil, rives suisse et française réunies : où se trouve le stratus, jusqu'où il monte, et si la Dôle, la dent d'Oche ou les Rochers de Naye sont au-dessus."
+  de: "Der See auf einen Blick, Schweizer und französisches Ufer zusammen: wo der Hochnebel liegt, wie hoch er reicht und ob La Dôle, Dent d'Oche oder Rochers de Naye darüber stehen."
+places:   # local names of places, per language (default: the pack name)
+  geneve: {"fr": "Genève", "de": "Genf"}
+same_as:   # this place already has its main page elsewhere: canonical URL points there, not in the sitemap
+  geneve: genevois
+  lausanne: lausanne
+  rochers-de-naye: lausanne/rochers-de-naye
+  dent-doche: lausanne/dent-doche
+  montreux: lausanne/montreux
+  evian: lausanne/evian
+  nyon: genevois/nyon
+  la-dole: genevois/la-dole

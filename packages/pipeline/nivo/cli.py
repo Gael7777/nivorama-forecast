@@ -98,6 +98,13 @@ def _finalize_dest(dest, p, pts, series, meta, hours, steps, t0, do_prune_raw=Tr
             print("maps:", maps.render(dest, dt.datetime.fromisoformat(d2["run"]), steps, icon_d2.COORDS, out), file=sys.stderr)
             conditions["capabilities"]["maps"] = (out / "maps" / "maps.json").exists()
         except Exception as e: print("maps skipped:", str(e)[:120], file=sys.stderr)
+        try:                                   # clouds, snow cover and levels cell by cell for the 3D map; without it the map draws the medians of visuals.json
+            from . import scene
+            from .models import icon_d2
+            r0 = dt.datetime.fromisoformat(d2["run"]); icon_d2.fetch_scene(r0, steps)
+            print("scene:", dest, scene.render(dest, r0, steps, icon_d2.COORDS, out), flush=True)
+            conditions["capabilities"]["scene"] = True
+        except Exception as e: print(f"scene {dest} failed: {str(e)[:160]}", file=sys.stderr)
     for name, obj in (("forecast", forecast), ("conditions", conditions), ("visuals", visuals), ("divergence", agree)):
         (out / f"{name}.json").write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     arch = OUT / dest / "archive" / ref.strftime("%Y%m%d%H"); arch.mkdir(parents=True, exist_ok=True)
@@ -207,6 +214,8 @@ def run_all(dests, models, hours, outlook_h=360):
         except Exception as e:
             fail_count += 1
             print(f"destination {d} failed: {str(e)[:160]}", file=sys.stderr, flush=True)
+
+    from . import scene; scene.clear()
 
     # Alps-wide animated map (hourly rain/snow, accumulated snow, wind): best effort, the previous run's map stays online when it fails
     alps_info = "skipped"

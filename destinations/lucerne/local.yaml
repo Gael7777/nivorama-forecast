@@ -1,0 +1,17 @@
+# Local identity of this place on the site (site only: the forecast pipeline does not read this file). Docs: docs/seo.md, section 2b.
+# Drafts from the pack's own facts, wording to be reviewed by Gael.
+short: { en: "Lucerne", fr: "Lucerne", de: "Luzern" }   # brand = <short>-Nivorama
+name: { en: "Lucerne", fr: "Lucerne", de: "Luzern" }   # shown instead of the pack name, per language
+tag:
+  en: "The lake and the city, between Pilatus and Rigi."
+  fr: "Le lac et la ville, entre Pilatus et Rigi."
+  de: "See und Stadt, zwischen Pilatus und Rigi."
+intro:
+  en: "Locals have two balconies above the fog: Rigi Kulm (1,798 m) and Pilatus (2,118 m). This page tells you whether the lake is under the stratus and which of the two stands clear of it."
+  fr: "Les gens d'ici ont deux balcons au-dessus du brouillard : Rigi Kulm (1 798 m) et le Pilatus (2 118 m). Cette page dit si le lac est sous le stratus et lequel des deux en sort."
+  de: "Hier gibt es zwei Balkone über dem Nebel: Rigi Kulm (1798 m) und Pilatus (2118 m). Diese Seite zeigt, ob der See unter dem Hochnebel liegt und welcher der beiden darüber steht."
+places:   # local names of places, per language (default: the pack name)
+  luzern: {"de": "Luzern"}
+  zug: {"fr": "Zoug"}
+same_as:   # this place already has its main page elsewhere: canonical URL points there, not in the sitemap
+  luzern: lucerne

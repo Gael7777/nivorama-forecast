@@ -1,0 +1,11 @@
+# Local identity of this place on the site (site only: the forecast pipeline does not read this file). Docs: docs/seo.md, section 2b.
+# Drafts from the pack's own facts, wording to be reviewed by Gael.
+short: "Chamonix"   # brand = <short>-Nivorama
+tag:
+  en: "From the town at 1,036 m to Mont Blanc at 4,807 m."
+  fr: "De la ville à 1 036 m au mont Blanc à 4 807 m."
+  de: "Vom Ort auf 1036 m bis zum Mont Blanc auf 4807 m."
+intro:
+  en: "One number never describes this valley. Les Houches, Argentière and Vallorcine each have their own altitude, the foehn can blow on the Chamonix side while it snows on Courmayeur, and the Aiguille du Midi lives in another season."
+  fr: "Un seul chiffre ne décrit jamais cette vallée. Les Houches, Argentière et Vallorcine ont chacune leur altitude, le foehn peut souffler côté Chamonix pendant qu'il neige sur Courmayeur, et l'aiguille du Midi vit dans une autre saison."
+  de: "Eine einzige Zahl beschreibt dieses Tal nie. Les Houches, Argentière und Vallorcine liegen alle auf eigener Höhe, auf der Seite von Chamonix kann Föhn wehen, während es in Courmayeur schneit, und die Aiguille du Midi lebt in einer anderen Jahreszeit."

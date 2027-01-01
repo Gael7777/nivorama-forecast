@@ -1,0 +1,11 @@
+# Local identity of this place on the site (site only: the forecast pipeline does not read this file). Docs: docs/seo.md, section 2b.
+# Drafts from the pack's own facts, wording to be reviewed by Gael.
+short: "Saas-Fee"   # brand = <short>-Nivorama
+tag:
+  en: "The glacier village at 1,803 m, ringed by 4,000 m peaks."
+  fr: "Le village des glaciers à 1 803 m, entouré de 4 000."
+  de: "Das Gletscherdorf auf 1803 m, umringt von Viertausendern."
+intro:
+  en: "Saas-Fee sits on a terrace above Saas-Grund (1,562 m), with the Dom and the Allalinhorn overhead. With southerly flow, the heavy snow falls on the Macugnaga side and the glacier while the valley stays windy and drier."
+  fr: "Saas-Fee occupe une terrasse au-dessus de Saas-Grund (1 562 m), sous le Dom et l'Allalinhorn. Par flux de sud, la grosse neige tombe côté Macugnaga et sur le glacier, tandis que la vallée reste venteuse et plus sèche."
+  de: "Saas-Fee liegt auf einer Terrasse über Saas-Grund (1562 m), unter Dom und Allalinhorn. Bei Südlagen fällt der grosse Schnee auf der Seite von Macugnaga und auf dem Gletscher, während es im Tal windig und trockener bleibt."

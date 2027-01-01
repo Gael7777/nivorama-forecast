@@ -1,0 +1,15 @@
+# Local identity of this place on the site (site only: the forecast pipeline does not read this file). Docs: docs/seo.md, section 2b.
+# Drafts from the pack's own facts, wording to be reviewed by Gael.
+short: { en: "Zurich", fr: "Zurich", de: "Zürich" }   # brand = <short>-Nivorama
+name: { en: "Zurich", fr: "Zurich", de: "Zürich" }   # shown instead of the pack name, per language
+tag:
+  en: "The lake and the Limmat, with the Uetliberg as lookout."
+  fr: "Le lac et la Limmat, avec l'Uetliberg pour vigie."
+  de: "See und Limmat, mit dem Uetliberg als Aussichtspunkt."
+intro:
+  en: "In winter Zurich asks one thing: is the Uetliberg (869 m) above the fog today? If not, the Bachtel (1,115 m) may be. This page follows the top of the Hochnebel and the chance of snow down to the lake."
+  fr: "En hiver, Zurich se pose une question : l'Uetliberg (869 m) est-il au-dessus du brouillard aujourd'hui ? Sinon, le Bachtel (1 115 m) l'est peut-être. Cette page suit le sommet du stratus et la neige jusqu'au lac."
+  de: "Im Winter fragt sich Zürich: Ist der Uetliberg (869 m) heute über dem Nebel? Wenn nicht, dann vielleicht der Bachtel (1115 m). Diese Seite verfolgt die Obergrenze des Hochnebels und den Schnee bis zum See."
+places:   # local names of places, per language (default: the pack name)
+  zurich: {"en": "Zurich", "fr": "Zurich"}
+  winterthur: {"fr": "Winterthour"}

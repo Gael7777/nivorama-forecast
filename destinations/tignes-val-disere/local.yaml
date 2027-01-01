@@ -1,0 +1,11 @@
+# Local identity of this place on the site (site only: the forecast pipeline does not read this file). Docs: docs/seo.md, section 2b.
+# Drafts from the pack's own facts, wording to be reviewed by Gael.
+short: "Tignes-Val d'Isère"   # brand = <short>-Nivorama
+tag:
+  en: "High villages under the Grande Motte, next to the Italian border."
+  fr: "De hauts villages sous la Grande Motte, tout près de l'Italie."
+  de: "Hohe Dörfer unter der Grande Motte, nahe der italienischen Grenze."
+intro:
+  en: "Two kinds of storm matter here: north-westerlies that load the Grande Motte, and the retour d'est from Italy that can bury Val d'Isère and Bonneval while Tignes gets less. Each village has its own forecast."
+  fr: "Deux types de perturbation comptent ici : le nord-ouest qui charge la Grande Motte, et le retour d'est venu d'Italie qui peut ensevelir Val d'Isère et Bonneval quand Tignes en reçoit moins. Chaque village a sa prévision."
+  de: "Zwei Arten von Schneefall zählen hier: Nordwestlagen, die die Grande Motte beladen, und der Retour d'Est aus Italien, der Val d'Isère und Bonneval einschneien kann, während Tignes weniger abbekommt. Jeder Ort hat seine eigene Prognose."
