@@ -40,6 +40,16 @@ def _register_coords(run, r, rd):
 
 COORDS = None
 
+# 3D map (scene.py): cloud cover on model levels (65 = lowest, about 10 m above the model ground) and the heights of the layer boundaries (HHL, run start only).
+# Every level up to ~6 km so a 200 m thick fog layer keeps its top, then a few for cirrus.   .../p/CLC/lvt1/150/lv1/<level>/r/<run>/s/...
+CLOUD_LEVELS = [65, 63, 61, 59, 57, 55, 54, 53, 52, 51, 50, 49, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36, 35, 34, 32, 30, 27, 24, 21]
+CLOUD_HALF = sorted({h for k in CLOUD_LEVELS for h in (k, k + 1)})
+def fetch_scene(run: dt.datetime, steps):
+    """What only the 3D map needs, on top of fetch(): about 560 small files. Returns how many arrived."""
+    r = run.strftime("%Y-%m-%dT%H%%3A%M"); d = RAW / "icon-d2" / run.strftime("%Y%m%d%H")
+    jobs = [("hsurf", "", "2d", 0)] + [("hhl", f"lvt1/150/lv1/{k}/", f"ml{k}", 0) for k in CLOUD_HALF] + [("clc", f"lvt1/150/lv1/{k}/", f"ml{k}", s) for s in steps if s <= META["max_step"] for k in CLOUD_LEVELS]
+    return sum(1 for p in parallel(lambda j: get(BASE.format(var=j[0].upper(), lev=j[1], run=r, step=j[3]), d / f"{j[3]:03d}_{j[2]}_{j[0]}.grib2"), jobs, 12) if p)
+
 HOURLY = ["tot_prec", "snow_gsp", "snow_con"]            # accumulated since run start; alps.py turns them into hourly rates
 def fetch_hourly(run: dt.datetime, max_h=48):
     """The hours between the 3-hourly steps for the Alps map (tot_prec + snow). Same cache and names as fetch(), so the 3-hourly files are reused."""
